@@ -1,0 +1,583 @@
+{
+  "id": "harbor-point-lofts",
+  "name": "Harbor Point Lofts Condominium Association",
+  "short": "Harbor Point Lofts",
+  "address": "3100 Seawall Avenue, Bay Harbor, TX 77550",
+  "state": "TX",
+  "analyzed_at": "2026-11-20T13:08:44",
+  "models": {
+    "text": "qwen2.5:32b",
+    "vision": "qwen2.5vl:7b"
+  },
+  "documents": [
+    {
+      "doc": "01_budget.pdf",
+      "document_type": "budget",
+      "pages": 1,
+      "facts": 6,
+      "verified": 6
+    },
+    {
+      "doc": "02_reserve_study.pdf",
+      "document_type": "reserve_study",
+      "pages": 2,
+      "facts": 9,
+      "verified": 9
+    },
+    {
+      "doc": "03_board_minutes.pdf",
+      "document_type": "board_minutes",
+      "pages": 1,
+      "facts": 2,
+      "verified": 2
+    },
+    {
+      "doc": "04_board_minutes.pdf",
+      "document_type": "board_minutes",
+      "pages": 1,
+      "facts": 3,
+      "verified": 3
+    },
+    {
+      "doc": "05_insurance_declarations.pdf",
+      "document_type": "insurance",
+      "pages": 1,
+      "facts": 3,
+      "verified": 3
+    },
+    {
+      "doc": "06_engineering_report.pdf",
+      "document_type": "engineering_report",
+      "pages": 1,
+      "facts": 6,
+      "verified": 6
+    }
+  ],
+  "facts": {
+    "year_built": {
+      "value": 2009.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Harbor Point Lofts Condominium Association is a 8-story residential condominium containing 160 units, constructed in 2009 and located at 3100 Seawall Avenue, Bay Harbor, TX 77550.",
+      "verified": true
+    },
+    "stories": {
+      "value": 8.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Harbor Point Lofts Condominium Association is a 8-story residential condominium containing 160 units, constructed in 2009 and located at 3100 Seawall Avenue, Bay Harbor, TX 77550.",
+      "verified": true
+    },
+    "units": {
+      "value": 160.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Harbor Point Lofts Condominium Association is a 8-story residential condominium containing 160 units, constructed in 2009 and located at 3100 Seawall Avenue, Bay Harbor, TX 77550.",
+      "verified": true
+    },
+    "annual_assessment_income": {
+      "value": 2400000.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Regular owner assessments $2,400,000",
+      "verified": true
+    },
+    "annual_reserve_contribution": {
+      "value": 216000.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Transfer to replacement reserve fund $216,000",
+      "verified": true
+    },
+    "recommended_reserve_contribution": {
+      "value": 430000.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "We recommend an annual reserve contribution of $430,000 to reach and maintain an adequate funding level.",
+      "verified": true
+    },
+    "reserve_balance": {
+      "value": 1100000.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "As of the study date, the reserve fund balance is $1,100,000 and the fully funded balance is $2,500,000, resulting in a percent funded of 44%.",
+      "verified": true
+    },
+    "fully_funded_balance": {
+      "value": 2500000.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "As of the study date, the reserve fund balance is $1,100,000 and the fully funded balance is $2,500,000, resulting in a percent funded of 44%.",
+      "verified": true
+    },
+    "percent_funded": {
+      "value": 44.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "As of the study date, the reserve fund balance is $1,100,000 and the fully funded balance is $2,500,000, resulting in a percent funded of 44%.",
+      "verified": true
+    },
+    "reserve_study_date": {
+      "value": "May 2, 2022",
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "Report date: May 2, 2022.",
+      "verified": true
+    },
+    "reserve_study_independent": {
+      "value": true,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "Prepared by: Lone Star Reserve Partners, an independent reserve specialist firm.",
+      "verified": true
+    },
+    "insurance_premium_current": {
+      "value": 410000.0,
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Annual premium $410,000",
+      "verified": true
+    },
+    "insurance_premium_prior": {
+      "value": 300000.0,
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Expiring premium $300,000",
+      "verified": true
+    },
+    "insurance_deductible": {
+      "value": "Named storm deductible: 3% of total insured value; all other perils: $25,000",
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Named storm deductible: 3% of total insured value; all other perils: $25,000",
+      "verified": true
+    },
+    "structural_concern": {
+      "value": true,
+      "doc": "06_engineering_report.pdf",
+      "page": 1,
+      "quote": "Water intrusion was confirmed at window perimeters on floors 3 through 8 due to defective flashing installed during original construction.",
+      "verified": true
+    },
+    "major_repair_cost": {
+      "value": 3200000.0,
+      "doc": "06_engineering_report.pdf",
+      "page": 1,
+      "quote": "Estimated remediation cost for the window systems is $3,200,000.",
+      "verified": true
+    },
+    "litigation": {
+      "value": true,
+      "doc": "03_board_minutes.pdf",
+      "page": 1,
+      "quote": "Counsel briefed the board on the construction defect lawsuit, Harbor Point Lofts Condominium Association v. Harborline Developers, LLC, filed in 2025.",
+      "verified": true
+    },
+    "special_assessment_discussed": {
+      "value": true,
+      "doc": "04_board_minutes.pdf",
+      "page": 1,
+      "quote": "Directors acknowledged that if the litigation is not resolved favorably, a special assessment may be required to fund the $3.2 million remediation.",
+      "verified": true
+    },
+    "deferred_maintenance": {
+      "value": [
+        "Window remediation"
+      ],
+      "doc": "03_board_minutes.pdf",
+      "page": 1,
+      "quote": "Window remediation has been deferred pending the outcome of the litigation.",
+      "verified": true
+    }
+  },
+  "red_flags": [
+    {
+      "title": "Underfunded Reserves",
+      "severity": "high",
+      "detail": "The annual reserve contribution is significantly lower than the recommended amount.",
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "The most recent reserve study recommends an annual reserve contribution of $430,000.",
+      "verified": true
+    },
+    {
+      "title": "Litigation",
+      "severity": "high",
+      "detail": "The association is involved in a construction defect lawsuit.",
+      "doc": "03_board_minutes.pdf",
+      "page": 1,
+      "quote": "Counsel briefed the board on the construction defect lawsuit, Harbor Point Lofts Condominium Association v. Harborline Developers, LLC, filed in 2025.",
+      "verified": true
+    },
+    {
+      "title": "Special Assessment Discussion",
+      "severity": "high",
+      "detail": "Special assessment may be required if litigation is not resolved favorably.",
+      "doc": "04_board_minutes.pdf",
+      "page": 1,
+      "quote": "Directors acknowledged that if the litigation is not resolved favorably, a special assessment may be required to fund the $3.2 million remediation.",
+      "verified": true
+    },
+    {
+      "title": "Significant Premium Increase",
+      "severity": "high",
+      "detail": "The annual premium changed by +37% versus the expiring policy.",
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "The annual premium changed by +37% versus the expiring policy.",
+      "verified": true
+    },
+    {
+      "title": "Water Intrusion",
+      "severity": "high",
+      "detail": "Water intrusion was confirmed at window perimeters on floors 3 through 8 due to defective flashing installed during original construction.",
+      "doc": "06_engineering_report.pdf",
+      "page": 1,
+      "quote": "Water intrusion was confirmed at window perimeters on floors 3 through 8 due to defective flashing installed during original construction.",
+      "verified": true
+    },
+    {
+      "title": "High Remediation Cost",
+      "severity": "high",
+      "detail": "Estimated remediation cost for the window systems is $3,200,000.",
+      "doc": "06_engineering_report.pdf",
+      "page": 1,
+      "quote": "Estimated remediation cost for the window systems is $3,200,000.",
+      "verified": true
+    },
+    {
+      "title": "Deferred Maintenance",
+      "severity": "medium",
+      "detail": "Window remediation has been deferred pending the outcome of the litigation.",
+      "doc": "03_board_minutes.pdf",
+      "page": 1,
+      "quote": "Window remediation has been deferred pending the outcome of the litigation.",
+      "verified": true
+    },
+    {
+      "title": "Overdue Reserve Study",
+      "severity": "medium",
+      "detail": "The reserve study is overdue for an update.",
+      "doc": "04_board_minutes.pdf",
+      "page": 1,
+      "quote": "The board discussed that the reserve study is overdue for an update.",
+      "verified": true
+    }
+  ],
+  "verification": {
+    "facts_total": 29,
+    "facts_verified": 29,
+    "flags_total": 8,
+    "flags_verified": 8
+  },
+  "vision": {
+    "roof_condition": null,
+    "facade_condition": 4.0,
+    "photos": [
+      {
+        "photo": "tower_facade.jpg",
+        "view": "facade",
+        "roof_condition": null,
+        "facade_condition": 4.0,
+        "observations": [
+          "modern building",
+          "balconies with glass railings",
+          "blue sky background",
+          "uniform window arrangement"
+        ],
+        "confidence": "high",
+        "credit": {
+          "title": "Condo Building",
+          "creator": "Open Grid Scheduler / Grid Engine",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://www.flickr.com/photos/29155878@N03/26628611502",
+          "note": "Illustrative stock photo (not the fictional building). Resized from original."
+        }
+      }
+    ]
+  },
+  "climate": {
+    "perils": {
+      "flood": 70,
+      "wind": 75,
+      "wildfire": 2,
+      "heat": 72
+    },
+    "composite": 62.8,
+    "source": "Illustrative climate exposure (PoC). Production: FEMA NFHL, NOAA, USFS wildfire hazard, First Street-style models."
+  },
+  "features": {
+    "age_years": 17.0,
+    "stories": 8.0,
+    "units": 160.0,
+    "coastal": 1.0,
+    "pct_funded": 44.0,
+    "reserve_contrib_pct": 9.0,
+    "contrib_vs_recommended": 0.5023255813953489,
+    "premium_change_pct": 36.66666666666667,
+    "nonrenewal": 0.0,
+    "deferred_maintenance": 1.0,
+    "structural_finding": 1.0,
+    "litigation": 1.0,
+    "prior_sa_5y": 0.0,
+    "roof_condition": 3.0,
+    "facade_condition": 4.0,
+    "climate_risk": 62.8
+  },
+  "provenance": {
+    "age_years": "documents",
+    "stories": "documents",
+    "units": "documents",
+    "coastal": "climate",
+    "pct_funded": "documents",
+    "reserve_contrib_pct": "derived",
+    "contrib_vs_recommended": "derived",
+    "premium_change_pct": "derived",
+    "nonrenewal": "default",
+    "deferred_maintenance": "documents",
+    "structural_finding": "documents",
+    "litigation": "documents",
+    "prior_sa_5y": "documents",
+    "roof_condition": "default",
+    "facade_condition": "photos",
+    "climate_risk": "climate"
+  },
+  "special_assessment": {
+    "probability": 0.5304,
+    "base_log_odds": -0.926,
+    "drivers": [
+      {
+        "feature": "structural_finding",
+        "label": "Structural concern documented",
+        "value": 1.0,
+        "unit": "0/1",
+        "impact": 1.597,
+        "direction": "raises"
+      },
+      {
+        "feature": "litigation",
+        "label": "Active litigation",
+        "value": 1.0,
+        "unit": "0/1",
+        "impact": 0.532,
+        "direction": "raises"
+      },
+      {
+        "feature": "pct_funded",
+        "label": "Reserve percent funded",
+        "value": 44.0,
+        "unit": "% of fully funded",
+        "impact": -0.527,
+        "direction": "lowers"
+      },
+      {
+        "feature": "contrib_vs_recommended",
+        "label": "Contribution vs. study recommendation",
+        "value": 0.5023255813953489,
+        "unit": "ratio",
+        "impact": -0.48,
+        "direction": "lowers"
+      },
+      {
+        "feature": "coastal",
+        "label": "Coastal location",
+        "value": 1.0,
+        "unit": "0/1",
+        "impact": 0.252,
+        "direction": "raises"
+      },
+      {
+        "feature": "age_years",
+        "label": "Building age",
+        "value": 17.0,
+        "unit": "years",
+        "impact": -0.201,
+        "direction": "lowers"
+      },
+      {
+        "feature": "facade_condition",
+        "label": "Facade condition",
+        "value": 4.0,
+        "unit": "1 (poor) - 5 (good)",
+        "impact": -0.162,
+        "direction": "lowers"
+      },
+      {
+        "feature": "units",
+        "label": "Units",
+        "value": 160.0,
+        "unit": "count",
+        "impact": 0.142,
+        "direction": "raises"
+      }
+    ],
+    "sensitivity_pct_funded": [
+      {
+        "x": 10,
+        "p": 0.9597
+      },
+      {
+        "x": 20,
+        "p": 0.9602
+      },
+      {
+        "x": 30,
+        "p": 0.8708
+      },
+      {
+        "x": 40,
+        "p": 0.7813
+      },
+      {
+        "x": 50,
+        "p": 0.4971
+      },
+      {
+        "x": 60,
+        "p": 0.4877
+      },
+      {
+        "x": 70,
+        "p": 0.5076
+      },
+      {
+        "x": 80,
+        "p": 0.3384
+      },
+      {
+        "x": 90,
+        "p": 0.3643
+      },
+      {
+        "x": 100,
+        "p": 0.4142
+      }
+    ]
+  },
+  "fannie": {
+    "results": [
+      {
+        "rule": "Reserve contribution >= 10% of assessment income (current)",
+        "status": "fail",
+        "detail": "Budget allocates 9.0% of assessment income to reserves.",
+        "citation": {
+          "doc": "01_budget.pdf",
+          "page": 1,
+          "quote": "Transfer to replacement reserve fund $216,000"
+        },
+        "effective": null
+      },
+      {
+        "rule": "Reserve contribution >= 15% of assessment income",
+        "status": "fail",
+        "detail": "9.0% vs. 15% minimum effective 2027-01-04.",
+        "citation": {
+          "doc": "01_budget.pdf",
+          "page": 1,
+          "quote": "Transfer to replacement reserve fund $216,000"
+        },
+        "effective": "2027-01-04"
+      },
+      {
+        "rule": "Budget includes reserve study's recommended contribution",
+        "status": "fail",
+        "detail": "Budgeted $216,000 vs. recommended $430,000 (50%).",
+        "citation": {
+          "doc": "02_reserve_study.pdf",
+          "page": 1,
+          "quote": "We recommend an annual reserve contribution of $430,000 to reach and maintain an adequate funding level."
+        },
+        "effective": null
+      },
+      {
+        "rule": "Reserve study <= 3 years old, by independent professional",
+        "status": "fail",
+        "detail": "Study dated May 02, 2022 (4.6 yrs old).",
+        "citation": {
+          "doc": "02_reserve_study.pdf",
+          "page": 1,
+          "quote": "Report date: May 2, 2022."
+        },
+        "effective": null
+      },
+      {
+        "rule": "No critical repairs outstanding",
+        "status": "fail",
+        "detail": "Documented structural/building-envelope deficiencies requiring major repair; project ineligible until repairs complete.",
+        "citation": {
+          "doc": "06_engineering_report.pdf",
+          "page": 1,
+          "quote": "Water intrusion was confirmed at window perimeters on floors 3 through 8 due to defective flashing installed during original construction."
+        },
+        "effective": null
+      },
+      {
+        "rule": "Litigation review",
+        "status": "review",
+        "detail": "Association is party to active litigation - lender must assess eligibility.",
+        "citation": {
+          "doc": "03_board_minutes.pdf",
+          "page": 1,
+          "quote": "Counsel briefed the board on the construction defect lawsuit, Harbor Point Lofts Condominium Association v. Harborline Developers, LLC, filed in 2025."
+        },
+        "effective": null
+      },
+      {
+        "rule": "Special assessment review",
+        "status": "review",
+        "detail": "Special assessment approved or under consideration; lender must review purpose & funding.",
+        "citation": {
+          "doc": "04_board_minutes.pdf",
+          "page": 1,
+          "quote": "Directors acknowledged that if the litigation is not resolved favorably, a special assessment may be required to fund the $3.2 million remediation."
+        },
+        "effective": null
+      }
+    ],
+    "summary": "Not eligible as submitted"
+  },
+  "score": {
+    "overall": 41,
+    "band": "red",
+    "subscores": [
+      {
+        "key": "financial",
+        "label": "Financial (reserves)",
+        "score": 35,
+        "weight": 0.3,
+        "band": "red"
+      },
+      {
+        "key": "physical",
+        "label": "Physical condition",
+        "score": 20,
+        "weight": 0.25,
+        "band": "red"
+      },
+      {
+        "key": "legal",
+        "label": "Legal & governance",
+        "score": 30,
+        "weight": 0.15,
+        "band": "red"
+      },
+      {
+        "key": "insurance",
+        "label": "Insurance",
+        "score": 91,
+        "weight": 0.15,
+        "band": "green"
+      },
+      {
+        "key": "climate",
+        "label": "Climate exposure",
+        "score": 37,
+        "weight": 0.15,
+        "band": "red"
+      }
+    ]
+  },
+  "summary": "Harbor Point Lofts Condominium Association, built in 2009 with 160 units across 8 stories [01_budget.pdf p.1], faces significant risks including structural concerns related to water intrusion at window perimeters on floors 3 through 8 [06_engineering_report.pdf p.1], and ongoing litigation over construction defects [03_board_minutes.pdf p.1]. The association's reserves are funded at 44%, which is fair but below the recommended level [02_reserve_study.pdf p.1], and the annual reserve contribution is significantly lower than recommended [01_budget.pdf p.1]. The association may require a special assessment, potentially up to 53% over three years, if litigation is not resolved favorably. Additionally, the insurance premium has increased by 37% [05_insurance_declarations.pdf p.1], and window remediation has been deferred pending litigation outcomes [03_board_minutes.pdf p.1].",
+  "elapsed_s": 94.2
+}

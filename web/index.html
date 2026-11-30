@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building Health Score · Real Estate Risk Intelligence</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f3d5e'/><path d='M8 24V12l8-5 8 5v12h-5v-6h-6v6z' fill='%2357d1b0'/></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f3d5e"/><path d="M8 24V12l8-5 8 5v12h-5v-6h-6v6z" fill="#57d1b0"/></svg>
+      <span><b>Building Health Score</b><small>Real estate risk intelligence</small></span>
+    </a>
+    <nav>
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/condo" data-nav="condo">Condo &amp; HOA Risk</a>
+      <a href="#/property" data-nav="property">Property Intelligence</a>
+      <a href="#/model" data-nav="model">Model card</a>
+    </nav>
+    <span id="status" class="pill muted">checking AI…</span>
+  </header>
+
+  <main id="view"></main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-x" aria-label="Close" onclick="closeModal()">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="login" class="login hidden">
+    <form class="login-card" onsubmit="return doLogin(event)">
+      <svg viewBox="0 0 32 32" width="44" height="44"><rect width="32" height="32" rx="7" fill="#0f3d5e"/><path d="M8 24V12l8-5 8 5v12h-5v-6h-6v6z" fill="#57d1b0"/></svg>
+      <h2>Building Health Score</h2>
+      <p class="muted">Proof-of-concept demo · enter the passphrase</p>
+      <input id="pass" type="password" placeholder="Passphrase" autocomplete="current-password" autofocus />
+      <button class="btn primary" type="submit">Enter</button>
+      <p id="login-err" class="err"></p>
+    </form>
+  </div>
+
+  <footer class="foot">PoC · condo sector uses fictional buildings &amp; synthetic training data · all AI runs on local models; condo documents never leave the network · property research queries public government &amp; OpenStreetMap data for the searched address only</footer>
+  <script src="/app.js"></script>
+  <script src="/property.js"></script>
+</body>
+</html>

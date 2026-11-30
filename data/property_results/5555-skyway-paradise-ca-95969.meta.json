@@ -1,0 +1,22 @@
+{
+ "id": "5555-skyway-paradise-ca-95969",
+ "input": "5555 Skyway, Paradise, CA 95969",
+ "geocode": {
+  "status": "ok",
+  "data": {
+   "matched_address": "5555 SKYWAY, PARADISE, CA, 95969",
+   "lat": 39.749169297737,
+   "lon": -121.633437966119,
+   "city": "PARADISE",
+   "state": "CA",
+   "zip": "95969",
+   "tract_geoid": "06007002200",
+   "county_name": "Butte County",
+   "county_geoid": "06007"
+  },
+  "source": "US Census Geocoder",
+  "url": "https://geocoding.geo.census.gov/",
+  "retrieved_at": "2026-11-20T13:42:02",
+  "note": null
+ }
+}

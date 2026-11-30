@@ -1,0 +1,22 @@
+{
+ "id": "2602-lindale-rd-anderson-sc-29621",
+ "input": "2602 Lindale Rd, Anderson, SC 29621",
+ "geocode": {
+  "status": "ok",
+  "data": {
+   "matched_address": "2602 LINDALE RD, ANDERSON, SC, 29621",
+   "lat": 34.536137250843,
+   "lon": -82.650694036486,
+   "city": "ANDERSON",
+   "state": "SC",
+   "zip": "29621",
+   "tract_geoid": "45007001100",
+   "county_name": "Anderson County",
+   "county_geoid": "45007"
+  },
+  "source": "US Census Geocoder",
+  "url": "https://geocoding.geo.census.gov/",
+  "retrieved_at": "2026-11-20T19:27:17",
+  "note": null
+ }
+}

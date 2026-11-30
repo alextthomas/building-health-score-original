@@ -1,0 +1,473 @@
+{
+  "id": "maple-commons",
+  "name": "Maple Commons Homeowners Association",
+  "short": "Maple Commons",
+  "address": "450 Maple Commons Drive, Maple Grove, OH 43082",
+  "state": "OH",
+  "analyzed_at": "2026-11-20T13:04:20",
+  "models": {
+    "text": "qwen2.5:32b",
+    "vision": "qwen2.5vl:7b"
+  },
+  "documents": [
+    {
+      "doc": "01_budget.pdf",
+      "document_type": "budget",
+      "pages": 1,
+      "facts": 7,
+      "verified": 7
+    },
+    {
+      "doc": "02_reserve_study.pdf",
+      "document_type": "reserve_study",
+      "pages": 2,
+      "facts": 9,
+      "verified": 9
+    },
+    {
+      "doc": "03_board_minutes.pdf",
+      "document_type": "board_minutes",
+      "pages": 1,
+      "facts": 2,
+      "verified": 2
+    },
+    {
+      "doc": "04_board_minutes.pdf",
+      "document_type": "board_minutes",
+      "pages": 1,
+      "facts": 0,
+      "verified": 0
+    },
+    {
+      "doc": "05_insurance_declarations.pdf",
+      "document_type": "insurance",
+      "pages": 1,
+      "facts": 3,
+      "verified": 3
+    },
+    {
+      "doc": "06_engineering_report.pdf",
+      "document_type": "engineering_report",
+      "pages": 1,
+      "facts": 3,
+      "verified": 3
+    }
+  ],
+  "facts": {
+    "year_built": {
+      "value": 2004.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Maple Commons Homeowners Association is a 3-story residential condominium containing 96 units, constructed in 2004 and located at 450 Maple Commons Drive, Maple Grove, OH 43082.",
+      "verified": true
+    },
+    "stories": {
+      "value": 3.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Maple Commons Homeowners Association is a 3-story residential condominium containing 96 units, constructed in 2004 and located at 450 Maple Commons Drive, Maple Grove, OH 43082.",
+      "verified": true
+    },
+    "units": {
+      "value": 96.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Maple Commons Homeowners Association is a 3-story residential condominium containing 96 units, constructed in 2004 and located at 450 Maple Commons Drive, Maple Grove, OH 43082.",
+      "verified": true
+    },
+    "annual_assessment_income": {
+      "value": 1152000.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Regular owner assessments $1,152,000",
+      "verified": true
+    },
+    "annual_reserve_contribution": {
+      "value": 207360.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Transfer to replacement reserve fund $207,360",
+      "verified": true
+    },
+    "recommended_reserve_contribution": {
+      "value": 195000.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "We recommend an annual reserve contribution of $195,000 to reach and maintain an adequate funding level.",
+      "verified": true
+    },
+    "reserve_balance": {
+      "value": 1640000.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "As of the study date, the reserve fund balance is $1,640,000 and the fully funded balance is $2,000,000, resulting in a percent funded of 82%.",
+      "verified": true
+    },
+    "fully_funded_balance": {
+      "value": 2000000.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "As of the study date, the reserve fund balance is $1,640,000 and the fully funded balance is $2,000,000, resulting in a percent funded of 82%.",
+      "verified": true
+    },
+    "percent_funded": {
+      "value": 82.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "As of the study date, the reserve fund balance is $1,640,000 and the fully funded balance is $2,000,000, resulting in a percent funded of 82%.",
+      "verified": true
+    },
+    "reserve_study_date": {
+      "value": "March 10, 2025",
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "Report date: March 10, 2025.",
+      "verified": true
+    },
+    "reserve_study_independent": {
+      "value": true,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "Prepared by: Buckeye Reserve Advisors, Inc., an independent reserve specialist firm.",
+      "verified": true
+    },
+    "insurance_premium_current": {
+      "value": 86000.0,
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Annual premium: $86,000",
+      "verified": true
+    },
+    "insurance_premium_prior": {
+      "value": 79000.0,
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Expiring premium: $79,000",
+      "verified": true
+    },
+    "insurance_deductible": {
+      "value": "All perils deductible: $25,000",
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "All perils deductible: $25,000",
+      "verified": true
+    },
+    "special_assessment_discussed": {
+      "value": false,
+      "doc": "03_board_minutes.pdf",
+      "page": 1,
+      "quote": "The board confirmed that no special assessments are anticipated.",
+      "verified": true
+    }
+  },
+  "red_flags": [
+    {
+      "title": "Premium Increase",
+      "severity": "medium",
+      "detail": "The annual premium increased by 9%.",
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "The annual premium changed by +9% versus the expiring policy.",
+      "verified": true
+    },
+    {
+      "title": "Minor Sealant Failure",
+      "severity": "low",
+      "detail": "Minor sealant failure was noted at several window perimeters and is addressed through routine maintenance.",
+      "doc": "06_engineering_report.pdf",
+      "page": 1,
+      "quote": "Minor sealant failure was noted at several window perimeters and is addressed through routine maintenance.",
+      "verified": true
+    }
+  ],
+  "verification": {
+    "facts_total": 24,
+    "facts_verified": 24,
+    "flags_total": 2,
+    "flags_verified": 2
+  },
+  "vision": {
+    "roof_condition": 4.0,
+    "facade_condition": 4.0,
+    "photos": [
+      {
+        "photo": "townhomes_exterior.jpg",
+        "view": "facade",
+        "roof_condition": 4.0,
+        "facade_condition": 4.0,
+        "observations": [
+          "white siding",
+          "green trim",
+          "bicycles on porch",
+          "neatly trimmed bushes"
+        ],
+        "confidence": "high",
+        "credit": {
+          "title": "Lyman Meadow Condominiums, Hinesburg VT",
+          "creator": "NNECAPA",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "source_url": "https://www.flickr.com/photos/23163410@N02/2808608599",
+          "note": "Illustrative stock photo (not the fictional building). Resized from original."
+        }
+      }
+    ]
+  },
+  "climate": {
+    "perils": {
+      "flood": 15,
+      "wind": 30,
+      "wildfire": 3,
+      "heat": 25
+    },
+    "composite": 22.5,
+    "source": "Illustrative climate exposure (PoC). Production: FEMA NFHL, NOAA, USFS wildfire hazard, First Street-style models."
+  },
+  "features": {
+    "age_years": 22.0,
+    "stories": 3.0,
+    "units": 96.0,
+    "coastal": 0.0,
+    "pct_funded": 82.0,
+    "reserve_contrib_pct": 18.0,
+    "contrib_vs_recommended": 1.0633846153846154,
+    "premium_change_pct": 8.860759493670889,
+    "nonrenewal": 0.0,
+    "deferred_maintenance": 0.0,
+    "structural_finding": 0.0,
+    "litigation": 0.0,
+    "prior_sa_5y": 0.0,
+    "roof_condition": 4.0,
+    "facade_condition": 4.0,
+    "climate_risk": 22.5
+  },
+  "provenance": {
+    "age_years": "documents",
+    "stories": "documents",
+    "units": "documents",
+    "coastal": "climate",
+    "pct_funded": "documents",
+    "reserve_contrib_pct": "derived",
+    "contrib_vs_recommended": "derived",
+    "premium_change_pct": "derived",
+    "nonrenewal": "default",
+    "deferred_maintenance": "documents",
+    "structural_finding": "documents",
+    "litigation": "documents",
+    "prior_sa_5y": "documents",
+    "roof_condition": "photos",
+    "facade_condition": "photos",
+    "climate_risk": "climate"
+  },
+  "special_assessment": {
+    "probability": 0.0323,
+    "base_log_odds": -0.926,
+    "drivers": [
+      {
+        "feature": "pct_funded",
+        "label": "Reserve percent funded",
+        "value": 82.0,
+        "unit": "% of fully funded",
+        "impact": -0.947,
+        "direction": "lowers"
+      },
+      {
+        "feature": "age_years",
+        "label": "Building age",
+        "value": 22.0,
+        "unit": "years",
+        "impact": -0.294,
+        "direction": "lowers"
+      },
+      {
+        "feature": "structural_finding",
+        "label": "Structural concern documented",
+        "value": 0.0,
+        "unit": "0/1",
+        "impact": -0.293,
+        "direction": "lowers"
+      },
+      {
+        "feature": "deferred_maintenance",
+        "label": "Deferred maintenance items",
+        "value": 0.0,
+        "unit": "count",
+        "impact": -0.254,
+        "direction": "lowers"
+      },
+      {
+        "feature": "reserve_contrib_pct",
+        "label": "Reserve contribution",
+        "value": 18.0,
+        "unit": "% of assessment income",
+        "impact": -0.219,
+        "direction": "lowers"
+      },
+      {
+        "feature": "facade_condition",
+        "label": "Facade condition",
+        "value": 4.0,
+        "unit": "1 (poor) - 5 (good)",
+        "impact": -0.184,
+        "direction": "lowers"
+      },
+      {
+        "feature": "climate_risk",
+        "label": "Climate risk composite",
+        "value": 22.5,
+        "unit": "0-100",
+        "impact": -0.146,
+        "direction": "lowers"
+      },
+      {
+        "feature": "units",
+        "label": "Units",
+        "value": 96.0,
+        "unit": "count",
+        "impact": 0.13,
+        "direction": "raises"
+      }
+    ],
+    "sensitivity_pct_funded": [
+      {
+        "x": 10,
+        "p": 0.295
+      },
+      {
+        "x": 20,
+        "p": 0.3044
+      },
+      {
+        "x": 30,
+        "p": 0.0885
+      },
+      {
+        "x": 40,
+        "p": 0.069
+      },
+      {
+        "x": 50,
+        "p": 0.0624
+      },
+      {
+        "x": 60,
+        "p": 0.0529
+      },
+      {
+        "x": 70,
+        "p": 0.0529
+      },
+      {
+        "x": 80,
+        "p": 0.0323
+      },
+      {
+        "x": 90,
+        "p": 0.0329
+      },
+      {
+        "x": 100,
+        "p": 0.0342
+      }
+    ]
+  },
+  "fannie": {
+    "results": [
+      {
+        "rule": "Reserve contribution >= 10% of assessment income (current)",
+        "status": "pass",
+        "detail": "Budget allocates 18.0% of assessment income to reserves.",
+        "citation": {
+          "doc": "01_budget.pdf",
+          "page": 1,
+          "quote": "Transfer to replacement reserve fund $207,360"
+        },
+        "effective": null
+      },
+      {
+        "rule": "Reserve contribution >= 15% of assessment income",
+        "status": "pass",
+        "detail": "18.0% vs. 15% minimum effective 2027-01-04.",
+        "citation": {
+          "doc": "01_budget.pdf",
+          "page": 1,
+          "quote": "Transfer to replacement reserve fund $207,360"
+        },
+        "effective": "2027-01-04"
+      },
+      {
+        "rule": "Budget includes reserve study's recommended contribution",
+        "status": "pass",
+        "detail": "Budgeted $207,360 vs. recommended $195,000 (106%).",
+        "citation": {
+          "doc": "02_reserve_study.pdf",
+          "page": 1,
+          "quote": "We recommend an annual reserve contribution of $195,000 to reach and maintain an adequate funding level."
+        },
+        "effective": null
+      },
+      {
+        "rule": "Reserve study <= 3 years old, by independent professional",
+        "status": "pass",
+        "detail": "Study dated Mar 10, 2025 (1.7 yrs old).",
+        "citation": {
+          "doc": "02_reserve_study.pdf",
+          "page": 1,
+          "quote": "Report date: March 10, 2025."
+        },
+        "effective": null
+      },
+      {
+        "rule": "No critical repairs outstanding",
+        "status": "pass",
+        "detail": "No structural deficiencies documented in the package.",
+        "citation": null,
+        "effective": null
+      }
+    ],
+    "summary": "Meets checked requirements"
+  },
+  "score": {
+    "overall": 88,
+    "band": "green",
+    "subscores": [
+      {
+        "key": "financial",
+        "label": "Financial (reserves)",
+        "score": 77,
+        "weight": 0.3,
+        "band": "green"
+      },
+      {
+        "key": "physical",
+        "label": "Physical condition",
+        "score": 82,
+        "weight": 0.25,
+        "band": "green"
+      },
+      {
+        "key": "legal",
+        "label": "Legal & governance",
+        "score": 100,
+        "weight": 0.15,
+        "band": "green"
+      },
+      {
+        "key": "insurance",
+        "label": "Insurance",
+        "score": 98,
+        "weight": 0.15,
+        "band": "green"
+      },
+      {
+        "key": "climate",
+        "label": "Climate exposure",
+        "score": 78,
+        "weight": 0.15,
+        "band": "green"
+      }
+    ]
+  },
+  "summary": "Maple Commons Homeowners Association, built in 2004 [01_budget.pdf p.1], has a strong reserve fund at 82% funded [02_reserve_study.pdf p.1], indicating a healthy financial position. The building's age and low deferred maintenance items contribute to its low risk profile [01_budget.pdf p.1]. However, there is a 9% increase in the annual insurance premium [05_insurance_declarations.pdf p.1], and minor sealant failures noted at window perimeters require routine maintenance [06_engineering_report.pdf p.1]. The model forecasts a 3% special assessment over the next three years, but no special assessments have been discussed by the board [03_board_minutes.pdf p.1].",
+  "elapsed_s": 68.8
+}

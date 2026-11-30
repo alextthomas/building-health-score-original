@@ -1,0 +1,1675 @@
+{
+ "id": "1700-convention-center-dr-miami-beach-fl-33139",
+ "address": "1700 CONVENTION CENTER DR, MIAMI BEACH, FL, 33139",
+ "lat": 25.792246703945,
+ "lon": -80.134934359944,
+ "city": "MIAMI BEACH",
+ "state": "FL",
+ "tract": "12086004206",
+ "county": "Miami-Dade County",
+ "analyzed_at": "2026-11-20T14:15:45",
+ "sources": {
+  "geocode": {
+   "status": "ok",
+   "data": {
+    "matched_address": "1700 CONVENTION CENTER DR, MIAMI BEACH, FL, 33139",
+    "lat": 25.792246703945,
+    "lon": -80.134934359944,
+    "city": "MIAMI BEACH",
+    "state": "FL",
+    "zip": "33139",
+    "tract_geoid": "12086004206",
+    "county_name": "Miami-Dade County",
+    "county_geoid": "12086"
+   },
+   "source": "US Census Geocoder",
+   "url": "https://geocoding.geo.census.gov/",
+   "retrieved_at": "2026-11-20T13:41:13",
+   "note": null
+  },
+  "flood": {
+   "status": "ok",
+   "data": {
+    "zone": "AE",
+    "subtype": null,
+    "sfha": true,
+    "bfe": 8.0
+   },
+   "source": "FEMA National Flood Hazard Layer",
+   "url": "https://msc.fema.gov/portal/home",
+   "retrieved_at": "2026-11-20T13:41:13",
+   "note": null
+  },
+  "nri": {
+   "status": "ok",
+   "data": {
+    "tract": "12086004206",
+    "overall_score": 53.729799150940025,
+    "overall_rating": "Relatively Low",
+    "expected_loss_rating": "Relatively Low",
+    "resilience_rating": "Relatively Low",
+    "hazards": {
+     "Coastal flooding": "Relatively Moderate",
+     "Inland flooding": "Very Low",
+     "Hurricane": "Relatively High",
+     "Wildfire": "No Rating",
+     "Earthquake": "Very Low",
+     "Tornado": "Relatively Low",
+     "Hail": "Relatively Low",
+     "Heat wave": "Relatively Low",
+     "Strong wind": "Very Low",
+     "Winter weather": "No Rating",
+     "Landslide": "No Rating",
+     "Lightning": "Relatively Low",
+     "Drought": "No Rating",
+     "Ice storm": "Not Applicable",
+     "Cold wave": "Relatively Low",
+     "Tsunami": "Insufficient Data",
+     "Volcanic activity": "Not Applicable",
+     "Avalanche": "Not Applicable"
+    }
+   },
+   "source": "FEMA National Risk Index",
+   "url": "https://hazards.fema.gov/nri/",
+   "retrieved_at": "2026-11-20T13:47:54",
+   "note": null
+  },
+  "crime": {
+   "status": "ok",
+   "data": {
+    "agency": "Miami Beach Police Department",
+    "agency_type": "City",
+    "ori": "FL0130700",
+    "year": 2024,
+    "violent_crime": {
+     "local": 1006.6,
+     "state": 257.2,
+     "us": 363.4
+    },
+    "state_name": "Florida",
+    "property_crime": {
+     "local": 7444.9,
+     "state": 1253.7,
+     "us": 1766.0
+    }
+   },
+   "source": "FBI Crime Data Explorer",
+   "url": "https://cde.ucr.cjis.gov/",
+   "retrieved_at": "2026-11-20T13:41:18",
+   "note": "Reported offenses per 100,000 residents for the local reporting agency (city/county level, not block level)."
+  },
+  "schools": {
+   "status": "ok",
+   "data": [
+    {
+     "name": "MIAMI BEACH FEINBERG/FISHER K-8",
+     "level": "combined/other",
+     "km": 0.72,
+     "address": "1420 WASHINGTON AVE, MIAMI BEACH",
+     "lat": 25.786228,
+     "lon": -80.132415
+    },
+    {
+     "name": "MIAMI BEACH SENIOR HIGH SCHOOL",
+     "level": "high",
+     "km": 0.79,
+     "address": "2231 PRAIRIE AVE, MIAMI BEACH",
+     "lat": 25.799092,
+     "lon": -80.13268
+    },
+    {
+     "name": "MIAMI BEACH SOUTH POINTE ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 2.18,
+     "address": "1050 4TH ST, MIAMI BEACH",
+     "lat": 25.772995,
+     "lon": -80.139102
+    },
+    {
+     "name": "NORTH BEACH ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 2.51,
+     "address": "4100 PRAIRIE AVE, MIAMI BEACH",
+     "lat": 25.814571,
+     "lon": -80.131162
+    },
+    {
+     "name": "MIAMI BEACH NAUTILUS MIDDLE SCHOOL",
+     "level": "middle",
+     "km": 2.53,
+     "address": "4301 N MICHIGAN AVE, MIAMI BEACH",
+     "lat": 25.815037,
+     "lon": -80.134355
+    },
+    {
+     "name": "MIAMI CHILDREN'S MUSEUM CHARTER SCHOOL",
+     "level": "combined/other",
+     "km": 4.24,
+     "address": "980 MACARTHUR CSWY, MIAMI",
+     "lat": 25.784706,
+     "lon": -80.176415
+    },
+    {
+     "name": "DISTRICT INSTRUCTIONAL CENTER (DIC)",
+     "level": "other",
+     "km": 5.49,
+     "address": "1500 BISCAYNE BLVD, MIAMI",
+     "lat": 25.789816,
+     "lon": -80.189654
+    },
+    {
+     "name": "I PREPARATORY ACADEMY",
+     "level": "combined/other",
+     "km": 5.49,
+     "address": "1500 BISCAYNE BLVD, MIAMI",
+     "lat": 25.789816,
+     "lon": -80.189654
+    },
+    {
+     "name": "GRADUATION ALLIANCE13",
+     "level": "other",
+     "km": 5.49,
+     "address": "1500 BISCAYNE BLVD, MIAMI",
+     "lat": 25.789816,
+     "lon": -80.189654
+    },
+    {
+     "name": "COLLEGE AND CAREERS",
+     "level": "other",
+     "km": 5.49,
+     "address": "1500 BISCAYNE BLVD, MIAMI",
+     "lat": 25.789816,
+     "lon": -80.189654
+    },
+    {
+     "name": "MIAMI-DADE ONLINE ACADEMY- VIRTUAL INSTRUCTION PROGRAM",
+     "level": "combined/other",
+     "km": 5.62,
+     "address": "1450 NE 2ND AVE, MIAMI",
+     "lat": 25.78893,
+     "lon": -80.190942
+    },
+    {
+     "name": "BRIDGEPREP ACADEMY OF GREATER MIAMI",
+     "level": "combined/other",
+     "km": 5.68,
+     "address": "137 NE 19TH ST, MIAMI",
+     "lat": 25.79498,
+     "lon": -80.191611
+    },
+    {
+     "name": "CHAPMAN PARTNERSHIP EARLY CHILDHOOD CENTER N",
+     "level": "preschool",
+     "km": 6.04,
+     "address": "1550 N MIAMI AVE, MIAMI",
+     "lat": 25.789966,
+     "lon": -80.195164
+    },
+    {
+     "name": "DESIGN & ARCHITECTURE SENIOR HIGH",
+     "level": "high",
+     "km": 6.09,
+     "address": "4001 NE 2ND AVE, MIAMI",
+     "lat": 25.813828,
+     "lon": -80.190853
+    },
+    {
+     "name": "NEW WORLD SCHOOL OF THE ARTS",
+     "level": "combined/other",
+     "km": 6.09,
+     "address": "25 NE 2ND ST, MIAMI",
+     "lat": 25.776326,
+     "lon": -80.193123
+    },
+    {
+     "name": "SCHOOL FOR ADVANCED STUDIES-WOLFSON",
+     "level": "combined/other",
+     "km": 6.09,
+     "address": "25 NE 2ND ST, MIAMI",
+     "lat": 25.776326,
+     "lon": -80.193123
+    },
+    {
+     "name": "MIAMI TECH AT MATER INNOVATION ACADEMY",
+     "level": "combined/other",
+     "km": 6.09,
+     "address": "25 NE 2ND ST, MIAMI",
+     "lat": 25.776326,
+     "lon": -80.193123
+    },
+    {
+     "name": "TREASURE ISLAND ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 6.16,
+     "address": "7540 E TREASURE DR, NORTH BAY VILLAGE",
+     "lat": 25.846545,
+     "lon": -80.147241
+    },
+    {
+     "name": "MIAMI ARTS CHARTER SCHOOL",
+     "level": "combined/other",
+     "km": 6.25,
+     "address": "95 NW 23RD ST, MIAMI",
+     "lat": 25.79955,
+     "lon": -80.19682
+    },
+    {
+     "name": "PHYLLIS WHEATLEY ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 6.33,
+     "address": "1801 NW 1ST PL, MIAMI",
+     "lat": 25.793505,
+     "lon": -80.19817
+    },
+    {
+     "name": "AMIKIDS MIAMI-DADE SOUTH",
+     "level": "other",
+     "km": 6.36,
+     "address": "1820 ARTHUR LAMB JR RD, MIAMI",
+     "lat": 25.739039,
+     "lon": -80.1582
+    },
+    {
+     "name": "LAW ENFORCEMENT OFFICERS MEMORIAL HIGH SCHOOL",
+     "level": "high",
+     "km": 6.55,
+     "address": "300 NW 2ND AVE, MIAMI",
+     "lat": 25.777193,
+     "lon": -80.198221
+    },
+    {
+     "name": "FREDERICK R. DOUGLASS ELEMENTARY",
+     "level": "elementary",
+     "km": 6.56,
+     "address": "314 NW 12TH ST, MIAMI",
+     "lat": 25.785288,
+     "lon": -80.200029
+    },
+    {
+     "name": "THEODORE R. AND THELMA A. GIBSON CHARTER SCHOOL",
+     "level": "combined/other",
+     "km": 6.56,
+     "address": "450 NW 14TH STREET, MIAMI",
+     "lat": 25.787657,
+     "lon": -80.20024
+    },
+    {
+     "name": "YOUNG MEN'S PREPARATORY ACADEMY",
+     "level": "combined/other",
+     "km": 6.56,
+     "address": "3001 NW 2ND AVE, MIAMI",
+     "lat": 25.804998,
+     "lon": -80.198905
+    },
+    {
+     "name": "DOWNTOWN MIAMI CHARTER SCHOOL",
+     "level": "combined/other",
+     "km": 6.65,
+     "address": "305 NW 3RD AVE, MIAMI",
+     "lat": 25.777245,
+     "lon": -80.19924
+    },
+    {
+     "name": "MAST ACADEMY",
+     "level": "combined/other",
+     "km": 6.76,
+     "address": "3979 RICKENBACKER CSWY, KEY BISCAYNE",
+     "lat": 25.738632,
+     "lon": -80.166686
+    },
+    {
+     "name": "SOUTHSIDE PREPARATORY ACADEMY",
+     "level": "combined/other",
+     "km": 6.83,
+     "address": "45 SW 13TH ST, MIAMI",
+     "lat": 25.761747,
+     "lon": -80.194191
+    },
+    {
+     "name": "PAUL LAURENCE DUNBAR K-8 CENTER",
+     "level": "combined/other",
+     "km": 6.86,
+     "address": "505 NW 20TH ST, MIAMI",
+     "lat": 25.796071,
+     "lon": -80.203364
+    },
+    {
+     "name": "ENEIDA M. HARTNER ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 6.91,
+     "address": "401 NW 29TH ST, MIAMI",
+     "lat": 25.804119,
+     "lon": -80.202658
+    },
+    {
+     "name": "BOOKER T. WASHINGTON SENIOR HIGH",
+     "level": "high",
+     "km": 7.07,
+     "address": "1200 NW 6TH AVE, MIAMI",
+     "lat": 25.786343,
+     "lon": -80.205195
+    },
+    {
+     "name": "JOSE DE DIEGO MIDDLE SCHOOL",
+     "level": "middle",
+     "km": 7.1,
+     "address": "3100 NW 5TH AVE, MIAMI",
+     "lat": 25.805802,
+     "lon": -80.204195
+    },
+    {
+     "name": "MORNINGSIDE K-8 ACADEMY",
+     "level": "combined/other",
+     "km": 7.15,
+     "address": "6620 NE 5TH AVE, MIAMI",
+     "lat": 25.836683,
+     "lon": -80.186572
+    },
+    {
+     "name": "SHADOWLAWN ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 7.15,
+     "address": "149 NW 49TH ST, MIAMI",
+     "lat": 25.821022,
+     "lon": -80.198785
+    },
+    {
+     "name": "MATER ACADEMY EAST CHARTER SCHOOL",
+     "level": "combined/other",
+     "km": 7.19,
+     "address": "450 SW 4TH ST, MIAMI",
+     "lat": 25.76981,
+     "lon": -80.202328
+    },
+    {
+     "name": "MATER ACADEMY EAST PREPARATORY",
+     "level": "combined/other",
+     "km": 7.19,
+     "address": "998 SW 1ST ST, MIAMI",
+     "lat": 25.76981,
+     "lon": -80.202328
+    },
+    {
+     "name": "TOUSSAINT L'OUVERTURE ELEMENTARY",
+     "level": "elementary",
+     "km": 7.2,
+     "address": "120 NE 59TH ST, MIAMI",
+     "lat": 25.829249,
+     "lon": -80.193967
+    },
+    {
+     "name": "LINDSEY HOPKINS TECHNICAL COLLEGE",
+     "level": "other",
+     "km": 7.33,
+     "address": "750 NW 20TH ST, MIAMI",
+     "lat": 25.7948,
+     "lon": -80.2081
+    },
+    {
+     "name": "SECONDARY STUDENT SUCCESS CENTER 802",
+     "level": "high",
+     "km": 7.33,
+     "address": "6300 NW 27TH AVE, MIAMI",
+     "lat": 25.7948,
+     "lon": -80.2081
+    },
+    {
+     "name": "MATER ACADEMY VIRTUAL CHARTER SCHOOL",
+     "level": "combined/other",
+     "km": 7.36,
+     "address": "230 SW 17TH RD, MIAMI",
+     "lat": 25.760003,
+     "lon": -80.199101
+    },
+    {
+     "name": "INTERNATIONAL STUDIES VIRTUAL ACADEMY",
+     "level": "combined/other",
+     "km": 7.36,
+     "address": "230 SW 17TH RD, MIAMI",
+     "lat": 25.760003,
+     "lon": -80.199101
+    },
+    {
+     "name": "COLEGIATE PREPARATORY ACADEMY",
+     "level": "combined/other",
+     "km": 7.36,
+     "address": "230 SW 17TH RD, MIAMI",
+     "lat": 25.760003,
+     "lon": -80.199101
+    },
+    {
+     "name": "MATER BRICKELL ACADEMY MIDDLE",
+     "level": "middle",
+     "km": 7.36,
+     "address": "230 SW 17TH RD, MIAMI",
+     "lat": 25.760003,
+     "lon": -80.199101
+    },
+    {
+     "name": "MATER BRICKELL ACADEMY HIGH",
+     "level": "high",
+     "km": 7.36,
+     "address": "230 SW 17TH RD, MIAMI",
+     "lat": 25.760003,
+     "lon": -80.199101
+    },
+    {
+     "name": "ADA MERRITT K-8 CENTER",
+     "level": "combined/other",
+     "km": 7.41,
+     "address": "660 SW 3RD ST, MIAMI",
+     "lat": 25.770507,
+     "lon": -80.204892
+    },
+    {
+     "name": "MATER INTERNATIONAL PREPARATORY",
+     "level": "other",
+     "km": 7.64,
+     "address": "795 NW 32ND ST, MIAMI",
+     "lat": 25.80652,
+     "lon": -80.209538
+    },
+    {
+     "name": "MATER ACADEMY OF INTERNATIONAL STUDIES",
+     "level": "combined/other",
+     "km": 7.64,
+     "address": "795 NW 32ND ST, MIAMI",
+     "lat": 25.80652,
+     "lon": -80.209538
+    },
+    {
+     "name": "BISCAYNE BEACH ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 7.73,
+     "address": "800 77TH ST, MIAMI BEACH",
+     "lat": 25.861367,
+     "lon": -80.126498
+    },
+    {
+     "name": "ITECH@THOMAS A EDISON EDUCATIONAL CENTER",
+     "level": "other",
+     "km": 7.85,
+     "address": "6101 NW 2ND AVE, MIAMI",
+     "lat": 25.831613,
+     "lon": -80.199995
+    },
+    {
+     "name": "LINCOLN-MARTI CHARTER SCHOOL (LITTLE HAVANA CAMPUS)",
+     "level": "combined/other",
+     "km": 7.86,
+     "address": "970-984 W FLAGLER ST, MIAMI",
+     "lat": 25.772896,
+     "lon": -80.210393
+    },
+    {
+     "name": "CHARTER HIGH SCHOOL OF THE AMERICAS",
+     "level": "high",
+     "km": 7.86,
+     "address": "988 FLAGLER ST, MIAMI",
+     "lat": 25.772896,
+     "lon": -80.210393
+    },
+    {
+     "name": "SANTA CLARA ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 7.89,
+     "address": "1051 NW 29TH TER, MIAMI",
+     "lat": 25.804668,
+     "lon": -80.212479
+    },
+    {
+     "name": "MATER ACADEMY KIWANIS",
+     "level": "combined/other",
+     "km": 7.95,
+     "address": "998 SW 1ST ST, MIAMI",
+     "lat": 25.772437,
+     "lon": -80.211196
+    },
+    {
+     "name": "MATER PREPARATORY ACADEMY",
+     "level": "combined/other",
+     "km": 8.1,
+     "address": "601 NW 12TH AVE, MIAMI",
+     "lat": 25.77952,
+     "lon": -80.214582
+    },
+    {
+     "name": "SPORTS LEADERSHIP ARTS MANAGEMENT CHARTER HIGH SCHOOL",
+     "level": "high",
+     "km": 8.15,
+     "address": "604 NW 12 AVE, MIAMI",
+     "lat": 25.77966,
+     "lon": -80.21515
+    },
+    {
+     "name": "SPORTS LEADERSHIP AND MANAGEMENT CHARTER SCHOOL MIDDLE SCHO",
+     "level": "middle",
+     "km": 8.15,
+     "address": "604 NW 12 AVE, MIAMI",
+     "lat": 25.77966,
+     "lon": -80.21515
+    },
+    {
+     "name": "YOUNG WOMENS PREPARATORY ACADEMY",
+     "level": "combined/other",
+     "km": 8.2,
+     "address": "1150 SW 1ST ST, MIAMI",
+     "lat": 25.772364,
+     "lon": -80.21385
+    },
+    {
+     "name": "RIVERSIDE ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 8.22,
+     "address": "1190 SW 2ND ST, MIAMI",
+     "lat": 25.770985,
+     "lon": -80.213525
+    },
+    {
+     "name": "MIAMI EDISON SENIOR HIGH SCHOOL",
+     "level": "high",
+     "km": 8.26,
+     "address": "6161 NW 5TH CT, MIAMI",
+     "lat": 25.831762,
+     "lon": -80.204753
+    },
+    {
+     "name": "PHYLLIS R. MILLER ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 8.33,
+     "address": "840 NE 87TH ST, MIAMI",
+     "lat": 25.854871,
+     "lon": -80.180632
+    },
+    {
+     "name": "EARLY BEGINNINGS ACADEMY",
+     "level": "combined/other",
+     "km": 8.36,
+     "address": "1411 NW 14TH AVE, MIAMI",
+     "lat": 25.788049,
+     "lon": -80.218286
+    },
+    {
+     "name": "ALPHA CHARTER OF EXCELLENCE",
+     "level": "combined/other",
+     "km": 8.39,
+     "address": "1217 SW FOURTH ST, MIAMI",
+     "lat": 25.76974,
+     "lon": -80.214921
+    },
+    {
+     "name": "EDISON PARK K-8 CENTER",
+     "level": "combined/other",
+     "km": 8.51,
+     "address": "500 NW 67TH ST, MIAMI",
+     "lat": 25.835843,
+     "lon": -80.204851
+    },
+    {
+     "name": "LENORA BRAYNON SMITH ELEMENTARY",
+     "level": "elementary",
+     "km": 8.71,
+     "address": "4700 NW 12TH AVE, MIAMI",
+     "lat": 25.818128,
+     "lon": -80.217085
+    },
+    {
+     "name": "PACE CENTER FOR GIRLS",
+     "level": "other",
+     "km": 8.74,
+     "address": "1400 NW 36TH ST, MIAMI",
+     "lat": 25.809414,
+     "lon": -80.220152
+    },
+    {
+     "name": "GEORGIA JONES AYERS MIDDLE SCHOOL",
+     "level": "middle",
+     "km": 8.87,
+     "address": "1331 NW 46TH ST, MIAMI",
+     "lat": 25.817799,
+     "lon": -80.218878
+    },
+    {
+     "name": "MATER ACADEMY (MIAMI BEACH)",
+     "level": "combined/other",
+     "km": 8.88,
+     "address": "8625 BYRON AVE, MIAMI",
+     "lat": 25.871461,
+     "lon": -80.123497
+    },
+    {
+     "name": "THENA CROWDER EARLY CHILDHOOD DIAGNOSTIC SPECIAL EDUCATION",
+     "level": "preschool",
+     "km": 8.92,
+     "address": "757 NW 66TH ST, MIAMI",
+     "lat": 25.835594,
+     "lon": -80.209906
+    },
+    {
+     "name": "ACCELERATION ACADEMIES LLC",
+     "level": "other",
+     "km": 9.02,
+     "address": "1601 NE 36TH ST, HOMESTEAD",
+     "lat": 25.809805,
+     "lon": -80.22285
+    },
+    {
+     "name": "COMSTOCK ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 9.17,
+     "address": "2420 NW 18TH AVE, MIAMI",
+     "lat": 25.7996,
+     "lon": -80.2262
+    },
+    {
+     "name": "JESSE J. MCCRARY JR. ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 9.17,
+     "address": "514 NW 77TH ST, MIAMI",
+     "lat": 25.844968,
+     "lon": -80.205425
+    },
+    {
+     "name": "CORAL WAY K-8 CENTER",
+     "level": "combined/other",
+     "km": 9.22,
+     "address": "1950 SW 13TH AVE, MIAMI",
+     "lat": 25.753903,
+     "lon": -80.216593
+    },
+    {
+     "name": "MAYA ANGELOU ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 9.3,
+     "address": "1850 NW 32ND ST, MIAMI",
+     "lat": 25.805202,
+     "lon": -80.22669
+    },
+    {
+     "name": "ORCHARD VILLA ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 9.33,
+     "address": "5720 NW 13TH AVE, MIAMI",
+     "lat": 25.827817,
+     "lon": -80.219387
+    },
+    {
+     "name": "MIAMI JACKSON SENIOR HIGH SCHOOL",
+     "level": "high",
+     "km": 9.41,
+     "address": "1751 NW 36TH ST, MIAMI",
+     "lat": 25.810776,
+     "lon": -80.22669
+    },
+    {
+     "name": "MIAMI NORTHWESTERN SENIOR HIGH",
+     "level": "high",
+     "km": 9.45,
+     "address": "1100 NW 71ST ST, MIAMI",
+     "lat": 25.838526,
+     "lon": -80.21417
+    },
+    {
+     "name": "HOLMES ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 9.53,
+     "address": "1175 NW 67TH ST, MIAMI",
+     "lat": 25.836479,
+     "lon": -80.216507
+    },
+    {
+     "name": "CITRUS GROVE K-8 CENTER",
+     "level": "combined/other",
+     "km": 9.65,
+     "address": "2121 NW 5TH ST, MIAMI",
+     "lat": 25.778537,
+     "lon": -80.230075
+    },
+    {
+     "name": "DR. MARVIN DUNN ACADEMY FOR COMMUNITY EDUCATION.",
+     "level": "combined/other",
+     "km": 9.75,
+     "address": "8950 NW 2ND AVE, EL PORTAL",
+     "lat": 25.855858,
+     "lon": -80.201981
+    },
+    {
+     "name": "KELSEY L. PHARR ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 9.86,
+     "address": "2000 NW 46TH ST, MIAMI",
+     "lat": 25.816276,
+     "lon": -80.229719
+    },
+    {
+     "name": "HORACE MANN MIDDLE SCHOOL",
+     "level": "middle",
+     "km": 9.86,
+     "address": "8950 NW 2ND AVE, EL PORTAL",
+     "lat": 25.856828,
+     "lon": -80.202474
+    },
+    {
+     "name": "SHENANDOAH ELEMENTARY SCHOOL",
+     "level": "elementary",
+     "km": 9.89,
+     "address": "1023 SW 21ST AVE, MIAMI",
+     "lat": 25.762776,
+     "lon": -80.228174
+    }
+   ],
+   "source": "NCES EDGE public school locations (2024-25)",
+   "url": "https://nces.ed.gov/programs/edge/",
+   "retrieved_at": "2026-11-20T14:12:53",
+   "note": "Nearest public schools by distance; attendance zones and quality ratings are not included (production: licensed school-ratings data). Level inferred from school name."
+  },
+  "amenities": {
+   "status": "ok",
+   "data": {
+    "grocery": {
+     "count": 8,
+     "nearest_km": 0.58,
+     "nearest": "M.B supermarket",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "M.B supermarket",
+       "km": 0.58,
+       "lat": 25.7878078,
+       "lon": -80.1319753
+      },
+      {
+       "name": "Publix",
+       "km": 0.58,
+       "lat": 25.7945753,
+       "lon": -80.1401629
+      },
+      {
+       "name": "South Beach Food Market",
+       "km": 0.62,
+       "lat": 25.7875255,
+       "lon": -80.1315998
+      },
+      {
+       "name": "Trader Joe's",
+       "km": 0.73,
+       "lat": 25.7917574,
+       "lon": -80.1422343
+      },
+      {
+       "name": "The Fresh Market",
+       "km": 0.8,
+       "lat": 25.793743,
+       "lon": -80.142768
+      },
+      {
+       "name": "Flamingo Food Market",
+       "km": 0.82,
+       "lat": 25.7876051,
+       "lon": -80.1412994
+      },
+      {
+       "name": "Publix",
+       "km": 0.9,
+       "lat": 25.7953458,
+       "lon": -80.1432137
+      },
+      {
+       "name": "Whole Foods Market",
+       "km": 1.41,
+       "lat": 25.7808918,
+       "lon": -80.1412834
+      }
+     ]
+    },
+    "pharmacy": {
+     "count": 11,
+     "nearest_km": 0.44,
+     "nearest": "CVS Pharmacy",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.44,
+       "lat": 25.7905081,
+       "lon": -80.1309575
+      },
+      {
+       "name": "Walgreens",
+       "km": 0.54,
+       "lat": 25.7909221,
+       "lon": -80.1297646
+      },
+      {
+       "name": "Walgreens",
+       "km": 0.64,
+       "lat": 25.7943845,
+       "lon": -80.1408514
+      },
+      {
+       "name": "Sobe Nails & Spa",
+       "km": 0.67,
+       "lat": 25.7907532,
+       "lon": -80.1413742
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.69,
+       "lat": 25.7957867,
+       "lon": -80.1292318
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.7,
+       "lat": 25.795841,
+       "lon": -80.1291989
+      },
+      {
+       "name": "Walgreens",
+       "km": 0.84,
+       "lat": 25.7855467,
+       "lon": -80.1311001
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.91,
+       "lat": 25.7859283,
+       "lon": -80.1407011
+      },
+      {
+       "name": "Walgreens",
+       "km": 0.99,
+       "lat": 25.7986955,
+       "lon": -80.1281848
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 1.32,
+       "lat": 25.7805909,
+       "lon": -80.132569
+      },
+      {
+       "name": "Walgreens",
+       "km": 1.39,
+       "lat": 25.7807708,
+       "lon": -80.140531
+      }
+     ]
+    },
+    "healthcare": {
+     "count": 7,
+     "nearest_km": 0.61,
+     "nearest": "DaVita Dialysis",
+     "radius_km": 2.0,
+     "points": [
+      {
+       "name": "DaVita Dialysis",
+       "km": 0.61,
+       "lat": 25.7923811,
+       "lon": -80.1410711
+      },
+      {
+       "name": "South Beach Public Health Center",
+       "km": 0.68,
+       "lat": 25.789389,
+       "lon": -80.1409546
+      },
+      {
+       "name": "Miami Beach Urgent Care",
+       "km": 1.03,
+       "lat": 25.7845296,
+       "lon": -80.140669
+      },
+      {
+       "name": "Baptist Health Primary Care | Miami Beach",
+       "km": 1.77,
+       "lat": 25.7771537,
+       "lon": -80.1404323
+      },
+      {
+       "name": "Miami Beach Community Health Center",
+       "km": 1.78,
+       "lat": 25.777233,
+       "lon": -80.1410241
+      },
+      {
+       "name": "Miami Beach Health Center",
+       "km": 1.93,
+       "lat": 25.775,
+       "lon": -80.1325
+      },
+      {
+       "name": "UHealth",
+       "km": 1.99,
+       "lat": 25.7748083,
+       "lon": -80.1392318
+      }
+     ]
+    },
+    "park": {
+     "count": 15,
+     "nearest_km": 0.22,
+     "nearest": "Pride Park",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "Pride Park",
+       "km": 0.22,
+       "lat": 25.794086,
+       "lon": -80.1358122
+      },
+      {
+       "name": "Soundscape Park",
+       "km": 0.24,
+       "lat": 25.7916705,
+       "lon": -80.132588
+      },
+      {
+       "name": "park",
+       "km": 0.28,
+       "lat": 25.7945985,
+       "lon": -80.1359224
+      },
+      {
+       "name": "Collins Park",
+       "km": 0.8,
+       "lat": 25.7970093,
+       "lon": -80.1289423
+      },
+      {
+       "name": "Flamingo Park",
+       "km": 0.94,
+       "lat": 25.7844442,
+       "lon": -80.1385947
+      },
+      {
+       "name": "Maurice Gibb Memorial Park",
+       "km": 0.99,
+       "lat": 25.792802,
+       "lon": -80.1447855
+      },
+      {
+       "name": "park",
+       "km": 1.0,
+       "lat": 25.7931091,
+       "lon": -80.1448803
+      },
+      {
+       "name": "Flamingo Park Playground",
+       "km": 1.05,
+       "lat": 25.7832255,
+       "lon": -80.1379513
+      },
+      {
+       "name": "park",
+       "km": 1.12,
+       "lat": 25.8013195,
+       "lon": -80.1300795
+      },
+      {
+       "name": "park",
+       "km": 1.12,
+       "lat": 25.7834093,
+       "lon": -80.1294741
+      },
+      {
+       "name": "Bayshore Park",
+       "km": 1.2,
+       "lat": 25.8026123,
+       "lon": -80.1314479
+      },
+      {
+       "name": "Belle Isle Park",
+       "km": 1.33,
+       "lat": 25.7910161,
+       "lon": -80.1481193
+      },
+      {
+       "name": "park",
+       "km": 1.33,
+       "lat": 25.791223,
+       "lon": -80.1481352
+      },
+      {
+       "name": "Lummus Park",
+       "km": 1.37,
+       "lat": 25.7807351,
+       "lon": -80.1299789
+      },
+      {
+       "name": "park",
+       "km": 1.38,
+       "lat": 25.803937,
+       "lon": -80.1303714
+      }
+     ]
+    },
+    "transit": {
+     "count": 49,
+     "nearest_km": 0.04,
+     "nearest": "17th Street & Convention Center Drive",
+     "radius_km": 1.0,
+     "points": [
+      {
+       "name": "17th Street & Convention Center Drive",
+       "km": 0.04,
+       "lat": 25.7921254,
+       "lon": -80.1345553
+      },
+      {
+       "name": "17th Street & Convention Center Drive",
+       "km": 0.04,
+       "lat": 25.792312,
+       "lon": -80.1345779
+      },
+      {
+       "name": "17th Street & Meridian Avenue",
+       "km": 0.09,
+       "lat": 25.792108,
+       "lon": -80.1358609
+      },
+      {
+       "name": "17th Street & Meridian Avenue",
+       "km": 0.15,
+       "lat": 25.7922707,
+       "lon": -80.1363968
+      },
+      {
+       "name": "17th Street & Meridian Avenue",
+       "km": 0.2,
+       "lat": 25.7922498,
+       "lon": -80.1369208
+      },
+      {
+       "name": "17th Street & Washington Avenue",
+       "km": 0.2,
+       "lat": 25.7923555,
+       "lon": -80.1329594
+      },
+      {
+       "name": "17th Street & Washington Avenue",
+       "km": 0.24,
+       "lat": 25.792158,
+       "lon": -80.132524
+      },
+      {
+       "name": "17th Street & Jefferson Avenue",
+       "km": 0.25,
+       "lat": 25.7920689,
+       "lon": -80.1374732
+      },
+      {
+       "name": "Washington Avenue & 17th Street",
+       "km": 0.29,
+       "lat": 25.7916941,
+       "lon": -80.1320577
+      },
+      {
+       "name": "Washington Avenue & Lincoln Road",
+       "km": 0.34,
+       "lat": 25.7910787,
+       "lon": -80.131777
+      },
+      {
+       "name": "17th Street & Michigan Avenue",
+       "km": 0.38,
+       "lat": 25.7921965,
+       "lon": -80.138682
+      },
+      {
+       "name": "Lincoln Road & Washington Avenue",
+       "km": 0.38,
+       "lat": 25.7907868,
+       "lon": -80.1315117
+      },
+      {
+       "name": "Washington Avenue & Lincoln Road",
+       "km": 0.4,
+       "lat": 25.7898933,
+       "lon": -80.1319776
+      },
+      {
+       "name": "17th Street & Michigan Avenue",
+       "km": 0.41,
+       "lat": 25.7920253,
+       "lon": -80.1390402
+      },
+      {
+       "name": "Washington Avenue & 16th Street",
+       "km": 0.41,
+       "lat": 25.789878,
+       "lon": -80.131748
+      },
+      {
+       "name": "Lincoln Road & Washington Avenue",
+       "km": 0.42,
+       "lat": 25.7906199,
+       "lon": -80.1311222
+      },
+      {
+       "name": "17th Street & Lenox Avenue",
+       "km": 0.49,
+       "lat": 25.792169,
+       "lon": -80.139864
+      },
+      {
+       "name": "Collins Avenue & 17th Street",
+       "km": 0.51,
+       "lat": 25.7925393,
+       "lon": -80.1298028
+      },
+      {
+       "name": "17th Street & Lenox Avenue",
+       "km": 0.53,
+       "lat": 25.7919812,
+       "lon": -80.1402602
+      },
+      {
+       "name": "Collins Avenue & 17th Street",
+       "km": 0.53,
+       "lat": 25.7921251,
+       "lon": -80.1296875
+      },
+      {
+       "name": "Dade Boulevard @ Michigan Avenue",
+       "km": 0.57,
+       "lat": 25.7940883,
+       "lon": -80.1402057
+      },
+      {
+       "name": "Collins Avenue & 18th Street",
+       "km": 0.57,
+       "lat": 25.7937332,
+       "lon": -80.12944
+      },
+      {
+       "name": "Collins Avenue & 18th Street",
+       "km": 0.58,
+       "lat": 25.794139,
+       "lon": -80.12957
+      },
+      {
+       "name": "Dade Boulevard @ Alton Road",
+       "km": 0.61,
+       "lat": 25.793724,
+       "lon": -80.140842
+      },
+      {
+       "name": "Washington Avenue & 15th Street",
+       "km": 0.63,
+       "lat": 25.7873287,
+       "lon": -80.131902
+      }
+     ]
+    },
+    "dining": {
+     "count": 199,
+     "nearest_km": 0.15,
+     "nearest": "Ai Tallarin",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "Ai Tallarin",
+       "km": 0.15,
+       "lat": 25.791364,
+       "lon": -80.1360269
+      },
+      {
+       "name": "Cilantro 27",
+       "km": 0.15,
+       "lat": 25.7915428,
+       "lon": -80.1362128
+      },
+      {
+       "name": "Starbucks",
+       "km": 0.17,
+       "lat": 25.7907732,
+       "lon": -80.1343353
+      },
+      {
+       "name": "Rio Station Grill",
+       "km": 0.17,
+       "lat": 25.7907533,
+       "lon": -80.1347342
+      },
+      {
+       "name": "cantinetta",
+       "km": 0.17,
+       "lat": 25.7907525,
+       "lon": -80.1346418
+      },
+      {
+       "name": "Plant Theory Creative Cuisine",
+       "km": 0.17,
+       "lat": 25.7912847,
+       "lon": -80.1362263
+      },
+      {
+       "name": "Pizza Rustica",
+       "km": 0.18,
+       "lat": 25.7907378,
+       "lon": -80.1354882
+      },
+      {
+       "name": "XO Espresso Bar",
+       "km": 0.18,
+       "lat": 25.7913916,
+       "lon": -80.1364456
+      },
+      {
+       "name": "Genuine Pizza",
+       "km": 0.19,
+       "lat": 25.7917679,
+       "lon": -80.1367552
+      },
+      {
+       "name": "Tapelia, Tapas",
+       "km": 0.2,
+       "lat": 25.7907823,
+       "lon": -80.1338455
+      },
+      {
+       "name": "7 Spices Restaurant & Lounge",
+       "km": 0.2,
+       "lat": 25.7904501,
+       "lon": -80.1346322
+      },
+      {
+       "name": "Spris",
+       "km": 0.21,
+       "lat": 25.790725,
+       "lon": -80.1361478
+      },
+      {
+       "name": "Nexxt Cafe",
+       "km": 0.21,
+       "lat": 25.7904142,
+       "lon": -80.1355573
+      },
+      {
+       "name": "Rosinella",
+       "km": 0.21,
+       "lat": 25.7907783,
+       "lon": -80.1336562
+      },
+      {
+       "name": "The Cheesecake Factory",
+       "km": 0.21,
+       "lat": 25.7904419,
+       "lon": -80.1344549
+      },
+      {
+       "name": "Cortadito",
+       "km": 0.22,
+       "lat": 25.7910648,
+       "lon": -80.1367153
+      },
+      {
+       "name": "YUCA",
+       "km": 0.24,
+       "lat": 25.7907845,
+       "lon": -80.1332204
+      },
+      {
+       "name": "Maya Tapas & Grill",
+       "km": 0.25,
+       "lat": 25.7907073,
+       "lon": -80.1367906
+      },
+      {
+       "name": "Havana 1957",
+       "km": 0.27,
+       "lat": 25.7907011,
+       "lon": -80.1370435
+      },
+      {
+       "name": "Montalcino",
+       "km": 0.29,
+       "lat": 25.7906996,
+       "lon": -80.1373116
+      },
+      {
+       "name": "Mil\u0101",
+       "km": 0.29,
+       "lat": 25.790138,
+       "lon": -80.136669
+      },
+      {
+       "name": "Starbucks",
+       "km": 0.3,
+       "lat": 25.7903766,
+       "lon": -80.1371388
+      },
+      {
+       "name": "taste BAKERY cafe",
+       "km": 0.31,
+       "lat": 25.7914556,
+       "lon": -80.1378548
+      },
+      {
+       "name": "oh! mexico",
+       "km": 0.32,
+       "lat": 25.7903715,
+       "lon": -80.1372961
+      },
+      {
+       "name": "Bella Cuba",
+       "km": 0.35,
+       "lat": 25.7909549,
+       "lon": -80.1316981
+      }
+     ]
+    },
+    "fitness": {
+     "count": 19,
+     "nearest_km": 0.69,
+     "nearest": "Rumble",
+     "radius_km": 2.0,
+     "points": [
+      {
+       "name": "Rumble",
+       "km": 0.69,
+       "lat": 25.7918004,
+       "lon": -80.1417592
+      },
+      {
+       "name": "SoBe Fit Body",
+       "km": 0.71,
+       "lat": 25.7896585,
+       "lon": -80.1413836
+      },
+      {
+       "name": "Tropical Vinyasa",
+       "km": 0.74,
+       "lat": 25.7941828,
+       "lon": -80.1420436
+      },
+      {
+       "name": "Anatomy at 1220",
+       "km": 0.77,
+       "lat": 25.7952783,
+       "lon": -80.1418761
+      },
+      {
+       "name": "fitness",
+       "km": 0.77,
+       "lat": 25.7940283,
+       "lon": -80.1423351
+      },
+      {
+       "name": "Hauser Bayside Pilates",
+       "km": 0.81,
+       "lat": 25.794283,
+       "lon": -80.1427081
+      },
+      {
+       "name": "Modo Yoga",
+       "km": 0.83,
+       "lat": 25.7953654,
+       "lon": -80.1424463
+      },
+      {
+       "name": "fitness",
+       "km": 0.89,
+       "lat": 25.7847377,
+       "lon": -80.1379926
+      },
+      {
+       "name": "World Famous 5th Street Gym",
+       "km": 0.9,
+       "lat": 25.7865461,
+       "lon": -80.1412811
+      },
+      {
+       "name": "fitness",
+       "km": 0.96,
+       "lat": 25.7841903,
+       "lon": -80.138295
+      },
+      {
+       "name": "Crunch Fitness",
+       "km": 0.99,
+       "lat": 25.7838156,
+       "lon": -80.1318353
+      },
+      {
+       "name": "Flamingo Park Tennis Center",
+       "km": 1.08,
+       "lat": 25.7827776,
+       "lon": -80.1372631
+      },
+      {
+       "name": "Police Athletic League (PAL) Gym Miami Beach)",
+       "km": 1.18,
+       "lat": 25.7820828,
+       "lon": -80.1383537
+      },
+      {
+       "name": "Scott Rakow Youth Center",
+       "km": 1.4,
+       "lat": 25.8039788,
+       "lon": -80.1298439
+      },
+      {
+       "name": "Synergy Yoga Center",
+       "km": 1.59,
+       "lat": 25.7790711,
+       "lon": -80.1411048
+      },
+      {
+       "name": "South Beach Boxing",
+       "km": 1.65,
+       "lat": 25.7774652,
+       "lon": -80.1331672
+      },
+      {
+       "name": "Yoga Lab",
+       "km": 1.77,
+       "lat": 25.7764027,
+       "lon": -80.1328414
+      },
+      {
+       "name": "Equinox",
+       "km": 1.91,
+       "lat": 25.7751779,
+       "lon": -80.1330325
+      },
+      {
+       "name": "Stretch Zone",
+       "km": 1.95,
+       "lat": 25.7747561,
+       "lon": -80.1357955
+      }
+     ]
+    },
+    "library": {
+     "count": 2,
+     "nearest_km": 0.69,
+     "nearest": "Miami Beach Public Library",
+     "radius_km": 2.0,
+     "points": [
+      {
+       "name": "Miami Beach Public Library",
+       "km": 0.69,
+       "lat": 25.7962884,
+       "lon": -80.1296863
+      },
+      {
+       "name": "Miami-Dade Public Library, Miami Beach Regional",
+       "km": 0.89,
+       "lat": 25.7980181,
+       "lon": -80.1288444
+      }
+     ]
+    }
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-11-20T14:15:02",
+   "note": "Straight-line distances. Community-mapped; coverage varies by area. \u00a9 OpenStreetMap contributors (ODbL)."
+  },
+  "environment": {
+   "status": "ok",
+   "data": {
+    "major road": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.6
+    },
+    "railway": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.6
+    },
+    "airport": {
+     "nearest_km": 4.37,
+     "nearest": "Watson Island International Seaplane Base",
+     "radius_km": 6.0
+    },
+    "industrial area": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.5
+    },
+    "landfill": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 2.0
+    },
+    "power plant": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 2.0
+    }
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-11-20T14:15:02",
+   "note": "Proximity to noise/environmental sources. \u00a9 OpenStreetMap contributors (ODbL)."
+  },
+  "housing": {
+   "status": "ok",
+   "data": {
+    "median_home_value": 435800.0,
+    "median_gross_rent": 1780.0,
+    "owner_occupied_pct": 41.9,
+    "median_year_built": 1970.0,
+    "release": "ACS 2024 5-year",
+    "geography": "census tract"
+   },
+   "source": "US Census ACS 5-year (via Census Reporter)",
+   "url": "https://censusreporter.org/",
+   "retrieved_at": "2026-11-20T13:42:01",
+   "note": null
+  }
+ },
+ "sections": {
+  "hazards": {
+   "score": 35,
+   "reasons": [
+    "FEMA flood zone AE: Special Flood Hazard Area (1% annual chance flood)",
+    "Hurricane: Relatively High (FEMA National Risk Index)"
+   ],
+   "label": "Natural hazards & flood"
+  },
+  "safety": {
+   "score": 0,
+   "reasons": [
+    "Violent crime: 1,007 per 100k (3.9x the Florida rate; US 363)",
+    "Property crime: 7,445 per 100k (5.9x the Florida rate; US 1,766)",
+    "Reporting agency: Miami Beach Police Department (2024); city/county level, not block level"
+   ],
+   "label": "Reported crime"
+  },
+  "schools": {
+   "score": 97,
+   "reasons": [
+    "Nearest elementary: Miami Beach South Pointe Elementary School (2.2 km)",
+    "Nearest middle: Miami Beach Nautilus Middle School (2.5 km)",
+    "Nearest high: Miami Beach Senior High School (0.8 km)",
+    "Distance only - assigned schools and bus service depend on district attendance zones"
+   ],
+   "label": "School access"
+  },
+  "convenience": {
+   "score": 100,
+   "reasons": [
+    "Grocery: 0.6 km, walkable (8 within 1.5 km)",
+    "Healthcare: 0.6 km, walkable (7 within 2 km)",
+    "Pharmacy: 0.4 km, walkable (11 within 1.5 km)",
+    "Park/playground: 0.2 km, walkable (15 within 1.5 km)",
+    "Restaurants/caf\u00e9s: 0.1 km, walkable (199 within 1.5 km)",
+    "Library: 0.7 km, walkable (2 within 2 km)",
+    "Gym/sports: 0.7 km, walkable (19 within 2 km)",
+    "Transit stop: 0.0 km"
+   ],
+   "label": "Everyday convenience"
+  },
+  "quiet": {
+   "score": 88,
+   "reasons": [
+    "Airport within 6 km (4.4 km)"
+   ],
+   "label": "Noise & environment"
+  }
+ },
+ "default_weights": {
+  "hazards": 3,
+  "safety": 3,
+  "schools": 2,
+  "convenience": 2,
+  "quiet": 2
+ },
+ "fit": 56,
+ "implications": [
+  {
+   "severity": "high",
+   "title": "Flood insurance likely required",
+   "detail": "Zone AE is a FEMA Special Flood Hazard Area. Federally backed mortgages require flood insurance; get an elevation certificate and NFIP/private quotes before making an offer.",
+   "source": "FEMA NFHL"
+  },
+  {
+   "severity": "high",
+   "title": "Wind/hurricane exposure",
+   "detail": "Expect a separate hurricane/named-storm deductible. Ask for a wind-mitigation inspection, roof age, and impact-rated openings.",
+   "source": "FEMA NRI"
+  },
+  {
+   "severity": "medium",
+   "title": "Older housing stock in this area",
+   "detail": "Median year built here is 1970. Homes built before 1978 require a lead-based paint disclosure; also ask about asbestos, wiring, and plumbing updates.",
+   "source": "US Census ACS"
+  },
+  {
+   "severity": "medium",
+   "title": "Higher reported crime than state average",
+   "detail": "Reported rates are city/county-wide. Review local police incident maps for the specific blocks and ask about building security.",
+   "source": "FBI CDE"
+  },
+  {
+   "severity": "low",
+   "title": "Airport nearby",
+   "detail": "An airport is 4.4 km away; check the airport's published noise contours and flight paths.",
+   "source": "OpenStreetMap"
+  }
+ ],
+ "model": "qwen2.5:32b",
+ "brief": {
+  "what_to_know": [
+   "The property is located in a Special Flood Hazard Area (SFHA) with a Base Flood Elevation (BFE) of 8.0 feet, indicating a high risk of flooding [FEMA flood map].",
+   "The property is rated with a relatively low overall risk by FEMA, but it has relatively moderate risk for coastal flooding and relatively high risk for hurricanes [FEMA Risk Index].",
+   "The nearest schools include Miami Beach Feinberg/Fisher K-8 (0.72 km) and Miami Beach Senior High School (0.79 km), among others [NCES schools].",
+   "The area has a median home value of $435,800 and a median gross rent of $1,780, with 41.9% of the housing units being owner-occupied [Census ACS].",
+   "The property is close to various amenities such as a grocery store (0.58 km), pharmacy (0.44 km), and dining options (0.15 km) [OpenStreetMap].",
+   "Miami Beach Police Department reports a higher rate of violent crime (1,006.6 per 100k) and property crime (7,444.9 per 100k) compared to the state and national averages [FBI crime data]."
+  ],
+  "questions": [
+   "Can you provide more details on the flood insurance requirements for this property?",
+   "What are the typical costs and coverage limits for wind/hurricane insurance in this area?",
+   "Are there any specific flood mitigation measures in place for this property?",
+   "How does the property's age and condition compare to the median year built of 1970 in the area?",
+   "What are the noise levels like due to the nearby airport, and are there any noise mitigation measures in place?"
+  ]
+ },
+ "elapsed_s": 9.9
+}

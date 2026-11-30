@@ -1,0 +1,469 @@
+{
+ "id": "5555-skyway-paradise-ca-95969",
+ "address": "5555 SKYWAY, PARADISE, CA, 95969",
+ "lat": 39.749169297737,
+ "lon": -121.633437966119,
+ "city": "PARADISE",
+ "state": "CA",
+ "tract": "06007002200",
+ "county": "Butte County",
+ "analyzed_at": "2026-11-20T14:17:52",
+ "sources": {
+  "geocode": {
+   "status": "ok",
+   "data": {
+    "matched_address": "5555 SKYWAY, PARADISE, CA, 95969",
+    "lat": 39.749169297737,
+    "lon": -121.633437966119,
+    "city": "PARADISE",
+    "state": "CA",
+    "zip": "95969",
+    "tract_geoid": "06007002200",
+    "county_name": "Butte County",
+    "county_geoid": "06007"
+   },
+   "source": "US Census Geocoder",
+   "url": "https://geocoding.geo.census.gov/",
+   "retrieved_at": "2026-11-20T13:42:02",
+   "note": null
+  },
+  "flood": {
+   "status": "ok",
+   "data": {
+    "zone": "X",
+    "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+    "sfha": false,
+    "bfe": -9999.0
+   },
+   "source": "FEMA National Flood Hazard Layer",
+   "url": "https://msc.fema.gov/portal/home",
+   "retrieved_at": "2026-11-20T13:42:02",
+   "note": null
+  },
+  "nri": {
+   "status": "ok",
+   "data": {
+    "tract": "06007002200",
+    "overall_score": 73.74930136872273,
+    "overall_rating": "Relatively Moderate",
+    "expected_loss_rating": "Relatively Moderate",
+    "resilience_rating": "Relatively Moderate",
+    "hazards": {
+     "Coastal flooding": "Not Applicable",
+     "Inland flooding": "Relatively Moderate",
+     "Hurricane": "Not Applicable",
+     "Wildfire": "Relatively High",
+     "Earthquake": "Relatively Moderate",
+     "Tornado": "Very Low",
+     "Hail": "Very Low",
+     "Heat wave": "Relatively Low",
+     "Strong wind": "Very Low",
+     "Winter weather": "Relatively Low",
+     "Landslide": "Relatively Moderate",
+     "Lightning": "Relatively Low",
+     "Drought": "Relatively Low",
+     "Ice storm": "Not Applicable",
+     "Cold wave": "No Rating",
+     "Tsunami": "Not Applicable",
+     "Volcanic activity": "Very Low",
+     "Avalanche": "Not Applicable"
+    }
+   },
+   "source": "FEMA National Risk Index",
+   "url": "https://hazards.fema.gov/nri/",
+   "retrieved_at": "2026-11-20T13:50:14",
+   "note": null
+  },
+  "crime": {
+   "status": "unavailable",
+   "data": null,
+   "source": "crime",
+   "url": "",
+   "retrieved_at": "2026-11-20T14:16:01",
+   "note": "RateLimited: rate limited by the data provider - try again later"
+  },
+  "schools": {
+   "status": "ok",
+   "data": [
+    {
+     "name": "HomeTech Charter",
+     "level": "combined/other",
+     "km": 1.02,
+     "address": "6249 Skyway, Paradise",
+     "lat": 39.756518,
+     "lon": -121.626318
+    },
+    {
+     "name": "Achieve Charter School of Paradise Inc.",
+     "level": "combined/other",
+     "km": 1.65,
+     "address": "771 Elliott Rd., Paradise",
+     "lat": 39.760533,
+     "lon": -121.62107
+    },
+    {
+     "name": "Paradise Junior High",
+     "level": "middle",
+     "km": 1.74,
+     "address": "5657 Recreation Dr., Paradise",
+     "lat": 39.750975,
+     "lon": -121.613183
+    },
+    {
+     "name": "Paradise Elementary",
+     "level": "elementary",
+     "km": 1.94,
+     "address": "588 Pearson Rd., Paradise",
+     "lat": 39.751626,
+     "lon": -121.610941
+    },
+    {
+     "name": "Paradise Senior High",
+     "level": "high",
+     "km": 2.16,
+     "address": "5911 Maxwell Dr., Paradise",
+     "lat": 39.7612,
+     "lon": -121.6136
+    },
+    {
+     "name": "Paradise eLearning Academy",
+     "level": "combined/other",
+     "km": 2.16,
+     "address": "5911 Maxwell Dr., Paradise",
+     "lat": 39.7612,
+     "lon": -121.6136
+    },
+    {
+     "name": "Ridgeview High (Continuation)",
+     "level": "high",
+     "km": 2.34,
+     "address": "5944 Maxwell Dr., Paradise",
+     "lat": 39.762169,
+     "lon": -121.611974
+    },
+    {
+     "name": "Paradise Charter Middle",
+     "level": "middle",
+     "km": 4.07,
+     "address": "6473 Clark Rd., Paradise",
+     "lat": 39.773296,
+     "lon": -121.597659
+    },
+    {
+     "name": "Paradise Unified Special Education",
+     "level": "other",
+     "km": 5.0,
+     "address": "6696 Clark Rd., Paradise",
+     "lat": 39.778697,
+     "lon": -121.589291
+    },
+    {
+     "name": "Ponderosa Elementary",
+     "level": "elementary",
+     "km": 5.36,
+     "address": "6593 Pentz Rd., Paradise",
+     "lat": 39.775704,
+     "lon": -121.581104
+    },
+    {
+     "name": "Paradise Ridge Elementary",
+     "level": "elementary",
+     "km": 5.36,
+     "address": "6593 Pentz Rd., Paradise",
+     "lat": 39.775704,
+     "lon": -121.581104
+    },
+    {
+     "name": "Children's Community Charter",
+     "level": "combined/other",
+     "km": 6.02,
+     "address": "6830 Pentz Rd, Paradise",
+     "lat": 39.783741,
+     "lon": -121.579258
+    },
+    {
+     "name": "Pine Ridge",
+     "level": "other",
+     "km": 7.62,
+     "address": "13878 Compton Dr., Magalia",
+     "lat": 39.812867,
+     "lon": -121.600506
+    }
+   ],
+   "source": "NCES EDGE public school locations (2024-25)",
+   "url": "https://nces.ed.gov/programs/edge/",
+   "retrieved_at": "2026-11-20T14:16:01",
+   "note": "Nearest public schools by distance; attendance zones and quality ratings are not included (production: licensed school-ratings data). Level inferred from school name."
+  },
+  "amenities": {
+   "status": "ok",
+   "data": {
+    "grocery": {
+     "count": 1,
+     "nearest_km": 4.84,
+     "nearest": "Save Mart Supermarket",
+     "radius_km": 8.0,
+     "points": [
+      {
+       "name": "Save Mart Supermarket",
+       "km": 4.84,
+       "lat": 39.776624,
+       "lon": -121.5894816
+      }
+     ]
+    },
+    "pharmacy": {
+     "count": 1,
+     "nearest_km": 2.95,
+     "nearest": "Walgreens",
+     "radius_km": 8.0,
+     "points": [
+      {
+       "name": "Walgreens",
+       "km": 2.95,
+       "lat": 39.7698462,
+       "lon": -121.6117804
+      }
+     ]
+    },
+    "healthcare": {
+     "count": 2,
+     "nearest_km": 0.53,
+     "nearest": "healthcare",
+     "radius_km": 2.0,
+     "points": [
+      {
+       "name": "healthcare",
+       "km": 0.53,
+       "lat": 39.7464445,
+       "lon": -121.6385498
+      },
+      {
+       "name": "Adventist Health",
+       "km": 0.69,
+       "lat": 39.7464531,
+       "lon": -121.640676
+      }
+     ]
+    },
+    "park": {
+     "count": 2,
+     "nearest_km": 0.96,
+     "nearest": "Paradise Community Park",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "Paradise Community Park",
+       "km": 0.96,
+       "lat": 39.7532669,
+       "lon": -121.6236081
+      },
+      {
+       "name": "park",
+       "km": 1.0,
+       "lat": 39.7537534,
+       "lon": -121.6233085
+      }
+     ]
+    },
+    "transit": {
+     "count": 0,
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 1.0,
+     "points": []
+    },
+    "dining": {
+     "count": 1,
+     "nearest_km": 1.21,
+     "nearest": "Starbucks",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "Starbucks",
+       "km": 1.21,
+       "lat": 39.7576279,
+       "lon": -121.6245385
+      }
+     ]
+    },
+    "fitness": {
+     "count": 1,
+     "nearest_km": 1.75,
+     "nearest": "fitness",
+     "radius_km": 2.0,
+     "points": [
+      {
+       "name": "fitness",
+       "km": 1.75,
+       "lat": 39.749274,
+       "lon": -121.6129512
+      }
+     ]
+    },
+    "library": {
+     "count": 1,
+     "nearest_km": 2.53,
+     "nearest": "Paradise Branch Butte County Library",
+     "radius_km": 12.0,
+     "points": [
+      {
+       "name": "Paradise Branch Butte County Library",
+       "km": 2.53,
+       "lat": 39.7579695,
+       "lon": -121.6062018
+      }
+     ]
+    }
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-11-20T14:17:52",
+   "note": "Straight-line distances. Community-mapped; coverage varies by area. \u00a9 OpenStreetMap contributors (ODbL)."
+  },
+  "environment": {
+   "status": "ok",
+   "data": {
+    "major road": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.6
+    },
+    "railway": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.6
+    },
+    "airport": {
+     "nearest_km": 4.5,
+     "nearest": "Paradise Skypark",
+     "radius_km": 6.0
+    },
+    "industrial area": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.5
+    },
+    "landfill": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 2.0
+    },
+    "power plant": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 2.0
+    }
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-11-20T14:17:52",
+   "note": "Proximity to noise/environmental sources. \u00a9 OpenStreetMap contributors (ODbL)."
+  },
+  "housing": {
+   "status": "ok",
+   "data": {
+    "median_home_value": 532600.0,
+    "median_gross_rent": 1125.0,
+    "owner_occupied_pct": 85.5,
+    "median_year_built": 2000.0,
+    "release": "ACS 2024 5-year",
+    "geography": "census tract"
+   },
+   "source": "US Census ACS 5-year (via Census Reporter)",
+   "url": "https://censusreporter.org/",
+   "retrieved_at": "2026-11-20T13:43:28",
+   "note": null
+  }
+ },
+ "sections": {
+  "hazards": {
+   "score": 61,
+   "reasons": [
+    "Wildfire: Relatively High (FEMA National Risk Index)",
+    "FEMA flood zone X: minimal flood hazard"
+   ],
+   "label": "Natural hazards & flood"
+  },
+  "safety": {
+   "score": null,
+   "reasons": [
+    "Crime data unavailable for this area"
+   ],
+   "label": "Reported crime"
+  },
+  "schools": {
+   "score": 98,
+   "reasons": [
+    "Nearest elementary: Paradise Elementary (1.9 km)",
+    "Nearest middle: Paradise Junior High (1.7 km)",
+    "Nearest high: Paradise Senior High (2.2 km)",
+    "Distance only - assigned schools and bus service depend on district attendance zones"
+   ],
+   "label": "School access"
+  },
+  "convenience": {
+   "score": 83,
+   "reasons": [
+    "Grocery: 4.8 km, short drive (1 within 8 km)",
+    "Healthcare: 0.5 km, walkable (2 within 2 km)",
+    "Pharmacy: 3.0 km, short drive (1 within 8 km)",
+    "Park/playground: 1.0 km, short drive (2 within 1.5 km)",
+    "Restaurants/caf\u00e9s: 1.2 km, short drive (1 within 1.5 km)",
+    "Library: 2.5 km, short drive (1 within 12 km)",
+    "Gym/sports: 1.8 km, short drive (1 within 2 km)",
+    "Car-dependent: no transit stop within 1 km"
+   ],
+   "label": "Everyday convenience"
+  },
+  "quiet": {
+   "score": 88,
+   "reasons": [
+    "Airport within 6 km (4.5 km)"
+   ],
+   "label": "Noise & environment"
+  }
+ },
+ "default_weights": {
+  "hazards": 3,
+  "safety": 3,
+  "schools": 2,
+  "convenience": 2,
+  "quiet": 2
+ },
+ "fit": 80,
+ "implications": [
+  {
+   "severity": "high",
+   "title": "Wildfire insurability",
+   "detail": "Insurers in high wildfire areas may non-renew or require hardening. Get insurance quotes early; check defensible space and ember-resistant vents.",
+   "source": "FEMA NRI"
+  },
+  {
+   "severity": "low",
+   "title": "Airport nearby",
+   "detail": "An airport is 4.5 km away; check the airport's published noise contours and flight paths.",
+   "source": "OpenStreetMap"
+  }
+ ],
+ "model": "qwen2.5:32b",
+ "brief": {
+  "what_to_know": [
+   "The property is located in a zone of minimal flood hazard, with no Base Flood Elevation (BFE) specified [FEMA flood map].",
+   "The overall risk according to FEMA is relatively moderate, with specific hazards including relatively high wildfire risk and relatively moderate inland flooding, earthquake, and landslide risks [FEMA Risk Index].",
+   "The nearest schools include HomeTech Charter (1.02 km), Achieve Charter School of Paradise Inc. (1.65 km), Paradise Junior High (1.74 km), Paradise Elementary (1.94 km), Paradise Senior High (2.16 km), and Paradise eLearning Academy (2.16 km) [NCES schools].",
+   "The area offers convenient access to healthcare (0.53 km), a park (0.96 km), dining (1.21 km), and a pharmacy (2.95 km), with a grocery store located 4.84 km away [OpenStreetMap].",
+   "The median home value in the area is $532,600, with a median gross rent of $1,125, and 85.5% of the properties are owner-occupied [Census ACS].",
+   "The nearest airport is located 4.5 km away, which may affect noise levels [OpenStreetMap]."
+  ],
+  "questions": [
+   "Can you provide more details on the wildfire mitigation measures in place for the property?",
+   "What is the history of insurance coverage for properties in this area, particularly regarding wildfire?",
+   "Are there any specific flood mitigation measures or systems installed in the property?",
+   "How has the property been maintained in terms of earthquake and landslide preparedness?",
+   "What are the typical noise levels due to the nearby airport, and are there any plans for noise reduction measures?",
+   "Can you provide information on the property's proximity to public transportation options?"
+  ]
+ },
+ "elapsed_s": 122.2
+}

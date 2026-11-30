@@ -1,0 +1,15 @@
+{
+  "id": "sierra-ridge",
+  "short": "Sierra Ridge",
+  "name": "Sierra Ridge Condominium Owners Association",
+  "address": "88 Ridgecrest Way, Pine Hollow, CA 95949",
+  "state": "CA",
+  "coastal": false,
+  "climate": {
+    "flood": 10,
+    "wind": 35,
+    "wildfire": 88,
+    "heat": 60
+  },
+  "climate_source": "Illustrative climate exposure (PoC). Production: FEMA NFHL, NOAA, USFS wildfire hazard, First Street-style models."
+}

@@ -1,0 +1,232 @@
+"""Specs for the four FICTIONAL demo buildings (names, addresses, firms are invented).
+
+Each spec drives the PDF document package generator. Numbers are chosen so the
+expected outcomes are: Bayview -> Red, Maple -> Green, Sierra -> Amber,
+Harbor Point -> fails Fannie Mae contribution + study-age rules.
+"""
+from __future__ import annotations
+
+BUILDINGS: list[dict] = [
+    {
+        "id": "bayview-towers",
+        "name": "Bayview Towers Condominium Association, Inc.",
+        "short": "Bayview Towers",
+        "address": "1200 Gulf Breeze Boulevard, Port Solano, FL 33790",
+        "state": "FL", "year_built": 1978, "stories": 12, "units": 144, "coastal": True,
+        "fiscal_year": 2027,
+        "assessment_income": 2_880_000, "reserve_contribution": 374_400,
+        "recommended_contribution": 720_000,
+        "reserve_balance": 1_240_000, "fully_funded_balance": 4_000_000,
+        "study_date": "September 15, 2025", "study_firm": "Gulfline Reserve Consultants, LLC",
+        "components": [
+            ("Balcony & slab concrete restoration", 2, 6_500_000),
+            ("Roof membrane replacement", 3, 610_000),
+            ("Elevator modernization (3 cabs)", 1, 540_000),
+            ("Exterior paint & waterproofing", 4, 380_000),
+            ("Pool deck resurfacing", 6, 145_000),
+            ("Fire alarm system", 8, 210_000),
+        ],
+        "structural": {
+            "title": "Structural Integrity Reserve Study (SIRS) - Milestone Inspection Phase II Summary",
+            "firm": "Coastal Structural Engineering Group, P.A.",
+            "date": "July 22, 2026",
+            "findings": [
+                "Widespread concrete spalling was observed on balcony slabs on floors 6 through 12, with exposed and corroded reinforcing steel at 41 of 72 inspected balconies.",
+                "The engineer of record classifies the balcony slab deterioration as substantial structural deterioration requiring repair within 12 months.",
+                "Estimated cost of concrete restoration and balcony rail replacement is $6,500,000.",
+            ],
+            "concern": True,
+        },
+        "minutes": [
+            ("August 12, 2026", [
+                "The engineer presented the Phase II milestone inspection findings. Directors discussed the balcony spalling and the 12-month repair deadline.",
+                "Treasurer reported that current reserves of approximately $1.24 million are insufficient to fund the $6.5 million concrete restoration.",
+                "The board discussed a special assessment of approximately $45,000 per unit to fund the concrete restoration project.",
+                "The elevator modernization project was deferred again to fiscal year 2028 due to funding constraints.",
+            ]),
+            ("October 14, 2026", [
+                "Motion carried to approve a special assessment of $45,000 per unit, payable in four quarterly installments beginning January 2027.",
+                "Management reported 23 owners have requested payment plans and several units are listed for sale.",
+                "The board noted that the master insurance carrier has indicated renewal is conditioned on completing the concrete restoration.",
+                "Exterior waterproofing scheduled for 2026 has been deferred pending completion of concrete work.",
+            ]),
+        ],
+        "insurance": {
+            "carrier": "Sunshine Coastal Mutual Insurance Company",
+            "premium": 1_180_000, "prior_premium": 492_000,
+            "limit": "$58,000,000 building replacement cost",
+            "deductible": "Named storm deductible: 5% of total insured value; all other perils: $50,000",
+            "notes": [
+                "Renewal premium increased from $492,000 to $1,180,000.",
+                "Carrier reserves the right to non-renew this policy if concrete restoration is not substantially complete by the next renewal date.",
+            ],
+            "nonrenewal": True,
+        },
+        "litigation": None,
+        "prior_sa": "No special assessments were levied between 2021 and 2025.",
+        "climate": {"flood": 85, "wind": 90, "wildfire": 5, "heat": 70},
+    },
+    {
+        "id": "maple-commons",
+        "name": "Maple Commons Homeowners Association",
+        "short": "Maple Commons",
+        "address": "450 Maple Commons Drive, Maple Grove, OH 43082",
+        "state": "OH", "year_built": 2004, "stories": 3, "units": 96, "coastal": False,
+        "fiscal_year": 2027,
+        "assessment_income": 1_152_000, "reserve_contribution": 207_360,
+        "recommended_contribution": 195_000,
+        "reserve_balance": 1_640_000, "fully_funded_balance": 2_000_000,
+        "study_date": "March 10, 2025", "study_firm": "Buckeye Reserve Advisors, Inc.",
+        "components": [
+            ("Asphalt paving - mill & overlay", 5, 260_000),
+            ("Siding & trim repairs", 7, 310_000),
+            ("Roof replacement (replaced 2021)", 22, 1_150_000),
+            ("Clubhouse HVAC", 6, 48_000),
+            ("Retaining walls", 15, 95_000),
+        ],
+        "structural": {
+            "title": "Periodic Visual Condition Assessment",
+            "firm": "Heartland Building Diagnostics, LLC",
+            "date": "April 2, 2026",
+            "findings": [
+                "No structural deficiencies were observed during the visual assessment.",
+                "Roofs were replaced in 2021 and are in good condition.",
+                "Minor sealant failure was noted at several window perimeters and is addressed through routine maintenance.",
+            ],
+            "concern": False,
+        },
+        "minutes": [
+            ("June 9, 2026", [
+                "The board approved the landscaping contract renewal for 2027.",
+                "Treasurer reported the association is 82% funded and contributions meet the reserve study recommendation.",
+                "The board confirmed that no special assessments are anticipated.",
+            ]),
+            ("September 15, 2026", [
+                "The 2027 budget was adopted with a 3% assessment increase.",
+                "Paving project bids will be solicited in 2028 as planned in the reserve study.",
+            ]),
+        ],
+        "insurance": {
+            "carrier": "Great Lakes Property Insurance Company",
+            "premium": 86_000, "prior_premium": 79_000,
+            "limit": "$31,000,000 building replacement cost",
+            "deductible": "All perils deductible: $25,000",
+            "notes": ["Renewal premium increased from $79,000 to $86,000."],
+            "nonrenewal": False,
+        },
+        "litigation": None,
+        "prior_sa": "No special assessments have been levied in the past ten years.",
+        "climate": {"flood": 15, "wind": 30, "wildfire": 3, "heat": 25},
+    },
+    {
+        "id": "sierra-ridge",
+        "name": "Sierra Ridge Condominium Owners Association",
+        "short": "Sierra Ridge",
+        "address": "88 Ridgecrest Way, Pine Hollow, CA 95949",
+        "state": "CA", "year_built": 1996, "stories": 4, "units": 120, "coastal": False,
+        "fiscal_year": 2027,
+        "assessment_income": 1_800_000, "reserve_contribution": 279_000,
+        "recommended_contribution": 300_000,
+        "reserve_balance": 1_450_000, "fully_funded_balance": 2_500_000,
+        "study_date": "June 20, 2024", "study_firm": "Golden Range Reserve Studies",
+        "components": [
+            ("Roof replacement (original 1996)", 2, 920_000),
+            ("Ember-resistant vents & defensible space", 1, 1_100_000),
+            ("Exterior paint", 4, 290_000),
+            ("Balcony waterproofing", 6, 240_000),
+            ("Paving", 9, 180_000),
+        ],
+        "structural": {
+            "title": "Building Condition Assessment",
+            "firm": "Sierra Foothill Engineering",
+            "date": "May 5, 2026",
+            "findings": [
+                "No structural deficiencies were identified.",
+                "The original 1996 roofs are at the end of their useful life, with granule loss and several active leaks reported.",
+            ],
+            "concern": False,
+        },
+        "minutes": [
+            ("July 18, 2026", [
+                "Management reported that Golden State Property & Casualty issued a notice of non-renewal for the master policy effective July 1, 2026.",
+                "Coverage was placed with a surplus lines carrier at a significantly higher premium and a lower coverage limit.",
+                "The board approved a 22% increase in monthly assessments to cover the insurance cost increase.",
+            ]),
+            ("October 3, 2026", [
+                "Directors discussed the $1.1 million wildfire hardening project required by the new carrier.",
+                "The board will revisit a possible special assessment in the first quarter of 2027 if the hardening project cannot be funded from reserves.",
+                "Roof replacement was deferred to 2027.",
+            ]),
+        ],
+        "insurance": {
+            "carrier": "Summit Excess & Surplus Lines Company (non-admitted)",
+            "premium": 640_000, "prior_premium": 165_000,
+            "limit": "$25,000,000 (prior policy limit: $60,000,000)",
+            "deductible": "Wildfire deductible: $250,000; all other perils: $50,000",
+            "notes": [
+                "Prior admitted carrier non-renewed the master policy effective July 1, 2026.",
+                "Renewal premium increased from $165,000 to $640,000.",
+                "Coverage is conditioned on completion of wildfire hardening measures within 12 months.",
+            ],
+            "nonrenewal": True,
+        },
+        "litigation": None,
+        "prior_sa": "A special assessment of $3,000 per unit was levied in 2023 for drainage repairs.",
+        "climate": {"flood": 10, "wind": 35, "wildfire": 88, "heat": 60},
+    },
+    {
+        "id": "harbor-point-lofts",
+        "name": "Harbor Point Lofts Condominium Association",
+        "short": "Harbor Point Lofts",
+        "address": "3100 Seawall Avenue, Bay Harbor, TX 77550",
+        "state": "TX", "year_built": 2009, "stories": 8, "units": 160, "coastal": True,
+        "fiscal_year": 2027,
+        "assessment_income": 2_400_000, "reserve_contribution": 216_000,
+        "recommended_contribution": 430_000,
+        "reserve_balance": 1_100_000, "fully_funded_balance": 2_500_000,
+        "study_date": "May 2, 2022", "study_firm": "Lone Star Reserve Partners",
+        "components": [
+            ("Window system remediation (water intrusion)", 2, 3_200_000),
+            ("Roof replacement", 6, 540_000),
+            ("Parking garage sealant", 3, 210_000),
+            ("Elevators", 10, 480_000),
+            ("Exterior paint", 5, 260_000),
+        ],
+        "structural": {
+            "title": "Building Envelope Water Intrusion Investigation",
+            "firm": "Gulf Envelope Consultants",
+            "date": "February 11, 2026",
+            "findings": [
+                "Water intrusion was confirmed at window perimeters on floors 3 through 8 due to defective flashing installed during original construction.",
+                "Concealed moisture damage to wall framing was found at 18 of 30 test openings.",
+                "Estimated remediation cost for the window systems is $3,200,000.",
+            ],
+            "concern": True,
+        },
+        "minutes": [
+            ("March 19, 2026", [
+                "Counsel briefed the board on the construction defect lawsuit, Harbor Point Lofts Condominium Association v. Harborline Developers, LLC, filed in 2025.",
+                "Legal fees to date total approximately $380,000 and are being paid from the operating budget.",
+                "Window remediation has been deferred pending the outcome of the litigation.",
+            ]),
+            ("August 27, 2026", [
+                "Mediation with the developer was unsuccessful; trial is scheduled for 2027.",
+                "The board discussed that the reserve study is overdue for an update.",
+                "Directors acknowledged that if the litigation is not resolved favorably, a special assessment may be required to fund the $3.2 million remediation.",
+            ]),
+        ],
+        "insurance": {
+            "carrier": "Coastal Bend Insurance Group",
+            "premium": 410_000, "prior_premium": 300_000,
+            "limit": "$64,000,000 building replacement cost",
+            "deductible": "Named storm deductible: 3% of total insured value; all other perils: $25,000",
+            "notes": ["Renewal premium increased from $300,000 to $410,000."],
+            "nonrenewal": False,
+        },
+        "litigation": "Harbor Point Lofts Condominium Association v. Harborline Developers, LLC (construction defect, water intrusion).",
+        "prior_sa": "No special assessments were levied between 2021 and 2025.",
+        "climate": {"flood": 70, "wind": 75, "wildfire": 2, "heat": 72},
+    },
+]
+
+BY_ID = {b["id"]: b for b in BUILDINGS}

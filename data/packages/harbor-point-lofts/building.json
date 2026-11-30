@@ -1,0 +1,15 @@
+{
+  "id": "harbor-point-lofts",
+  "short": "Harbor Point Lofts",
+  "name": "Harbor Point Lofts Condominium Association",
+  "address": "3100 Seawall Avenue, Bay Harbor, TX 77550",
+  "state": "TX",
+  "coastal": true,
+  "climate": {
+    "flood": 70,
+    "wind": 75,
+    "wildfire": 2,
+    "heat": 72
+  },
+  "climate_source": "Illustrative climate exposure (PoC). Production: FEMA NFHL, NOAA, USFS wildfire hazard, First Street-style models."
+}

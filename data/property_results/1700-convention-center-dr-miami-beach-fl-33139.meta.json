@@ -1,0 +1,22 @@
+{
+ "id": "1700-convention-center-dr-miami-beach-fl-33139",
+ "input": "1700 Convention Center Dr, Miami Beach, FL 33139",
+ "geocode": {
+  "status": "ok",
+  "data": {
+   "matched_address": "1700 CONVENTION CENTER DR, MIAMI BEACH, FL, 33139",
+   "lat": 25.792246703945,
+   "lon": -80.134934359944,
+   "city": "MIAMI BEACH",
+   "state": "FL",
+   "zip": "33139",
+   "tract_geoid": "12086004206",
+   "county_name": "Miami-Dade County",
+   "county_geoid": "12086"
+  },
+  "source": "US Census Geocoder",
+  "url": "https://geocoding.geo.census.gov/",
+  "retrieved_at": "2026-11-20T13:41:13",
+  "note": null
+ }
+}

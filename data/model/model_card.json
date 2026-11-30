@@ -1,0 +1,384 @@
+{
+  "model": "LightGBM gradient-boosted trees",
+  "target": "Special assessment > $5,000/unit within 3 years",
+  "data": "Synthetic portfolio (documented ground-truth simulation) - replace with partner data",
+  "n_train": 3000,
+  "n_test": 1000,
+  "base_rate": 0.3493,
+  "best_iteration": 232,
+  "metrics": {
+    "auc": 0.8823,
+    "brier": 0.1266,
+    "auc_rule_pct_funded_only": 0.6844,
+    "auc_logistic_regression": 0.8803,
+    "auc_oracle_true_probability": 0.9007
+  },
+  "calibration": [
+    {
+      "predicted": 0.0278,
+      "observed": 0.04
+    },
+    {
+      "predicted": 0.052,
+      "observed": 0.03
+    },
+    {
+      "predicted": 0.081,
+      "observed": 0.11
+    },
+    {
+      "predicted": 0.1205,
+      "observed": 0.1
+    },
+    {
+      "predicted": 0.1742,
+      "observed": 0.16
+    },
+    {
+      "predicted": 0.2851,
+      "observed": 0.31
+    },
+    {
+      "predicted": 0.4303,
+      "observed": 0.4
+    },
+    {
+      "predicted": 0.5832,
+      "observed": 0.55
+    },
+    {
+      "predicted": 0.7463,
+      "observed": 0.82
+    },
+    {
+      "predicted": 0.9126,
+      "observed": 0.97
+    }
+  ],
+  "roc": [
+    {
+      "fpr": 0.0,
+      "tpr": 0.0
+    },
+    {
+      "fpr": 0.0046,
+      "tpr": 0.2951
+    },
+    {
+      "fpr": 0.0108,
+      "tpr": 0.341
+    },
+    {
+      "fpr": 0.0154,
+      "tpr": 0.4069
+    },
+    {
+      "fpr": 0.02,
+      "tpr": 0.4613
+    },
+    {
+      "fpr": 0.0261,
+      "tpr": 0.4928
+    },
+    {
+      "fpr": 0.0323,
+      "tpr": 0.5158
+    },
+    {
+      "fpr": 0.0415,
+      "tpr": 0.5587
+    },
+    {
+      "fpr": 0.0538,
+      "tpr": 0.5903
+    },
+    {
+      "fpr": 0.0645,
+      "tpr": 0.6132
+    },
+    {
+      "fpr": 0.0707,
+      "tpr": 0.6246
+    },
+    {
+      "fpr": 0.0891,
+      "tpr": 0.6476
+    },
+    {
+      "fpr": 0.0937,
+      "tpr": 0.659
+    },
+    {
+      "fpr": 0.1091,
+      "tpr": 0.6762
+    },
+    {
+      "fpr": 0.1152,
+      "tpr": 0.6877
+    },
+    {
+      "fpr": 0.1214,
+      "tpr": 0.7077
+    },
+    {
+      "fpr": 0.1367,
+      "tpr": 0.7249
+    },
+    {
+      "fpr": 0.1413,
+      "tpr": 0.7364
+    },
+    {
+      "fpr": 0.1505,
+      "tpr": 0.7479
+    },
+    {
+      "fpr": 0.1674,
+      "tpr": 0.7593
+    },
+    {
+      "fpr": 0.1751,
+      "tpr": 0.7708
+    },
+    {
+      "fpr": 0.1935,
+      "tpr": 0.788
+    },
+    {
+      "fpr": 0.2089,
+      "tpr": 0.7966
+    },
+    {
+      "fpr": 0.2166,
+      "tpr": 0.808
+    },
+    {
+      "fpr": 0.2258,
+      "tpr": 0.8195
+    },
+    {
+      "fpr": 0.2488,
+      "tpr": 0.8309
+    },
+    {
+      "fpr": 0.2611,
+      "tpr": 0.8481
+    },
+    {
+      "fpr": 0.2688,
+      "tpr": 0.8596
+    },
+    {
+      "fpr": 0.298,
+      "tpr": 0.8682
+    },
+    {
+      "fpr": 0.3057,
+      "tpr": 0.8854
+    },
+    {
+      "fpr": 0.3425,
+      "tpr": 0.894
+    },
+    {
+      "fpr": 0.3948,
+      "tpr": 0.9083
+    },
+    {
+      "fpr": 0.4409,
+      "tpr": 0.9255
+    },
+    {
+      "fpr": 0.4562,
+      "tpr": 0.9341
+    },
+    {
+      "fpr": 0.5499,
+      "tpr": 0.9456
+    },
+    {
+      "fpr": 0.5975,
+      "tpr": 0.9628
+    },
+    {
+      "fpr": 0.6713,
+      "tpr": 0.9713
+    },
+    {
+      "fpr": 0.7189,
+      "tpr": 0.9799
+    },
+    {
+      "fpr": 0.8802,
+      "tpr": 0.9914
+    },
+    {
+      "fpr": 1.0,
+      "tpr": 1.0
+    }
+  ],
+  "importance": [
+    {
+      "feature": "pct_funded",
+      "label": "Reserve percent funded",
+      "gain": 5223.573769927025,
+      "share": 0.2026
+    },
+    {
+      "feature": "age_years",
+      "label": "Building age",
+      "gain": 5123.978538393974,
+      "share": 0.1988
+    },
+    {
+      "feature": "structural_finding",
+      "label": "Structural concern documented",
+      "gain": 3529.984475135803,
+      "share": 0.1369
+    },
+    {
+      "feature": "premium_change_pct",
+      "label": "Insurance premium change (1 yr)",
+      "gain": 1784.3809638023376,
+      "share": 0.0692
+    },
+    {
+      "feature": "reserve_contrib_pct",
+      "label": "Reserve contribution",
+      "gain": 1701.0472874641418,
+      "share": 0.066
+    },
+    {
+      "feature": "deferred_maintenance",
+      "label": "Deferred maintenance items",
+      "gain": 1381.7703683376312,
+      "share": 0.0536
+    },
+    {
+      "feature": "climate_risk",
+      "label": "Climate risk composite",
+      "gain": 1249.7938784360886,
+      "share": 0.0485
+    },
+    {
+      "feature": "units",
+      "label": "Units",
+      "gain": 1190.18241918087,
+      "share": 0.0462
+    },
+    {
+      "feature": "facade_condition",
+      "label": "Facade condition",
+      "gain": 1184.813859462738,
+      "share": 0.046
+    },
+    {
+      "feature": "contrib_vs_recommended",
+      "label": "Contribution vs. study recommendation",
+      "gain": 1107.1569582223892,
+      "share": 0.0429
+    },
+    {
+      "feature": "roof_condition",
+      "label": "Roof condition",
+      "gain": 614.53235912323,
+      "share": 0.0238
+    },
+    {
+      "feature": "stories",
+      "label": "Stories",
+      "gain": 599.1691516637802,
+      "share": 0.0232
+    },
+    {
+      "feature": "coastal",
+      "label": "Coastal location",
+      "gain": 466.2996883392334,
+      "share": 0.0181
+    },
+    {
+      "feature": "litigation",
+      "label": "Active litigation",
+      "gain": 249.81072866916656,
+      "share": 0.0097
+    },
+    {
+      "feature": "nonrenewal",
+      "label": "Insurer non-renewal / surplus lines",
+      "gain": 240.7216923236847,
+      "share": 0.0093
+    },
+    {
+      "feature": "prior_sa_5y",
+      "label": "Special assessment in past 5 yrs",
+      "gain": 130.69215083122253,
+      "share": 0.0051
+    }
+  ],
+  "features": {
+    "age_years": {
+      "label": "Building age",
+      "unit": "years"
+    },
+    "stories": {
+      "label": "Stories",
+      "unit": "count"
+    },
+    "units": {
+      "label": "Units",
+      "unit": "count"
+    },
+    "coastal": {
+      "label": "Coastal location",
+      "unit": "0/1"
+    },
+    "pct_funded": {
+      "label": "Reserve percent funded",
+      "unit": "% of fully funded"
+    },
+    "reserve_contrib_pct": {
+      "label": "Reserve contribution",
+      "unit": "% of assessment income"
+    },
+    "contrib_vs_recommended": {
+      "label": "Contribution vs. study recommendation",
+      "unit": "ratio"
+    },
+    "premium_change_pct": {
+      "label": "Insurance premium change (1 yr)",
+      "unit": "%"
+    },
+    "nonrenewal": {
+      "label": "Insurer non-renewal / surplus lines",
+      "unit": "0/1"
+    },
+    "deferred_maintenance": {
+      "label": "Deferred maintenance items",
+      "unit": "count"
+    },
+    "structural_finding": {
+      "label": "Structural concern documented",
+      "unit": "0/1"
+    },
+    "litigation": {
+      "label": "Active litigation",
+      "unit": "0/1"
+    },
+    "prior_sa_5y": {
+      "label": "Special assessment in past 5 yrs",
+      "unit": "0/1"
+    },
+    "roof_condition": {
+      "label": "Roof condition",
+      "unit": "1 (poor) - 5 (good)"
+    },
+    "facade_condition": {
+      "label": "Facade condition",
+      "unit": "1 (poor) - 5 (good)"
+    },
+    "climate_risk": {
+      "label": "Climate risk composite",
+      "unit": "0-100"
+    }
+  }
+}

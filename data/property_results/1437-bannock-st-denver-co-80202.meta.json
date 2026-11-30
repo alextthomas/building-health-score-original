@@ -1,0 +1,22 @@
+{
+ "id": "1437-bannock-st-denver-co-80202",
+ "input": "1437 Bannock St, Denver, CO 80202",
+ "geocode": {
+  "status": "ok",
+  "data": {
+   "matched_address": "1437 BANNOCK ST, DENVER, CO, 80202",
+   "lat": 39.739040016914,
+   "lon": -104.990311950936,
+   "city": "DENVER",
+   "state": "CO",
+   "zip": "80202",
+   "tract_geoid": "08031002000",
+   "county_name": "Denver County",
+   "county_geoid": "08031"
+  },
+  "source": "US Census Geocoder",
+  "url": "https://geocoding.geo.census.gov/",
+  "retrieved_at": "2026-11-20T13:43:28",
+  "note": null
+ }
+}

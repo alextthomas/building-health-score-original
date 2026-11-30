@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "leaflet/dist/leaflet.css";
+
+/* Warm, consumer-friendly design tokens. Status colors are reserved for risk (dataviz rule);
+   map categories use the validated categorical palette; distance tiers use a single blue ramp. */
+@theme {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-sand-50: #fdfbf7;
+  --color-sand-100: #f8f4ec;
+  --color-sand-200: #efe8da;
+  --color-sand-300: #e2d8c4;
+  --color-ink: #1c1917;
+  --color-ink-2: #44403c;
+  --color-ink-3: #6b645c; /* muted text, >= 4.5:1 on white */
+
+  --color-brand-50: #effaf8;
+  --color-brand-100: #d5f2ec;
+  --color-brand-500: #14918a;
+  --color-brand-600: #0f766e;
+  --color-brand-700: #0d5f59;
+  --color-coral-500: #ec835a;
+
+  /* status (fixed; always shipped with icon + label) */
+  --color-good: #0ca30c;
+  --color-good-ink: #006300;
+  --color-warn: #fab219;
+  --color-warn-ink: #8a5a00;
+  --color-serious: #ec835a;
+  --color-critical: #d03b3b;
+
+  /* distance tiers - ordinal single-hue ramp (walkable darkest) */
+  --color-tier-walk: #1c5cab;
+  --color-tier-drive: #5598e7;
+  --color-tier-far: #86b6ef;
+
+  --radius-2xl: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(28 25 23 / 0.04), 0 8px 24px -8px rgb(28 25 23 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(28 25 23 / 0.05), 0 18px 40px -12px rgb(28 25 23 / 0.18);
+}
+
+html { -webkit-font-smoothing: antialiased; }
+body { @apply bg-sand-50 text-ink font-sans; font-size: 16px; }
+:focus-visible { outline: 3px solid var(--color-brand-500); outline-offset: 2px; border-radius: 6px; }
+
+.leaflet-container { font-family: var(--font-sans); border-radius: 1rem; }
+.leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: var(--shadow-lift); }
+.leaflet-popup-content { margin: 12px 14px; font-size: 14px; }
+.map-pin { display: grid; place-items: center; border-radius: 9999px; border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25); transition: transform .15s; }
+.map-pin.is-active { transform: scale(1.35); z-index: 1000 !important; }
+.ring-label { background: #fff; border-radius: 9999px; padding: 2px 8px; font-size: 11px; font-weight: 600;
+  box-shadow: 0 1px 4px rgb(0 0 0 / .15); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}

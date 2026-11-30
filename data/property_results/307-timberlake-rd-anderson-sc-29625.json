@@ -1,0 +1,684 @@
+{
+ "id": "307-timberlake-rd-anderson-sc-29625",
+ "address": "307 TIMBERLAKE RD, ANDERSON, SC, 29625",
+ "lat": 34.559753200807,
+ "lon": -82.706591517776,
+ "city": "ANDERSON",
+ "state": "SC",
+ "tract": "45007011100",
+ "county": "Anderson County",
+ "analyzed_at": "2026-11-20T14:23:46",
+ "sources": {
+  "geocode": {
+   "status": "ok",
+   "data": {
+    "matched_address": "307 TIMBERLAKE RD, ANDERSON, SC, 29625",
+    "lat": 34.559753200807,
+    "lon": -82.706591517776,
+    "city": "ANDERSON",
+    "state": "SC",
+    "zip": "29625",
+    "tract_geoid": "45007011100",
+    "county_name": "Anderson County",
+    "county_geoid": "45007"
+   },
+   "source": "US Census Geocoder",
+   "url": "https://geocoding.geo.census.gov/",
+   "retrieved_at": "2026-11-20T14:04:55",
+   "note": null
+  },
+  "flood": {
+   "status": "ok",
+   "data": {
+    "zone": "X",
+    "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+    "sfha": false,
+    "bfe": -9999.0
+   },
+   "source": "FEMA National Flood Hazard Layer",
+   "url": "https://msc.fema.gov/portal/home",
+   "retrieved_at": "2026-11-20T14:04:56",
+   "note": null
+  },
+  "nri": {
+   "status": "ok",
+   "data": {
+    "tract": "45007011100",
+    "overall_score": 42.8287729061872,
+    "overall_rating": "Relatively Low",
+    "expected_loss_rating": "Relatively Low",
+    "resilience_rating": "Relatively Moderate",
+    "hazards": {
+     "Coastal flooding": "Not Applicable",
+     "Inland flooding": "Relatively Moderate",
+     "Hurricane": "Relatively Low",
+     "Wildfire": "Very Low",
+     "Earthquake": "Relatively Low",
+     "Tornado": "Relatively Moderate",
+     "Hail": "Relatively Low",
+     "Heat wave": "Relatively Low",
+     "Strong wind": "Relatively Moderate",
+     "Winter weather": "Relatively Low",
+     "Landslide": "Very Low",
+     "Lightning": "Relatively Moderate",
+     "Drought": "No Rating",
+     "Ice storm": "Relatively High",
+     "Cold wave": "Relatively Moderate",
+     "Tsunami": "Not Applicable",
+     "Volcanic activity": "Not Applicable",
+     "Avalanche": "Not Applicable"
+    }
+   },
+   "source": "FEMA National Risk Index",
+   "url": "https://hazards.fema.gov/nri/",
+   "retrieved_at": "2026-11-20T14:04:56",
+   "note": null
+  },
+  "crime": {
+   "status": "unavailable",
+   "data": null,
+   "source": "fbi_agencies",
+   "url": "",
+   "retrieved_at": "2026-11-20T14:23:46",
+   "note": "RateLimited: rate limited by the data provider - try again later"
+  },
+  "schools": {
+   "status": "ok",
+   "data": [
+    {
+     "name": "Centerville Elementary",
+     "level": "elementary",
+     "km": 3.53,
+     "address": "1529 Whitehall Road, Anderson",
+     "lat": 34.528032,
+     "lon": -82.707576
+    },
+    {
+     "name": "Whitehall Elementary",
+     "level": "elementary",
+     "km": 4.11,
+     "address": "702 Whitehall Road, Anderson",
+     "lat": 34.530447,
+     "lon": -82.679298
+    },
+    {
+     "name": "Westside High",
+     "level": "high",
+     "km": 4.93,
+     "address": "806 Pearman Dairy Road, Anderson",
+     "lat": 34.517665,
+     "lon": -82.689659
+    },
+    {
+     "name": "Mt. Lebanon Elementary",
+     "level": "elementary",
+     "km": 4.94,
+     "address": "2850 Lebanon Road, Pendleton",
+     "lat": 34.603821,
+     "lon": -82.699635
+    },
+    {
+     "name": "Concord Elementary",
+     "level": "elementary",
+     "km": 5.21,
+     "address": "2701 Calrossie Road, Anderson",
+     "lat": 34.536298,
+     "lon": -82.657372
+    },
+    {
+     "name": "New Prospect Elementary",
+     "level": "elementary",
+     "km": 5.86,
+     "address": "126 New Prospect Church Road, Anderson",
+     "lat": 34.507079,
+     "lon": -82.704312
+    },
+    {
+     "name": "Anderson Institute of Technology",
+     "level": "other",
+     "km": 6.45,
+     "address": "315 Pearman Dairy Road, Anderson",
+     "lat": 34.504393,
+     "lon": -82.685627
+    },
+    {
+     "name": "West Market School of Early Education",
+     "level": "combined/other",
+     "km": 7.3,
+     "address": "1909 Dobbins Bridge Road, Anderson",
+     "lat": 34.496994,
+     "lon": -82.683108
+    },
+    {
+     "name": "Robert Anderson Middle",
+     "level": "middle",
+     "km": 7.4,
+     "address": "2302 Dobbins Bridge Road, Anderson",
+     "lat": 34.494784,
+     "lon": -82.689022
+    },
+    {
+     "name": "South Carolina Preparatory Academy",
+     "level": "combined/other",
+     "km": 7.51,
+     "address": "1650 E Greenville Street Suite H, Anderson",
+     "lat": 34.532469,
+     "lon": -82.631621
+    },
+    {
+     "name": "South Carolina Preparatory Leadership School",
+     "level": "combined/other",
+     "km": 7.51,
+     "address": "1650 E Greenville Street Suite H, Anderson",
+     "lat": 34.532469,
+     "lon": -82.631621
+    },
+    {
+     "name": "T. L. Hanna High",
+     "level": "high",
+     "km": 7.65,
+     "address": "2600 Highway 81 North, Anderson",
+     "lat": 34.567223,
+     "lon": -82.623533
+    },
+    {
+     "name": "McCants Middle",
+     "level": "middle",
+     "km": 7.74,
+     "address": "2123 Marchbanks Avenue, Anderson",
+     "lat": 34.529547,
+     "lon": -82.630467
+    },
+    {
+     "name": "North Pointe Elementary",
+     "level": "elementary",
+     "km": 7.96,
+     "address": "3325 Highway 81 North, Anderson",
+     "lat": 34.581688,
+     "lon": -82.623862
+    },
+    {
+     "name": "La France Elementary",
+     "level": "elementary",
+     "km": 8.01,
+     "address": "550 Williams Street, Pendleton",
+     "lat": 34.61345,
+     "lon": -82.76485
+    },
+    {
+     "name": "Midway Elementary",
+     "level": "elementary",
+     "km": 8.33,
+     "address": "1221 Harriett Circle, Anderson",
+     "lat": 34.559684,
+     "lon": -82.615606
+    },
+    {
+     "name": "Calhoun Academy of the Arts",
+     "level": "combined/other",
+     "km": 8.47,
+     "address": "1520 East Calhoun Street, Anderson",
+     "lat": 34.523719,
+     "lon": -82.625132
+    },
+    {
+     "name": "Southwood Academy for the Arts",
+     "level": "combined/other",
+     "km": 8.74,
+     "address": "1110 Southwood Street, Anderson",
+     "lat": 34.490179,
+     "lon": -82.662153
+    },
+    {
+     "name": "Anderson  Five Charter School",
+     "level": "combined/other",
+     "km": 9.15,
+     "address": "1225 South McDuffie Street, Anderson",
+     "lat": 34.494473,
+     "lon": -82.645751
+    },
+    {
+     "name": "Pendleton High",
+     "level": "high",
+     "km": 9.21,
+     "address": "7324 Highway 187, Anderson",
+     "lat": 34.612809,
+     "lon": -82.783812
+    },
+    {
+     "name": "Glenview Middle",
+     "level": "middle",
+     "km": 9.4,
+     "address": "2575 Old Williamston Road, Anderson",
+     "lat": 34.543257,
+     "lon": -82.605904
+    },
+    {
+     "name": "McLees Elementary",
+     "level": "elementary",
+     "km": 9.84,
+     "address": "4900 Dobbins Bridge Road, Anderson",
+     "lat": 34.478514,
+     "lon": -82.749293
+    }
+   ],
+   "source": "NCES EDGE public school locations (2024-25)",
+   "url": "https://nces.ed.gov/programs/edge/",
+   "retrieved_at": "2026-11-20T14:11:28",
+   "note": "Nearest public schools by distance; attendance zones and quality ratings are not included (production: licensed school-ratings data). Level inferred from school name."
+  },
+  "amenities": {
+   "status": "ok",
+   "data": {
+    "grocery": {
+     "count": 1,
+     "nearest_km": 1.19,
+     "nearest": "ALDI",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "ALDI",
+       "km": 1.19,
+       "lat": 34.5596918,
+       "lon": -82.6936372
+      }
+     ]
+    },
+    "pharmacy": {
+     "count": 4,
+     "nearest_km": 4.97,
+     "nearest": "Walgreens",
+     "radius_km": 8.0,
+     "points": [
+      {
+       "name": "Walgreens",
+       "km": 4.97,
+       "lat": 34.5318437,
+       "lon": -82.6641718
+      },
+      {
+       "name": "pharmacy",
+       "km": 5.01,
+       "lat": 34.532343,
+       "lon": -82.6632249
+      },
+      {
+       "name": "pharmacy",
+       "km": 6.81,
+       "lat": 34.5016222,
+       "lon": -82.6831126
+      },
+      {
+       "name": "Walgreens",
+       "km": 7.26,
+       "lat": 34.5100759,
+       "lon": -82.7580645
+      }
+     ]
+    },
+    "healthcare": {
+     "count": 8,
+     "nearest_km": 6.98,
+     "nearest": "Clemson Eye",
+     "radius_km": 12.0,
+     "points": [
+      {
+       "name": "Clemson Eye",
+       "km": 6.98,
+       "lat": 34.5469901,
+       "lon": -82.6319236
+      },
+      {
+       "name": "Doctors Care",
+       "km": 7.16,
+       "lat": 34.5532647,
+       "lon": -82.6288298
+      },
+      {
+       "name": "AnMed Health Medical Center",
+       "km": 7.29,
+       "lat": 34.5454776,
+       "lon": -82.6288562
+      },
+      {
+       "name": "AnMed Health Rehabilitation Hospital",
+       "km": 7.59,
+       "lat": 34.5378105,
+       "lon": -82.6280786
+      },
+      {
+       "name": "AnMed Health Medical Center",
+       "km": 7.69,
+       "lat": 34.5114545,
+       "lon": -82.646488
+      },
+      {
+       "name": "AnMed Blood Center",
+       "km": 7.86,
+       "lat": 34.5095881,
+       "lon": -82.64608
+      },
+      {
+       "name": "Anderson County Health Center",
+       "km": 8.08,
+       "lat": 34.5020504,
+       "lon": -82.6529112
+      },
+      {
+       "name": "AnMed Primary Care",
+       "km": 11.14,
+       "lat": 34.6386845,
+       "lon": -82.781597
+      }
+     ]
+    },
+    "park": {
+     "count": 1,
+     "nearest_km": 1.16,
+     "nearest": "Denver Recreation Area",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "Denver Recreation Area",
+       "km": 1.16,
+       "lat": 34.5684804,
+       "lon": -82.7134419
+      }
+     ]
+    },
+    "transit": {
+     "count": 0,
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 1.0,
+     "points": []
+    },
+    "dining": {
+     "count": 9,
+     "nearest_km": 0.94,
+     "nearest": "Mint^2 Thai & Sushi",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "Mint^2 Thai & Sushi",
+       "km": 0.94,
+       "lat": 34.5590806,
+       "lon": -82.6963345
+      },
+      {
+       "name": "Hardee's",
+       "km": 1.07,
+       "lat": 34.5691646,
+       "lon": -82.7092139
+      },
+      {
+       "name": "Panera Bread",
+       "km": 1.11,
+       "lat": 34.5586178,
+       "lon": -82.6945856
+      },
+      {
+       "name": "Texas Roadhouse",
+       "km": 1.15,
+       "lat": 34.5601611,
+       "lon": -82.6940789
+      },
+      {
+       "name": "Jack in the Box",
+       "km": 1.25,
+       "lat": 34.5599674,
+       "lon": -82.6929509
+      },
+      {
+       "name": "Fuddruckers",
+       "km": 1.26,
+       "lat": 34.570904,
+       "lon": -82.7088525
+      },
+      {
+       "name": "Olive Garden",
+       "km": 1.32,
+       "lat": 34.5597006,
+       "lon": -82.6921867
+      },
+      {
+       "name": "El Patron",
+       "km": 1.33,
+       "lat": 34.5571701,
+       "lon": -82.69239
+      },
+      {
+       "name": "dining",
+       "km": 1.34,
+       "lat": 34.571623,
+       "lon": -82.7092879
+      }
+     ]
+    },
+    "fitness": {
+     "count": 5,
+     "nearest_km": 2.24,
+     "nearest": "Gold's Gym",
+     "radius_km": 8.0,
+     "points": [
+      {
+       "name": "Gold's Gym",
+       "km": 2.24,
+       "lat": 34.5528969,
+       "lon": -82.6836158
+      },
+      {
+       "name": "10 Star Fitness",
+       "km": 2.45,
+       "lat": 34.5587726,
+       "lon": -82.6799081
+      },
+      {
+       "name": "Anderson Sports and Entertainment Center",
+       "km": 3.06,
+       "lat": 34.5406797,
+       "lon": -82.6824708
+      },
+      {
+       "name": "YMCA",
+       "km": 7.62,
+       "lat": 34.5419743,
+       "lon": -82.6262421
+      },
+      {
+       "name": "TLK Training",
+       "km": 7.64,
+       "lat": 34.5087453,
+       "lon": -82.6506414
+      }
+     ]
+    },
+    "library": {
+     "count": 6,
+     "nearest_km": 7.83,
+     "nearest": "Thrift Library",
+     "radius_km": 12.0,
+     "points": [
+      {
+       "name": "Thrift Library",
+       "km": 7.83,
+       "lat": 34.5151518,
+       "lon": -82.6403767
+      },
+      {
+       "name": "Anderson County Library",
+       "km": 7.98,
+       "lat": 34.5063434,
+       "lon": -82.6483834
+      },
+      {
+       "name": "Westside Community Center Branch",
+       "km": 8.01,
+       "lat": 34.4969519,
+       "lon": -82.6638205
+      },
+      {
+       "name": "Library Depot",
+       "km": 9.79,
+       "lat": 34.5849588,
+       "lon": -82.8090251
+      },
+      {
+       "name": "Pendleton Branch Public Library",
+       "km": 11.55,
+       "lat": 34.6424934,
+       "lon": -82.782946
+      },
+      {
+       "name": "Ruby Hicks Hall",
+       "km": 11.82,
+       "lat": 34.6413139,
+       "lon": -82.7894405
+      }
+     ]
+    }
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-11-20T14:12:42",
+   "note": "Straight-line distances. Community-mapped; coverage varies by area. \u00a9 OpenStreetMap contributors (ODbL)."
+  },
+  "environment": {
+   "status": "ok",
+   "data": {
+    "major road": {
+     "nearest_km": 0.56,
+     "nearest": "Clemson Boulevard",
+     "radius_km": 0.6
+    },
+    "railway": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.6
+    },
+    "airport": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 6.0
+    },
+    "industrial area": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.5
+    },
+    "landfill": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 2.0
+    },
+    "power plant": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 2.0
+    }
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-11-20T14:12:42",
+   "note": "Proximity to noise/environmental sources. \u00a9 OpenStreetMap contributors (ODbL)."
+  },
+  "housing": {
+   "status": "ok",
+   "data": {
+    "median_home_value": 239900.0,
+    "median_gross_rent": 1072.0,
+    "owner_occupied_pct": 56.0,
+    "median_year_built": 1980.0,
+    "release": "ACS 2024 5-year",
+    "geography": "census tract"
+   },
+   "source": "US Census ACS 5-year (via Census Reporter)",
+   "url": "https://censusreporter.org/",
+   "retrieved_at": "2026-11-20T14:05:33",
+   "note": null
+  }
+ },
+ "sections": {
+  "hazards": {
+   "score": 61,
+   "reasons": [
+    "Ice storm: Relatively High (FEMA National Risk Index)",
+    "FEMA flood zone X: minimal flood hazard"
+   ],
+   "label": "Natural hazards & flood"
+  },
+  "safety": {
+   "score": null,
+   "reasons": [
+    "Crime data unavailable for this area"
+   ],
+   "label": "Reported crime"
+  },
+  "schools": {
+   "score": 80,
+   "reasons": [
+    "Nearest elementary: Centerville Elementary (3.5 km)",
+    "Nearest middle: Robert Anderson Middle (7.4 km)",
+    "Nearest high: Westside High (4.9 km)",
+    "Distance only - assigned schools and bus service depend on district attendance zones"
+   ],
+   "label": "School access"
+  },
+  "convenience": {
+   "score": 80,
+   "reasons": [
+    "Grocery: 1.2 km, short drive (1 within 1.5 km)",
+    "Healthcare: 7.0 km, short drive (8 within 12 km)",
+    "Pharmacy: 5.0 km, short drive (4 within 8 km)",
+    "Park/playground: 1.2 km, short drive (1 within 1.5 km)",
+    "Restaurants/caf\u00e9s: 0.9 km, walkable (9 within 1.5 km)",
+    "Library: 7.8 km, short drive (6 within 12 km)",
+    "Gym/sports: 2.2 km, short drive (5 within 8 km)",
+    "Car-dependent: no transit stop within 1 km"
+   ],
+   "label": "Everyday convenience"
+  },
+  "quiet": {
+   "score": 85,
+   "reasons": [
+    "Major road within 600 m (0.6 km)"
+   ],
+   "label": "Noise & environment"
+  }
+ },
+ "default_weights": {
+  "hazards": 3,
+  "safety": 3,
+  "schools": 2,
+  "convenience": 2,
+  "quiet": 2
+ },
+ "fit": 75,
+ "implications": [
+  {
+   "severity": "low",
+   "title": "Winter weather",
+   "detail": "Inspect insulation, pipes, and for ice-dam history.",
+   "source": "FEMA NRI"
+  }
+ ],
+ "model": "qwen2.5:32b",
+ "brief": {
+  "what_to_know": [
+   "The property is located in a zone of minimal flood hazard, with no Base Flood Elevation (BFE) specified [FEMA flood map].",
+   "The overall risk according to FEMA is relatively low, but the property has a relatively high risk for ice storms [FEMA Risk Index].",
+   "The nearest elementary schools are Centerville Elementary (3.53 km) and Whitehall Elementary (4.11 km), with Westside High (4.93 km) being the nearest high school [NCES schools].",
+   "The nearest dining option is 0.94 km away, and there is a park within 1.16 km [OpenStreetMap].",
+   "The median home value in the area is $239,900, and the median gross rent is $1072 [Census ACS].",
+   "The area has a relatively moderate risk for inland flooding, tornadoes, strong winds, lightning, and cold waves [FEMA Risk Index]."
+  ],
+  "questions": [
+   "Can you provide more details on the property's history with winter weather and ice storms?",
+   "Are there any known issues with the property's foundation or structure due to the area's weather conditions?",
+   "What is the condition of the roof, considering the relatively high risk of ice storms?",
+   "How does the property's proximity to major roads affect noise levels?",
+   "Are there any ongoing or planned construction projects in the area that could impact the property's value or livability?"
+  ]
+ },
+ "elapsed_s": 8.7
+}

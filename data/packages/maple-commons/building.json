@@ -1,0 +1,15 @@
+{
+  "id": "maple-commons",
+  "short": "Maple Commons",
+  "name": "Maple Commons Homeowners Association",
+  "address": "450 Maple Commons Drive, Maple Grove, OH 43082",
+  "state": "OH",
+  "coastal": false,
+  "climate": {
+    "flood": 15,
+    "wind": 30,
+    "wildfire": 3,
+    "heat": 25
+  },
+  "climate_source": "Illustrative climate exposure (PoC). Production: FEMA NFHL, NOAA, USFS wildfire hazard, First Street-style models."
+}

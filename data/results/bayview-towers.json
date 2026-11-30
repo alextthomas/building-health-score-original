@@ -1,0 +1,631 @@
+{
+  "id": "bayview-towers",
+  "name": "Bayview Towers Condominium Association, Inc.",
+  "short": "Bayview Towers",
+  "address": "1200 Gulf Breeze Boulevard, Port Solano, FL 33790",
+  "state": "FL",
+  "analyzed_at": "2026-11-20T13:01:40",
+  "models": {
+    "text": "qwen2.5:32b",
+    "vision": "qwen2.5vl:7b"
+  },
+  "documents": [
+    {
+      "doc": "01_budget.pdf",
+      "document_type": "budget",
+      "pages": 1,
+      "facts": 7,
+      "verified": 7
+    },
+    {
+      "doc": "02_reserve_study.pdf",
+      "document_type": "reserve_study",
+      "pages": 2,
+      "facts": 9,
+      "verified": 9
+    },
+    {
+      "doc": "03_board_minutes.pdf",
+      "document_type": "board_minutes",
+      "pages": 1,
+      "facts": 5,
+      "verified": 5
+    },
+    {
+      "doc": "04_board_minutes.pdf",
+      "document_type": "board_minutes",
+      "pages": 1,
+      "facts": 3,
+      "verified": 3
+    },
+    {
+      "doc": "05_insurance_declarations.pdf",
+      "document_type": "insurance",
+      "pages": 1,
+      "facts": 4,
+      "verified": 4
+    },
+    {
+      "doc": "06_engineering_report.pdf",
+      "document_type": "engineering_report",
+      "pages": 1,
+      "facts": 6,
+      "verified": 6
+    }
+  ],
+  "facts": {
+    "year_built": {
+      "value": 1978.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Bayview Towers Condominium Association, Inc. is a 12-story residential condominium containing 144 units, constructed in 1978 and located at 1200 Gulf Breeze Boulevard, Port Solano, FL 33790.",
+      "verified": true
+    },
+    "stories": {
+      "value": 12.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Bayview Towers Condominium Association, Inc. is a 12-story residential condominium containing 144 units, constructed in 1978 and located at 1200 Gulf Breeze Boulevard, Port Solano, FL 33790.",
+      "verified": true
+    },
+    "units": {
+      "value": 144.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Bayview Towers Condominium Association, Inc. is a 12-story residential condominium containing 144 units, constructed in 1978 and located at 1200 Gulf Breeze Boulevard, Port Solano, FL 33790.",
+      "verified": true
+    },
+    "annual_assessment_income": {
+      "value": 2880000.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Regular owner assessments $2,880,000",
+      "verified": true
+    },
+    "annual_reserve_contribution": {
+      "value": 374400.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Transfer to replacement reserve fund $374,400",
+      "verified": true
+    },
+    "recommended_reserve_contribution": {
+      "value": 720000.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "We recommend an annual reserve contribution of $720,000 to reach and maintain an adequate funding level.",
+      "verified": true
+    },
+    "reserve_balance": {
+      "value": 1240000.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "As of the study date, the reserve fund balance is $1,240,000 and the fully funded balance is $4,000,000, resulting in a percent funded of 31%.",
+      "verified": true
+    },
+    "fully_funded_balance": {
+      "value": 4000000.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "As of the study date, the reserve fund balance is $1,240,000 and the fully funded balance is $4,000,000, resulting in a percent funded of 31%.",
+      "verified": true
+    },
+    "percent_funded": {
+      "value": 31.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "As of the study date, the reserve fund balance is $1,240,000 and the fully funded balance is $4,000,000, resulting in a percent funded of 31%.",
+      "verified": true
+    },
+    "reserve_study_date": {
+      "value": "September 15, 2025",
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "Report date: September 15, 2025.",
+      "verified": true
+    },
+    "reserve_study_independent": {
+      "value": true,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "Prepared by: Gulfline Reserve Consultants, LLC, an independent reserve specialist firm.",
+      "verified": true
+    },
+    "insurance_premium_current": {
+      "value": 1180000.0,
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Annual premium: $1,180,000",
+      "verified": true
+    },
+    "insurance_premium_prior": {
+      "value": 492000.0,
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Expiring premium: $492,000",
+      "verified": true
+    },
+    "insurance_nonrenewal_or_surplus": {
+      "value": true,
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Carrier reserves the right to non-renew this policy if concrete restoration is not substantially complete by the next renewal date.",
+      "verified": true
+    },
+    "insurance_deductible": {
+      "value": "Named storm deductible: 5% of total insured value; all other perils: $50,000",
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Named storm deductible: 5% of total insured value; all other perils: $50,000",
+      "verified": true
+    },
+    "structural_concern": {
+      "value": true,
+      "doc": "06_engineering_report.pdf",
+      "page": 1,
+      "quote": "Widespread concrete spalling was observed on balcony slabs on floors 6 through 12, with exposed and corroded reinforcing steel at 41 of 72 inspected balconies.",
+      "verified": true
+    },
+    "major_repair_cost": {
+      "value": 6500000.0,
+      "doc": "06_engineering_report.pdf",
+      "page": 1,
+      "quote": "Estimated cost of concrete restoration and balcony rail replacement is $6,500,000.",
+      "verified": true
+    },
+    "special_assessment_discussed": {
+      "value": true,
+      "doc": "03_board_minutes.pdf",
+      "page": 1,
+      "quote": "The board discussed a special assessment of approximately $45,000 per unit to fund the concrete restoration project.",
+      "verified": true
+    },
+    "special_assessment_per_unit": {
+      "value": 45000.0,
+      "doc": "03_board_minutes.pdf",
+      "page": 1,
+      "quote": "The board discussed a special assessment of approximately $45,000 per unit to fund the concrete restoration project.",
+      "verified": true
+    },
+    "prior_special_assessment_5y": {
+      "value": false,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "No special assessments were levied between 2021 and 2025.",
+      "verified": true
+    },
+    "deferred_maintenance": {
+      "value": [
+        "elevator modernization project",
+        "Exterior waterproofing"
+      ],
+      "doc": "03_board_minutes.pdf",
+      "page": 1,
+      "quote": "The elevator modernization project was deferred again to fiscal year 2028 due to funding constraints.",
+      "verified": true
+    }
+  },
+  "red_flags": [
+    {
+      "title": "Underfunded Reserves",
+      "severity": "high",
+      "detail": "The annual reserve contribution is significantly lower than the recommended amount.",
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "The most recent reserve study recommends an annual reserve contribution of $720,000.",
+      "verified": true
+    },
+    {
+      "title": "Special Assessment Consideration",
+      "severity": "high",
+      "detail": "The board is considering a special assessment of approximately $45,000 per unit.",
+      "doc": "03_board_minutes.pdf",
+      "page": 1,
+      "quote": "The board discussed a special assessment of approximately $45,000 per unit to fund the concrete restoration project.",
+      "verified": true
+    },
+    {
+      "title": "Structural Concern",
+      "severity": "high",
+      "detail": "The association is facing a major concrete restoration project due to structural issues.",
+      "doc": "03_board_minutes.pdf",
+      "page": 1,
+      "quote": "Treasurer reported that current reserves of approximately $1.24 million are insufficient to fund the $6.5 million concrete restoration.",
+      "verified": true
+    },
+    {
+      "title": "Premium Increase",
+      "severity": "high",
+      "detail": "The annual premium increased by +140% versus the expiring policy.",
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "The annual premium changed by +140% versus the expiring policy.",
+      "verified": true
+    },
+    {
+      "title": "Non-Renewal Threat",
+      "severity": "high",
+      "detail": "The carrier reserves the right to non-renew this policy if concrete restoration is not substantially complete by the next renewal date.",
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Carrier reserves the right to non-renew this policy if concrete restoration is not substantially complete by the next renewal date.",
+      "verified": true
+    },
+    {
+      "title": "High Repair Cost",
+      "severity": "high",
+      "detail": "Estimated cost of concrete restoration and balcony rail replacement is $6,500,000.",
+      "doc": "06_engineering_report.pdf",
+      "page": 1,
+      "quote": "Estimated cost of concrete restoration and balcony rail replacement is $6,500,000.",
+      "verified": true
+    },
+    {
+      "title": "Deferred Maintenance",
+      "severity": "medium",
+      "detail": "The elevator modernization project has been deferred due to funding constraints.",
+      "doc": "03_board_minutes.pdf",
+      "page": 1,
+      "quote": "The elevator modernization project was deferred again to fiscal year 2028 due to funding constraints.",
+      "verified": true
+    }
+  ],
+  "verification": {
+    "facts_total": 34,
+    "facts_verified": 34,
+    "flags_total": 7,
+    "flags_verified": 7
+  },
+  "vision": {
+    "roof_condition": null,
+    "facade_condition": 2.3,
+    "photos": [
+      {
+        "photo": "balcony_edge_spalling.jpg",
+        "view": "facade",
+        "roof_condition": null,
+        "facade_condition": 2.0,
+        "observations": [
+          "spalling concrete",
+          "rust stains",
+          "metal railing",
+          "cracked concrete"
+        ],
+        "confidence": "medium",
+        "credit": {
+          "title": "Lewis River Bridge - Spalling concrete",
+          "creator": "YellowstoneNPS",
+          "license": "Public Domain Mark 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source_url": "https://www.flickr.com/photos/80223459@N05/42223630094",
+          "note": "Illustrative stock photo (not the fictional building). Resized from original."
+        }
+      },
+      {
+        "photo": "column_spalling.jpg",
+        "view": "closeup",
+        "roof_condition": null,
+        "facade_condition": 2.0,
+        "observations": [
+          "concrete pillar with visible rust",
+          "green metal beams above",
+          "light reflecting on concrete",
+          "rusty rebar exposed"
+        ],
+        "confidence": "medium",
+        "credit": {
+          "title": "Spalling concrete on the pier columns",
+          "creator": "OregonDOT",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "source_url": "https://www.flickr.com/photos/28364885@N02/51876049744",
+          "note": "Illustrative stock photo (not the fictional building). Resized from original."
+        }
+      },
+      {
+        "photo": "facade_beachfront.jpg",
+        "view": "facade",
+        "roof_condition": null,
+        "facade_condition": 4.0,
+        "observations": [
+          "white building with balconies",
+          "fence in front",
+          "clear blue sky",
+          "beach-like environment"
+        ],
+        "confidence": "high",
+        "credit": {
+          "title": "Wrightsville Beach Condos",
+          "creator": "Gerry Dincher",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "source_url": "https://www.flickr.com/photos/11629603@N04/24383035039",
+          "note": "Illustrative stock photo (not the fictional building). Resized from original."
+        }
+      }
+    ]
+  },
+  "climate": {
+    "perils": {
+      "flood": 85,
+      "wind": 90,
+      "wildfire": 5,
+      "heat": 70
+    },
+    "composite": 75.0,
+    "source": "Illustrative climate exposure (PoC). Production: FEMA NFHL, NOAA, USFS wildfire hazard, First Street-style models."
+  },
+  "features": {
+    "age_years": 48.0,
+    "stories": 12.0,
+    "units": 144.0,
+    "coastal": 1.0,
+    "pct_funded": 31.0,
+    "reserve_contrib_pct": 13.0,
+    "contrib_vs_recommended": 0.52,
+    "premium_change_pct": 139.83739837398375,
+    "nonrenewal": 1.0,
+    "deferred_maintenance": 2.0,
+    "structural_finding": 1.0,
+    "litigation": 0.0,
+    "prior_sa_5y": 0.0,
+    "roof_condition": 3.0,
+    "facade_condition": 2.3,
+    "climate_risk": 75.0
+  },
+  "provenance": {
+    "age_years": "documents",
+    "stories": "documents",
+    "units": "documents",
+    "coastal": "climate",
+    "pct_funded": "documents",
+    "reserve_contrib_pct": "derived",
+    "contrib_vs_recommended": "derived",
+    "premium_change_pct": "derived",
+    "nonrenewal": "documents",
+    "deferred_maintenance": "documents",
+    "structural_finding": "documents",
+    "litigation": "documents",
+    "prior_sa_5y": "documents",
+    "roof_condition": "default",
+    "facade_condition": "photos",
+    "climate_risk": "climate"
+  },
+  "special_assessment": {
+    "probability": 0.9641,
+    "base_log_odds": -0.926,
+    "drivers": [
+      {
+        "feature": "structural_finding",
+        "label": "Structural concern documented",
+        "value": 1.0,
+        "unit": "0/1",
+        "impact": 1.263,
+        "direction": "raises"
+      },
+      {
+        "feature": "premium_change_pct",
+        "label": "Insurance premium change (1 yr)",
+        "value": 139.83739837398375,
+        "unit": "%",
+        "impact": 0.691,
+        "direction": "raises"
+      },
+      {
+        "feature": "pct_funded",
+        "label": "Reserve percent funded",
+        "value": 31.0,
+        "unit": "% of fully funded",
+        "impact": 0.64,
+        "direction": "raises"
+      },
+      {
+        "feature": "age_years",
+        "label": "Building age",
+        "value": 48.0,
+        "unit": "years",
+        "impact": 0.545,
+        "direction": "raises"
+      },
+      {
+        "feature": "deferred_maintenance",
+        "label": "Deferred maintenance items",
+        "value": 2.0,
+        "unit": "count",
+        "impact": 0.266,
+        "direction": "raises"
+      },
+      {
+        "feature": "nonrenewal",
+        "label": "Insurer non-renewal / surplus lines",
+        "value": 1.0,
+        "unit": "0/1",
+        "impact": 0.218,
+        "direction": "raises"
+      },
+      {
+        "feature": "facade_condition",
+        "label": "Facade condition",
+        "value": 2.3,
+        "unit": "1 (poor) - 5 (good)",
+        "impact": 0.207,
+        "direction": "raises"
+      },
+      {
+        "feature": "units",
+        "label": "Units",
+        "value": 144.0,
+        "unit": "count",
+        "impact": 0.188,
+        "direction": "raises"
+      }
+    ],
+    "sensitivity_pct_funded": [
+      {
+        "x": 10,
+        "p": 0.9788
+      },
+      {
+        "x": 20,
+        "p": 0.98
+      },
+      {
+        "x": 30,
+        "p": 0.9652
+      },
+      {
+        "x": 40,
+        "p": 0.947
+      },
+      {
+        "x": 50,
+        "p": 0.8993
+      },
+      {
+        "x": 60,
+        "p": 0.8899
+      },
+      {
+        "x": 70,
+        "p": 0.9019
+      },
+      {
+        "x": 80,
+        "p": 0.87
+      },
+      {
+        "x": 90,
+        "p": 0.8756
+      },
+      {
+        "x": 100,
+        "p": 0.8894
+      }
+    ]
+  },
+  "fannie": {
+    "results": [
+      {
+        "rule": "Reserve contribution >= 10% of assessment income (current)",
+        "status": "pass",
+        "detail": "Budget allocates 13.0% of assessment income to reserves.",
+        "citation": {
+          "doc": "01_budget.pdf",
+          "page": 1,
+          "quote": "Transfer to replacement reserve fund $374,400"
+        },
+        "effective": null
+      },
+      {
+        "rule": "Reserve contribution >= 15% of assessment income",
+        "status": "fail",
+        "detail": "13.0% vs. 15% minimum effective 2027-01-04.",
+        "citation": {
+          "doc": "01_budget.pdf",
+          "page": 1,
+          "quote": "Transfer to replacement reserve fund $374,400"
+        },
+        "effective": "2027-01-04"
+      },
+      {
+        "rule": "Budget includes reserve study's recommended contribution",
+        "status": "fail",
+        "detail": "Budgeted $374,400 vs. recommended $720,000 (52%).",
+        "citation": {
+          "doc": "02_reserve_study.pdf",
+          "page": 1,
+          "quote": "We recommend an annual reserve contribution of $720,000 to reach and maintain an adequate funding level."
+        },
+        "effective": null
+      },
+      {
+        "rule": "Reserve study <= 3 years old, by independent professional",
+        "status": "pass",
+        "detail": "Study dated Sep 15, 2025 (1.2 yrs old).",
+        "citation": {
+          "doc": "02_reserve_study.pdf",
+          "page": 1,
+          "quote": "Report date: September 15, 2025."
+        },
+        "effective": null
+      },
+      {
+        "rule": "No critical repairs outstanding",
+        "status": "fail",
+        "detail": "Documented structural/building-envelope deficiencies requiring major repair; project ineligible until repairs complete.",
+        "citation": {
+          "doc": "06_engineering_report.pdf",
+          "page": 1,
+          "quote": "Widespread concrete spalling was observed on balcony slabs on floors 6 through 12, with exposed and corroded reinforcing steel at 41 of 72 inspected balconies."
+        },
+        "effective": null
+      },
+      {
+        "rule": "Special assessment review",
+        "status": "review",
+        "detail": "Special assessment approved or under consideration ($45,000/unit); lender must review purpose & funding.",
+        "citation": {
+          "doc": "03_board_minutes.pdf",
+          "page": 1,
+          "quote": "The board discussed a special assessment of approximately $45,000 per unit to fund the concrete restoration project."
+        },
+        "effective": null
+      },
+      {
+        "rule": "Master insurance adequacy",
+        "status": "review",
+        "detail": "Non-renewal, conditional renewal, or surplus-lines placement documented.",
+        "citation": {
+          "doc": "05_insurance_declarations.pdf",
+          "page": 1,
+          "quote": "Carrier reserves the right to non-renew this policy if concrete restoration is not substantially complete by the next renewal date."
+        },
+        "effective": null
+      }
+    ],
+    "summary": "Not eligible as submitted"
+  },
+  "score": {
+    "overall": 22,
+    "band": "red",
+    "subscores": [
+      {
+        "key": "financial",
+        "label": "Financial (reserves)",
+        "score": 32,
+        "weight": 0.3,
+        "band": "red"
+      },
+      {
+        "key": "physical",
+        "label": "Physical condition",
+        "score": 0,
+        "weight": 0.25,
+        "band": "red"
+      },
+      {
+        "key": "legal",
+        "label": "Legal & governance",
+        "score": 70,
+        "weight": 0.15,
+        "band": "green"
+      },
+      {
+        "key": "insurance",
+        "label": "Insurance",
+        "score": 30,
+        "weight": 0.15,
+        "band": "red"
+      },
+      {
+        "key": "climate",
+        "label": "Climate exposure",
+        "score": 25,
+        "weight": 0.15,
+        "band": "red"
+      }
+    ]
+  },
+  "summary": "Bayview Towers Condominium Association, Inc., built in 1978 [01_budget.pdf p.1], faces significant structural concerns, including a major concrete restoration project with an estimated cost of $6,500,000 [06_engineering_report.pdf p.1]. The association is considering a special assessment of approximately $45,000 per unit [03_board_minutes.pdf p.1], and the insurance premium has increased by 140% compared to the previous year [05_insurance_declarations.pdf p.1]. The reserves are funded at 31% [02_reserve_study.pdf p.1], which is fair but may not cover future maintenance needs. Deferred maintenance includes elevator modernization and exterior waterproofing [03_board_minutes.pdf p.1]. These factors contribute to a high risk profile for the building.",
+  "elapsed_s": 103.5
+}

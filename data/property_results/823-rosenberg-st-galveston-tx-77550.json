@@ -1,0 +1,965 @@
+{
+ "id": "823-rosenberg-st-galveston-tx-77550",
+ "address": "823 ROSENBERG ST, GALVESTON, TX, 77550",
+ "lat": 29.301082602572,
+ "lon": -94.794924478482,
+ "city": "GALVESTON",
+ "state": "TX",
+ "tract": "48167724500",
+ "county": "Galveston County",
+ "analyzed_at": "2026-11-20T14:23:31",
+ "sources": {
+  "geocode": {
+   "status": "ok",
+   "data": {
+    "matched_address": "823 ROSENBERG ST, GALVESTON, TX, 77550",
+    "lat": 29.301082602572,
+    "lon": -94.794924478482,
+    "city": "GALVESTON",
+    "state": "TX",
+    "zip": "77550",
+    "tract_geoid": "48167724500",
+    "county_name": "Galveston County",
+    "county_geoid": "48167"
+   },
+   "source": "US Census Geocoder",
+   "url": "https://geocoding.geo.census.gov/",
+   "retrieved_at": "2026-11-20T13:44:47",
+   "note": null
+  },
+  "flood": {
+   "status": "ok",
+   "data": {
+    "zone": "AE",
+    "subtype": null,
+    "sfha": true,
+    "bfe": 12.0
+   },
+   "source": "FEMA National Flood Hazard Layer",
+   "url": "https://msc.fema.gov/portal/home",
+   "retrieved_at": "2026-11-20T13:44:48",
+   "note": null
+  },
+  "nri": {
+   "status": "ok",
+   "data": {
+    "tract": "48167724500",
+    "overall_score": 46.951589311833324,
+    "overall_rating": "Relatively Low",
+    "expected_loss_rating": "Relatively Low",
+    "resilience_rating": "Very High",
+    "hazards": {
+     "Coastal flooding": "Relatively High",
+     "Inland flooding": "Relatively Low",
+     "Hurricane": "Relatively Moderate",
+     "Wildfire": "No Rating",
+     "Earthquake": "Very Low",
+     "Tornado": "Relatively Moderate",
+     "Hail": "Very Low",
+     "Heat wave": "Relatively Low",
+     "Strong wind": "Very Low",
+     "Winter weather": "Very Low",
+     "Landslide": "No Rating",
+     "Lightning": "Relatively Low",
+     "Drought": "No Rating",
+     "Ice storm": "Relatively Low",
+     "Cold wave": "Relatively High",
+     "Tsunami": "Insufficient Data",
+     "Volcanic activity": "Not Applicable",
+     "Avalanche": "Not Applicable"
+    }
+   },
+   "source": "FEMA National Risk Index",
+   "url": "https://hazards.fema.gov/nri/",
+   "retrieved_at": "2026-11-20T13:58:32",
+   "note": null
+  },
+  "crime": {
+   "status": "unavailable",
+   "data": null,
+   "source": "fbi_agencies",
+   "url": "",
+   "retrieved_at": "2026-11-20T14:21:35",
+   "note": "RateLimited: rate limited by the data provider - try again later"
+  },
+  "schools": {
+   "status": "ok",
+   "data": [
+    {
+     "name": "MOODY EARLY CHILDHOOD CENTER",
+     "level": "preschool",
+     "km": 0.64,
+     "address": "1110 21ST ST, GALVESTON",
+     "lat": 29.299478,
+     "lon": -94.788626
+    },
+    {
+     "name": "CENTRAL MIDDLE",
+     "level": "middle",
+     "km": 0.69,
+     "address": "3014 SEALY AVE, GALVESTON",
+     "lat": 29.29905,
+     "lon": -94.80162
+    },
+    {
+     "name": "AUSTIN MIDDLE",
+     "level": "middle",
+     "km": 1.34,
+     "address": "1514 N 1/2, GALVESTON",
+     "lat": 29.297506,
+     "lon": -94.78173
+    },
+    {
+     "name": "AUSTIN EL",
+     "level": "elementary",
+     "km": 1.34,
+     "address": "1514 AVE N 1/2, GALVESTON",
+     "lat": 29.297506,
+     "lon": -94.78173
+    },
+    {
+     "name": "MORGAN EL MAGNET SCHOOL",
+     "level": "elementary",
+     "km": 1.46,
+     "address": "1410 37TH ST, GALVESTON",
+     "lat": 29.292132,
+     "lon": -94.805996
+    },
+    {
+     "name": "ROSENBERG EL LABORATORY FOR LEARNING AND LEADING",
+     "level": "elementary",
+     "km": 1.7,
+     "address": "721 10TH ST, GALVESTON",
+     "lat": 29.306136,
+     "lon": -94.778331
+    },
+    {
+     "name": "BALL H S",
+     "level": "other",
+     "km": 2.21,
+     "address": "4115 AVE O, GALVESTON",
+     "lat": 29.287518,
+     "lon": -94.811617
+    },
+    {
+     "name": "AIM COLLEGE & CAREER PREP",
+     "level": "other",
+     "km": 3.22,
+     "address": "5200 AVE N 1/2, GALVESTON",
+     "lat": 29.286707,
+     "lon": -94.823697
+    },
+    {
+     "name": "AMBASSADORS PREPARATORY ACADEMY",
+     "level": "combined/other",
+     "km": 3.7,
+     "address": "5001 AVE U, GALVESTON",
+     "lat": 29.274503,
+     "lon": -94.817872
+    },
+    {
+     "name": "BURNET EL",
+     "level": "elementary",
+     "km": 3.93,
+     "address": "5501 AVE S, GALVESTON",
+     "lat": 29.276498,
+     "lon": -94.824025
+    },
+    {
+     "name": "ODYSSEY ACADEMY - GALVESTON",
+     "level": "combined/other",
+     "km": 4.38,
+     "address": "2412 61ST ST, GALVESTON",
+     "lat": 29.275724,
+     "lon": -94.829468
+    },
+    {
+     "name": "PARKER EL",
+     "level": "elementary",
+     "km": 5.27,
+     "address": "6802 JONES DR, GALVESTON",
+     "lat": 29.273467,
+     "lon": -94.839129
+    },
+    {
+     "name": "WEIS",
+     "level": "other",
+     "km": 5.83,
+     "address": "7100 STEWART RD, GALVESTON",
+     "lat": 29.264841,
+     "lon": -94.838381
+    },
+    {
+     "name": "OPPE EL",
+     "level": "elementary",
+     "km": 6.8,
+     "address": "2915 81ST ST, GALVESTON",
+     "lat": 29.26347,
+     "lon": -94.850172
+    }
+   ],
+   "source": "NCES EDGE public school locations (2024-25)",
+   "url": "https://nces.ed.gov/programs/edge/",
+   "retrieved_at": "2026-11-20T14:21:35",
+   "note": "Nearest public schools by distance; attendance zones and quality ratings are not included (production: licensed school-ratings data). Level inferred from school name."
+  },
+  "amenities": {
+   "status": "ok",
+   "data": {
+    "grocery": {
+     "count": 5,
+     "nearest_km": 2.31,
+     "nearest": "Arlan's Market",
+     "radius_km": 8.0,
+     "points": [
+      {
+       "name": "Arlan's Market",
+       "km": 2.31,
+       "lat": 29.3100983,
+       "lon": -94.773432
+      },
+      {
+       "name": "Kroger",
+       "km": 4.55,
+       "lat": 29.2690345,
+       "lon": -94.8241543
+      },
+      {
+       "name": "Spec's",
+       "km": 4.81,
+       "lat": 29.2709305,
+       "lon": -94.8304932
+      },
+      {
+       "name": "Randalls",
+       "km": 4.89,
+       "lat": 29.2695859,
+       "lon": -94.8300416
+      },
+      {
+       "name": "Walmart Supercenter",
+       "km": 5.47,
+       "lat": 29.2649511,
+       "lon": -94.8331713
+      }
+     ]
+    },
+    "pharmacy": {
+     "count": 1,
+     "nearest_km": 0.26,
+     "nearest": "CVS Pharmacy",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.26,
+       "lat": 29.2990157,
+       "lon": -94.7936602
+      }
+     ]
+    },
+    "healthcare": {
+     "count": 6,
+     "nearest_km": 1.14,
+     "nearest": "University of Texas Medical Branch Strand Building",
+     "radius_km": 2.0,
+     "points": [
+      {
+       "name": "University of Texas Medical Branch Strand Building",
+       "km": 1.14,
+       "lat": 29.3094033,
+       "lon": -94.7879735
+      },
+      {
+       "name": "Moody Neurorehabilitation Institute",
+       "km": 1.2,
+       "lat": 29.3071529,
+       "lon": -94.7846504
+      },
+      {
+       "name": "Shriners Hospitals for Children \u2014 Galveston",
+       "km": 1.96,
+       "lat": 29.3095004,
+       "lon": -94.7771506
+      },
+      {
+       "name": "Clinical Sciences Building",
+       "km": 1.97,
+       "lat": 29.3109234,
+       "lon": -94.777998
+      },
+      {
+       "name": "UTMB Health Clinics",
+       "km": 1.97,
+       "lat": 29.3114714,
+       "lon": -94.7784275
+      },
+      {
+       "name": "Emergency Room",
+       "km": 2.0,
+       "lat": 29.3122487,
+       "lon": -94.7787425
+      }
+     ]
+    },
+    "park": {
+     "count": 19,
+     "nearest_km": 0.07,
+     "nearest": "park",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "park",
+       "km": 0.07,
+       "lat": 29.3007078,
+       "lon": -94.7954956
+      },
+      {
+       "name": "park",
+       "km": 0.36,
+       "lat": 29.3042751,
+       "lon": -94.7955766
+      },
+      {
+       "name": "park",
+       "km": 0.39,
+       "lat": 29.302409,
+       "lon": -94.7986925
+      },
+      {
+       "name": "Gus Allen Sr. Park",
+       "km": 0.4,
+       "lat": 29.3025027,
+       "lon": -94.7987126
+      },
+      {
+       "name": "park",
+       "km": 0.5,
+       "lat": 29.3009313,
+       "lon": -94.8000835
+      },
+      {
+       "name": "park",
+       "km": 0.69,
+       "lat": 29.2992765,
+       "lon": -94.7881324
+      },
+      {
+       "name": "Saengerfest Park",
+       "km": 0.7,
+       "lat": 29.3073459,
+       "lon": -94.7947733
+      },
+      {
+       "name": "San Jacinto Park",
+       "km": 0.74,
+       "lat": 29.2997356,
+       "lon": -94.7874907
+      },
+      {
+       "name": "park",
+       "km": 0.76,
+       "lat": 29.2995771,
+       "lon": -94.7873035
+      },
+      {
+       "name": "Kempner Park",
+       "km": 0.86,
+       "lat": 29.2933665,
+       "lon": -94.7954584
+      },
+      {
+       "name": "Sheppard Park",
+       "km": 0.91,
+       "lat": 29.3012213,
+       "lon": -94.8043044
+      },
+      {
+       "name": "park",
+       "km": 1.03,
+       "lat": 29.3100432,
+       "lon": -94.7921446
+      },
+      {
+       "name": "park",
+       "km": 1.38,
+       "lat": 29.2925175,
+       "lon": -94.8051717
+      },
+      {
+       "name": "park",
+       "km": 1.44,
+       "lat": 29.2881765,
+       "lon": -94.7933888
+      },
+      {
+       "name": "park",
+       "km": 1.45,
+       "lat": 29.2881224,
+       "lon": -94.7932064
+      },
+      {
+       "name": "park",
+       "km": 1.45,
+       "lat": 29.288106,
+       "lon": -94.7935138
+      },
+      {
+       "name": "park",
+       "km": 1.45,
+       "lat": 29.2881145,
+       "lon": -94.7937586
+      },
+      {
+       "name": "park",
+       "km": 1.47,
+       "lat": 29.2879741,
+       "lon": -94.7931564
+      },
+      {
+       "name": "Menard Park",
+       "km": 1.49,
+       "lat": 29.2877534,
+       "lon": -94.7935561
+      }
+     ]
+    },
+    "transit": {
+     "count": 73,
+     "nearest_km": 0.04,
+     "nearest": "Ball & Rosenberg/City Hall (Eastbound)",
+     "radius_km": 1.0,
+     "points": [
+      {
+       "name": "Ball & Rosenberg/City Hall (Eastbound)",
+       "km": 0.04,
+       "lat": 29.3011545,
+       "lon": -94.795333
+      },
+      {
+       "name": "Ball & Rosenberg/City Hall (Westbound)",
+       "km": 0.06,
+       "lat": 29.3012451,
+       "lon": -94.7954921
+      },
+      {
+       "name": "Rosenberg & Sealy (Southbound)",
+       "km": 0.06,
+       "lat": 29.3005173,
+       "lon": -94.794846
+      },
+      {
+       "name": "Rosenberg & Sealy (Northbound)",
+       "km": 0.09,
+       "lat": 29.3003594,
+       "lon": -94.7944626
+      },
+      {
+       "name": "Ball & 27th (Westbound)",
+       "km": 0.22,
+       "lat": 29.3007938,
+       "lon": -94.7972063
+      },
+      {
+       "name": "Rosenberg & Broadway",
+       "km": 0.23,
+       "lat": 29.2990505,
+       "lon": -94.7943384
+      },
+      {
+       "name": "Rosenberg & Church",
+       "km": 0.24,
+       "lat": 29.3031282,
+       "lon": -94.7957371
+      },
+      {
+       "name": "Ball & 27th (Eastbound)",
+       "km": 0.24,
+       "lat": 29.3006231,
+       "lon": -94.7973637
+      },
+      {
+       "name": "Rosenberg & Avenue K (Southbound)",
+       "km": 0.29,
+       "lat": 29.2985888,
+       "lon": -94.7941821
+      },
+      {
+       "name": "Rosenberg & Avenue K (Northbound)",
+       "km": 0.31,
+       "lat": 29.2984311,
+       "lon": -94.7937974
+      },
+      {
+       "name": "Rosenberg & Postoffice (Northbound)",
+       "km": 0.36,
+       "lat": 29.3041985,
+       "lon": -94.7957754
+      },
+      {
+       "name": "Rosenberg & Postoffice (Southbound)",
+       "km": 0.36,
+       "lat": 29.3041391,
+       "lon": -94.7960818
+      },
+      {
+       "name": "Rosenberg & Avenue L (Southbound)",
+       "km": 0.38,
+       "lat": 29.2977495,
+       "lon": -94.7938994
+      },
+      {
+       "name": "Rosenberg & Avenue L (Northbound)",
+       "km": 0.39,
+       "lat": 29.2978003,
+       "lon": -94.7936129
+      },
+      {
+       "name": "23rd & Postoffice",
+       "km": 0.43,
+       "lat": 29.3046177,
+       "lon": -94.7931128
+      },
+      {
+       "name": "Ball & MLK",
+       "km": 0.45,
+       "lat": 29.3000887,
+       "lon": -94.7994072
+      },
+      {
+       "name": "Market & 24th",
+       "km": 0.46,
+       "lat": 29.3052233,
+       "lon": -94.7948262
+      },
+      {
+       "name": "MLK & Ball",
+       "km": 0.47,
+       "lat": 29.3001844,
+       "lon": -94.7997043
+      },
+      {
+       "name": "Moody & Ball (Southbound)",
+       "km": 0.47,
+       "lat": 29.3025848,
+       "lon": -94.7904462
+      },
+      {
+       "name": "Moody & Sealy (Southbound)",
+       "km": 0.47,
+       "lat": 29.3017109,
+       "lon": -94.7901347
+      },
+      {
+       "name": "Market & Tremont",
+       "km": 0.49,
+       "lat": 29.3053714,
+       "lon": -94.7936372
+      },
+      {
+       "name": "Rosenberg & Avenue M (Southbound)",
+       "km": 0.49,
+       "lat": 29.2968604,
+       "lon": -94.7935899
+      },
+      {
+       "name": "Moody & Ball (Northbound)",
+       "km": 0.49,
+       "lat": 29.3027897,
+       "lon": -94.7903132
+      },
+      {
+       "name": "Moody & Sealy (Northbound)",
+       "km": 0.49,
+       "lat": 29.3014177,
+       "lon": -94.7898522
+      },
+      {
+       "name": "MLK & Church (Northbound)",
+       "km": 0.5,
+       "lat": 29.3017676,
+       "lon": -94.8000609
+      }
+     ]
+    },
+    "dining": {
+     "count": 33,
+     "nearest_km": 0.41,
+     "nearest": "Buckshot Saloon",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "Buckshot Saloon",
+       "km": 0.41,
+       "lat": 29.3047825,
+       "lon": -94.79517
+      },
+      {
+       "name": "Domino's",
+       "km": 0.48,
+       "lat": 29.3008695,
+       "lon": -94.790006
+      },
+      {
+       "name": "DTO",
+       "km": 0.49,
+       "lat": 29.303972,
+       "lon": -94.7986796
+      },
+      {
+       "name": "MOD Coffeehouse",
+       "km": 0.5,
+       "lat": 29.304914,
+       "lon": -94.7922817
+      },
+      {
+       "name": "Black Pearl",
+       "km": 0.5,
+       "lat": 29.3054921,
+       "lon": -94.7940109
+      },
+      {
+       "name": "Hey Mikey's Ice Cream",
+       "km": 0.53,
+       "lat": 29.3051235,
+       "lon": -94.7919842
+      },
+      {
+       "name": "Gumbo Bar",
+       "km": 0.55,
+       "lat": 29.304937,
+       "lon": -94.791437
+      },
+      {
+       "name": "Red Light Coffee Roasters",
+       "km": 0.55,
+       "lat": 29.3040661,
+       "lon": -94.7995031
+      },
+      {
+       "name": "Saltwater Grill",
+       "km": 0.6,
+       "lat": 29.3050113,
+       "lon": -94.7906835
+      },
+      {
+       "name": "Rudy & Paco",
+       "km": 0.6,
+       "lat": 29.3053652,
+       "lon": -94.7910917
+      },
+      {
+       "name": "Vintage Crown Michelada Bar",
+       "km": 0.61,
+       "lat": 29.3065945,
+       "lon": -94.7944585
+      },
+      {
+       "name": "Mama Teresa's Flying Pizza",
+       "km": 0.61,
+       "lat": 29.3055214,
+       "lon": -94.7911783
+      },
+      {
+       "name": "The Garden",
+       "km": 0.61,
+       "lat": 29.3065123,
+       "lon": -94.7940486
+      },
+      {
+       "name": "Shuck's Tavern & Oyster Bar",
+       "km": 0.62,
+       "lat": 29.3055647,
+       "lon": -94.7911904
+      },
+      {
+       "name": "Shark Shack Beach Bar & Grill",
+       "km": 0.66,
+       "lat": 29.3069804,
+       "lon": -94.7957427
+      },
+      {
+       "name": "Yaga's Cafe",
+       "km": 0.67,
+       "lat": 29.3071369,
+       "lon": -94.7950379
+      },
+      {
+       "name": "Hubcap Grill Galveston-On The Strand",
+       "km": 0.8,
+       "lat": 29.3076518,
+       "lon": -94.7915215
+      },
+      {
+       "name": "Sonny's Place",
+       "km": 0.84,
+       "lat": 29.2993057,
+       "lon": -94.7865382
+      },
+      {
+       "name": "dining",
+       "km": 0.88,
+       "lat": 29.307216,
+       "lon": -94.7892349
+      },
+      {
+       "name": "Fisherman's Wharf",
+       "km": 0.89,
+       "lat": 29.309036,
+       "lon": -94.7937766
+      },
+      {
+       "name": "23rd Street Station",
+       "km": 0.97,
+       "lat": 29.293859,
+       "lon": -94.789359
+      },
+      {
+       "name": "Katie's Seafood House",
+       "km": 1.05,
+       "lat": 29.3099801,
+       "lon": -94.7913893
+      },
+      {
+       "name": "Shykatz Cafe & Bakery",
+       "km": 1.14,
+       "lat": 29.30056,
+       "lon": -94.7832155
+      },
+      {
+       "name": "Mosquito Cafe",
+       "km": 1.31,
+       "lat": 29.3057303,
+       "lon": -94.7825373
+      },
+      {
+       "name": "The Original Mexican Cafe",
+       "km": 1.33,
+       "lat": 29.3078127,
+       "lon": -94.7836022
+      }
+     ]
+    },
+    "fitness": {
+     "count": 4,
+     "nearest_km": 2.37,
+     "nearest": "Lasker Community Swimming Pool",
+     "radius_km": 8.0,
+     "points": [
+      {
+       "name": "Lasker Community Swimming Pool",
+       "km": 2.37,
+       "lat": 29.285232,
+       "lon": -94.811313
+      },
+      {
+       "name": "UTMB Alumni Field House",
+       "km": 2.46,
+       "lat": 29.3122754,
+       "lon": -94.7730511
+      },
+      {
+       "name": "Anytime Fitness",
+       "km": 4.17,
+       "lat": 29.2894808,
+       "lon": -94.8358488
+      },
+      {
+       "name": "Yogaflow",
+       "km": 6.9,
+       "lat": 29.2588984,
+       "lon": -94.8470368
+      }
+     ]
+    },
+    "library": {
+     "count": 3,
+     "nearest_km": 0.18,
+     "nearest": "Rosenberg Library",
+     "radius_km": 2.0,
+     "points": [
+      {
+       "name": "Rosenberg Library",
+       "km": 0.18,
+       "lat": 29.3011625,
+       "lon": -94.7930415
+      },
+      {
+       "name": "Moody Medical Library",
+       "km": 1.88,
+       "lat": 29.3098124,
+       "lon": -94.7783572
+      },
+      {
+       "name": "Moody Medical Library",
+       "km": 1.88,
+       "lat": 29.3098147,
+       "lon": -94.7783627
+      }
+     ]
+    }
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-11-20T14:23:31",
+   "note": "Straight-line distances. Community-mapped; coverage varies by area. \u00a9 OpenStreetMap contributors (ODbL)."
+  },
+  "environment": {
+   "status": "ok",
+   "data": {
+    "major road": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.6
+    },
+    "railway": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.6
+    },
+    "airport": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 6.0
+    },
+    "industrial area": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.5
+    },
+    "landfill": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 2.0
+    },
+    "power plant": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 2.0
+    }
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-11-20T14:23:31",
+   "note": "Proximity to noise/environmental sources. \u00a9 OpenStreetMap contributors (ODbL)."
+  },
+  "housing": {
+   "status": "ok",
+   "data": {
+    "median_home_value": 298500.0,
+    "median_gross_rent": 1446.0,
+    "owner_occupied_pct": 18.4,
+    "median_year_built": 1938.0,
+    "release": "ACS 2024 5-year",
+    "geography": "census tract"
+   },
+   "source": "US Census ACS 5-year (via Census Reporter)",
+   "url": "https://censusreporter.org/",
+   "retrieved_at": "2026-11-20T13:45:25",
+   "note": null
+  }
+ },
+ "sections": {
+  "hazards": {
+   "score": 32,
+   "reasons": [
+    "FEMA flood zone AE: Special Flood Hazard Area (1% annual chance flood)",
+    "Coastal flooding: Relatively High (FEMA National Risk Index)",
+    "Cold wave: Relatively High (FEMA National Risk Index)"
+   ],
+   "label": "Natural hazards & flood"
+  },
+  "safety": {
+   "score": null,
+   "reasons": [
+    "Crime data unavailable for this area"
+   ],
+   "label": "Reported crime"
+  },
+  "schools": {
+   "score": 94,
+   "reasons": [
+    "Nearest elementary: Austin El (1.3 km)",
+    "Nearest middle: Central Middle (0.7 km)",
+    "Nearest high: Ambassadors Preparatory Academy (3.7 km)",
+    "Distance only - assigned schools and bus service depend on district attendance zones"
+   ],
+   "label": "School access"
+  },
+  "convenience": {
+   "score": 97,
+   "reasons": [
+    "Grocery: 2.3 km, short drive (5 within 8 km)",
+    "Healthcare: 1.1 km, walkable (6 within 2 km)",
+    "Pharmacy: 0.3 km, walkable (1 within 1.5 km)",
+    "Park/playground: 0.1 km, walkable (19 within 1.5 km)",
+    "Restaurants/caf\u00e9s: 0.4 km, walkable (33 within 1.5 km)",
+    "Library: 0.2 km, walkable (3 within 2 km)",
+    "Gym/sports: 2.4 km, short drive (4 within 8 km)",
+    "Transit stop: 0.0 km"
+   ],
+   "label": "Everyday convenience"
+  },
+  "quiet": {
+   "score": 100,
+   "reasons": [
+    "No major noise or industrial sources detected nearby"
+   ],
+   "label": "Noise & environment"
+  }
+ },
+ "default_weights": {
+  "hazards": 3,
+  "safety": 3,
+  "schools": 2,
+  "convenience": 2,
+  "quiet": 2
+ },
+ "fit": 75,
+ "implications": [
+  {
+   "severity": "high",
+   "title": "Flood insurance likely required",
+   "detail": "Zone AE is a FEMA Special Flood Hazard Area. Federally backed mortgages require flood insurance; get an elevation certificate and NFIP/private quotes before making an offer.",
+   "source": "FEMA NFHL"
+  },
+  {
+   "severity": "high",
+   "title": "Wind/hurricane exposure",
+   "detail": "Expect a separate hurricane/named-storm deductible. Ask for a wind-mitigation inspection, roof age, and impact-rated openings.",
+   "source": "FEMA NRI"
+  },
+  {
+   "severity": "low",
+   "title": "Winter weather",
+   "detail": "Inspect insulation, pipes, and for ice-dam history.",
+   "source": "FEMA NRI"
+  },
+  {
+   "severity": "medium",
+   "title": "Older housing stock in this area",
+   "detail": "Median year built here is 1938. Homes built before 1978 require a lead-based paint disclosure; also ask about asbestos, wiring, and plumbing updates.",
+   "source": "US Census ACS"
+  }
+ ],
+ "model": "qwen2.5:32b",
+ "brief": {
+  "what_to_know": [
+   "The property is located in a Special Flood Hazard Area (SFHA) with a Base Flood Elevation (BFE) of 12.0 feet, indicating a high risk of flooding [FEMA flood map].",
+   "The overall risk of natural hazards is relatively low, but specific risks include relatively high coastal flooding and cold wave risks, and relatively moderate hurricane and tornado risks [FEMA Risk Index].",
+   "The nearest school is the Moody Early Childhood Center, approximately 0.64 km away, with other schools like Central Middle and Austin Middle within 1.34 km [NCES schools].",
+   "The property is close to amenities such as a park (0.07 km), transit (0.04 km), and a library (0.18 km), enhancing convenience [OpenStreetMap].",
+   "The median home value in the area is $298,500, and the median gross rent is $1,446, with a median year of construction around 1938 [Census ACS].",
+   "The property is in a census tract where 18.4% of housing units are owner-occupied [Census ACS]."
+  ],
+  "questions": [
+   "Can you provide more details on the flood insurance requirements for this property?",
+   "What specific wind and hurricane mitigation measures are in place for this property?",
+   "How does the property's construction date compare to the median year built in the area?",
+   "Are there any known issues with winter weather affecting this property?",
+   "What is the condition of the roof and how does it relate to wind and hurricane exposure?",
+   "Can you provide information on the property's proximity to any known flood-prone areas beyond the SFHA designation?"
+  ]
+ },
+ "elapsed_s": 125.8
+}

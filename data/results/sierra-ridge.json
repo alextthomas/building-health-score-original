@@ -1,0 +1,556 @@
+{
+  "id": "sierra-ridge",
+  "name": "Sierra Ridge Condominium Owners Association",
+  "short": "Sierra Ridge",
+  "address": "88 Ridgecrest Way, Pine Hollow, CA 95949",
+  "state": "CA",
+  "analyzed_at": "2026-11-20T13:05:52",
+  "models": {
+    "text": "qwen2.5:32b",
+    "vision": "qwen2.5vl:7b"
+  },
+  "documents": [
+    {
+      "doc": "01_budget.pdf",
+      "document_type": "budget",
+      "pages": 1,
+      "facts": 7,
+      "verified": 7
+    },
+    {
+      "doc": "02_reserve_study.pdf",
+      "document_type": "reserve_study",
+      "pages": 2,
+      "facts": 9,
+      "verified": 9
+    },
+    {
+      "doc": "03_board_minutes.pdf",
+      "document_type": "board_minutes",
+      "pages": 1,
+      "facts": 1,
+      "verified": 1
+    },
+    {
+      "doc": "04_board_minutes.pdf",
+      "document_type": "board_minutes",
+      "pages": 1,
+      "facts": 2,
+      "verified": 2
+    },
+    {
+      "doc": "05_insurance_declarations.pdf",
+      "document_type": "insurance",
+      "pages": 1,
+      "facts": 4,
+      "verified": 4
+    },
+    {
+      "doc": "06_engineering_report.pdf",
+      "document_type": "engineering_report",
+      "pages": 1,
+      "facts": 3,
+      "verified": 3
+    }
+  ],
+  "facts": {
+    "year_built": {
+      "value": 1996.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Sierra Ridge Condominium Owners Association is a 4-story residential condominium containing 120 units, constructed in 1996 and located at 88 Ridgecrest Way, Pine Hollow, CA 95949.",
+      "verified": true
+    },
+    "stories": {
+      "value": 4.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Sierra Ridge Condominium Owners Association is a 4-story residential condominium containing 120 units, constructed in 1996 and located at 88 Ridgecrest Way, Pine Hollow, CA 95949.",
+      "verified": true
+    },
+    "units": {
+      "value": 120.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Sierra Ridge Condominium Owners Association is a 4-story residential condominium containing 120 units, constructed in 1996 and located at 88 Ridgecrest Way, Pine Hollow, CA 95949.",
+      "verified": true
+    },
+    "annual_assessment_income": {
+      "value": 1800000.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Regular owner assessments $1,800,000",
+      "verified": true
+    },
+    "annual_reserve_contribution": {
+      "value": 279000.0,
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "Transfer to replacement reserve fund $279,000",
+      "verified": true
+    },
+    "recommended_reserve_contribution": {
+      "value": 300000.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "We recommend an annual reserve contribution of $300,000 to reach and maintain an adequate funding level.",
+      "verified": true
+    },
+    "reserve_balance": {
+      "value": 1450000.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "As of the study date, the reserve fund balance is $1,450,000 and the fully funded balance is $2,500,000, resulting in a percent funded of 58%.",
+      "verified": true
+    },
+    "fully_funded_balance": {
+      "value": 2500000.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "As of the study date, the reserve fund balance is $1,450,000 and the fully funded balance is $2,500,000, resulting in a percent funded of 58%.",
+      "verified": true
+    },
+    "percent_funded": {
+      "value": 58.0,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "As of the study date, the reserve fund balance is $1,450,000 and the fully funded balance is $2,500,000, resulting in a percent funded of 58%.",
+      "verified": true
+    },
+    "reserve_study_date": {
+      "value": "June 20, 2024",
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "Prepared for Sierra Ridge Condominium Owners Association Prepared by: Golden Range Reserve Studies, an independent reserve specialist firm. Report date: June 20, 2024.",
+      "verified": true
+    },
+    "reserve_study_independent": {
+      "value": true,
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "Prepared by: Golden Range Reserve Studies, an independent reserve specialist firm. Report date: June 20, 2024.",
+      "verified": true
+    },
+    "insurance_premium_current": {
+      "value": 640000.0,
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Annual premium: $640,000",
+      "verified": true
+    },
+    "insurance_premium_prior": {
+      "value": 165000.0,
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Expiring premium: $165,000",
+      "verified": true
+    },
+    "insurance_nonrenewal_or_surplus": {
+      "value": true,
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Prior admitted carrier non-renewed the master policy effective July 1, 2026.",
+      "verified": true
+    },
+    "insurance_deductible": {
+      "value": "Wildfire deductible: $250,000; all other perils: $50,000",
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "Deductibles: Wildfire deductible: $250,000; all other perils: $50,000",
+      "verified": true
+    },
+    "special_assessment_discussed": {
+      "value": true,
+      "doc": "04_board_minutes.pdf",
+      "page": 1,
+      "quote": "The board will revisit a possible special assessment in the first quarter of 2027 if the hardening project cannot be funded from reserves.",
+      "verified": true
+    },
+    "deferred_maintenance": {
+      "value": [
+        "Roof replacement"
+      ],
+      "doc": "04_board_minutes.pdf",
+      "page": 1,
+      "quote": "Roof replacement was deferred to 2027.",
+      "verified": true
+    }
+  },
+  "red_flags": [
+    {
+      "title": "Special Assessment History",
+      "severity": "high",
+      "detail": "A special assessment of $3,000 per unit was levied in 2023 for drainage repairs.",
+      "doc": "01_budget.pdf",
+      "page": 1,
+      "quote": "A special assessment of $3,000 per unit was levied in 2023 for drainage repairs.",
+      "verified": true
+    },
+    {
+      "title": "Underfunded Reserves",
+      "severity": "high",
+      "detail": "The reserve fund balance is only 58% funded, which is considered fair but not strong.",
+      "doc": "02_reserve_study.pdf",
+      "page": 1,
+      "quote": "As of the study date, the reserve fund balance is $1,450,000 and the fully funded balance is $2,500,000, resulting in a percent funded of 58%.",
+      "verified": true
+    },
+    {
+      "title": "Insurance Non-Renewal",
+      "severity": "high",
+      "detail": "The master policy was non-renewed by Golden State Property & Casualty.",
+      "doc": "03_board_minutes.pdf",
+      "page": 1,
+      "quote": "Golden State Property & Casualty issued a notice of non-renewal for the master policy effective July 1, 2026.",
+      "verified": true
+    },
+    {
+      "title": "Premium Increase",
+      "severity": "high",
+      "detail": "The annual premium changed by +288% versus the expiring policy.",
+      "doc": "05_insurance_declarations.pdf",
+      "page": 1,
+      "quote": "The annual premium changed by +288% versus the expiring policy.",
+      "verified": true
+    },
+    {
+      "title": "Roof Condition",
+      "severity": "high",
+      "detail": "The original 1996 roofs are at the end of their useful life, with granule loss and several active leaks reported.",
+      "doc": "06_engineering_report.pdf",
+      "page": 1,
+      "quote": "The original 1996 roofs are at the end of their useful life, with granule loss and several active leaks reported.",
+      "verified": true
+    },
+    {
+      "title": "Significant Assessment Increase",
+      "severity": "medium",
+      "detail": "The board approved a 22% increase in monthly assessments to cover the insurance cost increase.",
+      "doc": "03_board_minutes.pdf",
+      "page": 1,
+      "quote": "The board approved a 22% increase in monthly assessments to cover the insurance cost increase.",
+      "verified": true
+    },
+    {
+      "title": "Deferred Maintenance",
+      "severity": "low",
+      "detail": "Roof replacement was deferred to 2027.",
+      "doc": "04_board_minutes.pdf",
+      "page": 1,
+      "quote": "Roof replacement was deferred to 2027.",
+      "verified": true
+    }
+  ],
+  "verification": {
+    "facts_total": 26,
+    "facts_verified": 26,
+    "flags_total": 7,
+    "flags_verified": 7
+  },
+  "vision": {
+    "roof_condition": 3.0,
+    "facade_condition": null,
+    "photos": [
+      {
+        "photo": "roof_closeup.jpg",
+        "view": "closeup",
+        "roof_condition": 3.0,
+        "facade_condition": null,
+        "observations": [
+          "worn tiles",
+          "colorful shingles",
+          "slight discoloration",
+          "evenly spaced tiles"
+        ],
+        "confidence": "medium",
+        "credit": {
+          "title": "Roof slate shingles",
+          "creator": "Picdrome Public Domain Pictures",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://www.flickr.com/photos/65798313@N06/7226315482",
+          "note": "Illustrative stock photo (not the fictional building). Resized from original."
+        }
+      }
+    ]
+  },
+  "climate": {
+    "perils": {
+      "flood": 10,
+      "wind": 35,
+      "wildfire": 88,
+      "heat": 60
+    },
+    "composite": 60.4,
+    "source": "Illustrative climate exposure (PoC). Production: FEMA NFHL, NOAA, USFS wildfire hazard, First Street-style models."
+  },
+  "features": {
+    "age_years": 30.0,
+    "stories": 4.0,
+    "units": 120.0,
+    "coastal": 0.0,
+    "pct_funded": 58.0,
+    "reserve_contrib_pct": 15.5,
+    "contrib_vs_recommended": 0.93,
+    "premium_change_pct": 287.8787878787879,
+    "nonrenewal": 1.0,
+    "deferred_maintenance": 1.0,
+    "structural_finding": 0.0,
+    "litigation": 0.0,
+    "prior_sa_5y": 0.0,
+    "roof_condition": 3.0,
+    "facade_condition": 3.0,
+    "climate_risk": 60.4
+  },
+  "provenance": {
+    "age_years": "documents",
+    "stories": "documents",
+    "units": "documents",
+    "coastal": "climate",
+    "pct_funded": "documents",
+    "reserve_contrib_pct": "derived",
+    "contrib_vs_recommended": "derived",
+    "premium_change_pct": "derived",
+    "nonrenewal": "documents",
+    "deferred_maintenance": "documents",
+    "structural_finding": "documents",
+    "litigation": "documents",
+    "prior_sa_5y": "documents",
+    "roof_condition": "photos",
+    "facade_condition": "default",
+    "climate_risk": "climate"
+  },
+  "special_assessment": {
+    "probability": 0.3192,
+    "base_log_odds": -0.926,
+    "drivers": [
+      {
+        "feature": "premium_change_pct",
+        "label": "Insurance premium change (1 yr)",
+        "value": 287.8787878787879,
+        "unit": "%",
+        "impact": 1.136,
+        "direction": "raises"
+      },
+      {
+        "feature": "pct_funded",
+        "label": "Reserve percent funded",
+        "value": 58.0,
+        "unit": "% of fully funded",
+        "impact": -0.416,
+        "direction": "lowers"
+      },
+      {
+        "feature": "nonrenewal",
+        "label": "Insurer non-renewal / surplus lines",
+        "value": 1.0,
+        "unit": "0/1",
+        "impact": 0.341,
+        "direction": "raises"
+      },
+      {
+        "feature": "age_years",
+        "label": "Building age",
+        "value": 30.0,
+        "unit": "years",
+        "impact": -0.339,
+        "direction": "lowers"
+      },
+      {
+        "feature": "structural_finding",
+        "label": "Structural concern documented",
+        "value": 0.0,
+        "unit": "0/1",
+        "impact": -0.244,
+        "direction": "lowers"
+      },
+      {
+        "feature": "reserve_contrib_pct",
+        "label": "Reserve contribution",
+        "value": 15.5,
+        "unit": "% of assessment income",
+        "impact": -0.233,
+        "direction": "lowers"
+      },
+      {
+        "feature": "units",
+        "label": "Units",
+        "value": 120.0,
+        "unit": "count",
+        "impact": 0.213,
+        "direction": "raises"
+      },
+      {
+        "feature": "deferred_maintenance",
+        "label": "Deferred maintenance items",
+        "value": 1.0,
+        "unit": "count",
+        "impact": -0.14,
+        "direction": "lowers"
+      }
+    ],
+    "sensitivity_pct_funded": [
+      {
+        "x": 10,
+        "p": 0.6682
+      },
+      {
+        "x": 20,
+        "p": 0.6575
+      },
+      {
+        "x": 30,
+        "p": 0.4951
+      },
+      {
+        "x": 40,
+        "p": 0.4727
+      },
+      {
+        "x": 50,
+        "p": 0.3946
+      },
+      {
+        "x": 60,
+        "p": 0.3192
+      },
+      {
+        "x": 70,
+        "p": 0.3044
+      },
+      {
+        "x": 80,
+        "p": 0.1855
+      },
+      {
+        "x": 90,
+        "p": 0.1882
+      },
+      {
+        "x": 100,
+        "p": 0.2005
+      }
+    ]
+  },
+  "fannie": {
+    "results": [
+      {
+        "rule": "Reserve contribution >= 10% of assessment income (current)",
+        "status": "pass",
+        "detail": "Budget allocates 15.5% of assessment income to reserves.",
+        "citation": {
+          "doc": "01_budget.pdf",
+          "page": 1,
+          "quote": "Transfer to replacement reserve fund $279,000"
+        },
+        "effective": null
+      },
+      {
+        "rule": "Reserve contribution >= 15% of assessment income",
+        "status": "pass",
+        "detail": "15.5% vs. 15% minimum effective 2027-01-04.",
+        "citation": {
+          "doc": "01_budget.pdf",
+          "page": 1,
+          "quote": "Transfer to replacement reserve fund $279,000"
+        },
+        "effective": "2027-01-04"
+      },
+      {
+        "rule": "Budget includes reserve study's recommended contribution",
+        "status": "review",
+        "detail": "Budgeted $279,000 vs. recommended $300,000 (93%). Meets the % minimum, so the study shortfall is a review item.",
+        "citation": {
+          "doc": "02_reserve_study.pdf",
+          "page": 1,
+          "quote": "We recommend an annual reserve contribution of $300,000 to reach and maintain an adequate funding level."
+        },
+        "effective": null
+      },
+      {
+        "rule": "Reserve study <= 3 years old, by independent professional",
+        "status": "pass",
+        "detail": "Study dated Jun 20, 2024 (2.4 yrs old).",
+        "citation": {
+          "doc": "02_reserve_study.pdf",
+          "page": 1,
+          "quote": "Prepared for Sierra Ridge Condominium Owners Association Prepared by: Golden Range Reserve Studies, an independent reserve specialist firm. Report date: June 20, 2024."
+        },
+        "effective": null
+      },
+      {
+        "rule": "No critical repairs outstanding",
+        "status": "pass",
+        "detail": "No structural deficiencies documented in the package.",
+        "citation": null,
+        "effective": null
+      },
+      {
+        "rule": "Special assessment review",
+        "status": "review",
+        "detail": "Special assessment approved or under consideration; lender must review purpose & funding.",
+        "citation": {
+          "doc": "04_board_minutes.pdf",
+          "page": 1,
+          "quote": "The board will revisit a possible special assessment in the first quarter of 2027 if the hardening project cannot be funded from reserves."
+        },
+        "effective": null
+      },
+      {
+        "rule": "Master insurance adequacy",
+        "status": "review",
+        "detail": "Non-renewal, conditional renewal, or surplus-lines placement documented.",
+        "citation": {
+          "doc": "05_insurance_declarations.pdf",
+          "page": 1,
+          "quote": "Prior admitted carrier non-renewed the master policy effective July 1, 2026."
+        },
+        "effective": null
+      }
+    ],
+    "summary": "Eligible pending lender review"
+  },
+  "score": {
+    "overall": 53,
+    "band": "amber",
+    "subscores": [
+      {
+        "key": "financial",
+        "label": "Financial (reserves)",
+        "score": 59,
+        "weight": 0.3,
+        "band": "amber"
+      },
+      {
+        "key": "physical",
+        "label": "Physical condition",
+        "score": 56,
+        "weight": 0.25,
+        "band": "amber"
+      },
+      {
+        "key": "legal",
+        "label": "Legal & governance",
+        "score": 70,
+        "weight": 0.15,
+        "band": "green"
+      },
+      {
+        "key": "insurance",
+        "label": "Insurance",
+        "score": 0,
+        "weight": 0.15,
+        "band": "red"
+      },
+      {
+        "key": "climate",
+        "label": "Climate exposure",
+        "score": 40,
+        "weight": 0.15,
+        "band": "red"
+      }
+    ]
+  },
+  "summary": "Sierra Ridge Condominium Owners Association, built in 1996 [01_budget.pdf p.1], has a fair reserve fund balance at 58% funded [02_reserve_study.pdf p.1], which is considered fair but not strong. The insurance premium has increased by +288% versus the expiring policy [05_insurance_declarations.pdf p.1], and the master policy was non-renewed by Golden State Property & Casualty [03_board_minutes.pdf p.1]. The board approved a 22% increase in monthly assessments to cover the insurance cost increase [03_board_minutes.pdf p.1]. The roofs, original from 1996, are at the end of their useful life with granule loss and active leaks [06_engineering_report.pdf p.1], and roof replacement has been deferred to 2027 [04_board_minutes.pdf p.1]. A special assessment of $3,000 per unit was levied in 2023 for drainage repairs [01_budget.pdf p.1]. The building is eligible pending lender review.",
+  "elapsed_s": 91.5
+}

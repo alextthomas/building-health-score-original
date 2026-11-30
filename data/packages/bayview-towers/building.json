@@ -1,0 +1,15 @@
+{
+  "id": "bayview-towers",
+  "short": "Bayview Towers",
+  "name": "Bayview Towers Condominium Association, Inc.",
+  "address": "1200 Gulf Breeze Boulevard, Port Solano, FL 33790",
+  "state": "FL",
+  "coastal": true,
+  "climate": {
+    "flood": 85,
+    "wind": 90,
+    "wildfire": 5,
+    "heat": 70
+  },
+  "climate_source": "Illustrative climate exposure (PoC). Production: FEMA NFHL, NOAA, USFS wildfire hazard, First Street-style models."
+}

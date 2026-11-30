@@ -1,0 +1,33 @@
+"""Central configuration. Every value can be overridden with an environment variable."""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DATA_DIR = ROOT / "data"
+PACKAGES_DIR = DATA_DIR / "packages"      # one folder per building: PDFs + photos
+RESULTS_DIR = DATA_DIR / "results"        # cached analysis JSON (powers demo mode)
+MODEL_DIR = DATA_DIR / "model"
+PORTFOLIO_CSV = DATA_DIR / "portfolio.csv"
+WEB_DIR = ROOT / "web"
+
+# Local models via Ollama. Ollama stays on localhost; only the app is exposed to the LAN.
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
+TEXT_MODEL = os.getenv("BHS_TEXT_MODEL", "qwen2.5:32b")
+VISION_MODEL = os.getenv("BHS_VISION_MODEL", "qwen2.5vl:7b")
+EMBED_MODEL = os.getenv("BHS_EMBED_MODEL", "nomic-embed-text")
+LLM_TIMEOUT_S = float(os.getenv("BHS_LLM_TIMEOUT", "600"))
+
+# Web app
+HOST = os.getenv("BHS_HOST", "0.0.0.0")
+PORT = int(os.getenv("BHS_PORT", "8000"))
+# Shared passphrase for the LAN demo. Empty string disables the gate.
+APP_PASSPHRASE = os.getenv("BHS_PASSPHRASE", "compass")
+
+# Business rules
+FANNIE_15PCT_EFFECTIVE = "2027-01-04"
+SA_THRESHOLD_PER_UNIT = 5_000  # "special assessment > $5k/unit within 3 years"
+
+for d in (PACKAGES_DIR, RESULTS_DIR, MODEL_DIR):
+    d.mkdir(parents=True, exist_ok=True)
