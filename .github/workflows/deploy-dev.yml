@@ -1,0 +1,103 @@
+# Deploys the dev branch to the building-health EC2 instance on every push.
+# https://building-health.dev.iinerds.com
+#
+# SSH on the instance is closed to the internet. This job assumes an AWS role
+# (GitHub OIDC, dev branch only) that can open port 22 to this runner's IP,
+# deploys over SSH, then closes the port again.
+#
+# Required repository secret:
+#   DEPLOY_SSH_KEY  private key for ubuntu@3.217.102.52 (github-actions-building-health-dev)
+name: Deploy dev
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  AWS_ROLE_ARN: arn:aws:iam::901307864240:role/github-deploy-building-health
+  SG_ID: sg-030ee812d04769edc
+  HOST: 3.217.102.52
+  HOST_KEY: "3.217.102.52 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK1ETAz2EYk5UiXEFJBhOlcHXXGSxJzgEM5VeS2PDcht"
+  APP_DIR: /home/ubuntu/building-health
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Open SSH to this runner
+        run: |
+          IP=$(curl -fsS https://checkip.amazonaws.com)
+          echo "RUNNER_IP=$IP" >> "$GITHUB_ENV"
+          aws ec2 authorize-security-group-ingress --group-id "$SG_ID" \
+            --ip-permissions "IpProtocol=tcp,FromPort=22,ToPort=22,IpRanges=[{CidrIp=$IP/32,Description=github-actions-deploy}]"
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "$HOST_KEY" > ~/.ssh/known_hosts
+
+      - name: Sync code
+        run: |
+          # Code: mirror the repo (data/, .venv/ are excluded, so they are never deleted).
+          rsync -az --delete \
+            --exclude '.git/' --exclude '.github/' --exclude '.venv/' --exclude 'data/' \
+            --exclude 'frontend/node_modules/' --exclude '.env' \
+            ./ "ubuntu@$HOST:$APP_DIR/"
+          # Data: update tracked files but keep anything created on the server (uploads, results).
+          rsync -az ./data/ "ubuntu@$HOST:$APP_DIR/data/"
+
+      - name: Install dependencies and restart
+        run: |
+          ssh "ubuntu@$HOST" bash -s << 'EOF'
+          set -euo pipefail
+          cd /home/ubuntu/building-health
+          ~/.local/bin/uv sync --frozen --no-dev --python 3.12
+          sudo systemctl restart building-health
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/api/status; then echo; echo "healthy"; exit 0; fi
+            sleep 2
+          done
+          echo "app did not become healthy" >&2
+          sudo systemctl is-active building-health || true
+          exit 1
+          EOF
+
+      - name: Close SSH
+        if: always() && env.RUNNER_IP != ''
+        run: |
+          aws ec2 revoke-security-group-ingress --group-id "$SG_ID" \
+            --ip-permissions "IpProtocol=tcp,FromPort=22,ToPort=22,IpRanges=[{CidrIp=$RUNNER_IP/32}]"
