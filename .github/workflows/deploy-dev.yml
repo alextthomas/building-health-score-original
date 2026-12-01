@@ -5,8 +5,11 @@
 # (GitHub OIDC, dev branch only) that can open port 22 to this runner's IP,
 # deploys over SSH, then closes the port again.
 #
-# Required repository secret:
-#   DEPLOY_SSH_KEY  private key for ubuntu@3.217.102.52 (github-actions-building-health-dev)
+# Required repository secrets:
+#   AWS_ROLE_ARN    IAM role assumed via GitHub OIDC (dev branch only)
+#   SG_ID           security group of the instance (port 22 is opened/closed per run)
+#   HOST            public IP (Elastic IP) of the instance
+#   DEPLOY_SSH_KEY  private key for ubuntu@HOST (github-actions-building-health-dev)
 name: Deploy dev
 
 on:
@@ -24,10 +27,11 @@ concurrency:
 
 env:
   AWS_REGION: us-east-1
-  AWS_ROLE_ARN: arn:aws:iam::901307864240:role/github-deploy-building-health
-  SG_ID: sg-030ee812d04769edc
-  HOST: 3.217.102.52
-  HOST_KEY: "3.217.102.52 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK1ETAz2EYk5UiXEFJBhOlcHXXGSxJzgEM5VeS2PDcht"
+  AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
+  SG_ID: ${{ secrets.SG_ID }}
+  HOST: ${{ secrets.HOST }}
+  # Public SSH host key of the instance, pinned so the runner only connects to the real server.
+  HOST_PUBKEY: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK1ETAz2EYk5UiXEFJBhOlcHXXGSxJzgEM5VeS2PDcht"
   APP_DIR: /home/ubuntu/building-health
 
 jobs:
@@ -69,7 +73,7 @@ jobs:
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          echo "$HOST_KEY" > ~/.ssh/known_hosts
+          echo "$HOST $HOST_PUBKEY" > ~/.ssh/known_hosts
 
       - name: Sync code
         run: |
