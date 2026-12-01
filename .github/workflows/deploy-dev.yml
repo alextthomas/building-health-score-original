@@ -45,8 +45,9 @@ jobs:
 
       - name: Build frontend
         working-directory: frontend
+        # npm install, not npm ci: the committed package-lock.json is out of sync with package.json.
         run: |
-          npm ci
+          npm install --no-audit --no-fund
           npm run build
 
       - uses: aws-actions/configure-aws-credentials@v4
