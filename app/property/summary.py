@@ -5,6 +5,12 @@ import json
 import re
 
 from app import llm
+from app.property.units import fmt_dist
+
+
+def _mi(km: float | None) -> str | None:
+    """Pre-formatted ('0.5 mi' / '400 ft') so the brief uses exactly the numbers the report shows."""
+    return None if km is None else fmt_dist(km)
 
 TAGS = {"flood": "FEMA flood map", "nri": "FEMA Risk Index", "crime": "FBI crime data", "schools": "NCES schools",
         "amenities": "OpenStreetMap", "environment": "OpenStreetMap", "housing": "Census ACS"}
@@ -15,6 +21,7 @@ exactly one of: [FEMA flood map] [FEMA Risk Index] [FBI crime data] [NCES school
 FAIR HOUSING RULES (mandatory): never mention or infer race, ethnicity, religion, national origin, sex, disability,
 familial status, or the "type of people" in an area; never call an area good/bad/safe/unsafe/desirable/up-and-coming.
 Describe property and place facts only. Crime figures are city/county-wide - say so if you mention them.
+Distances are given in US units ("0.4 mi", "350 ft"): copy them exactly as written. Never use km or meters.
 Return strictly valid JSON: {"what_to_know": [4-7 short bullets, most material first],
  "questions": [4-6 specific questions to ask the seller, agent, inspector or insurer]}"""
 
@@ -35,9 +42,10 @@ def _facts(r: dict) -> dict:
         "hazards_rated_moderate_or_higher": {k: v for k, v in (nri.get("hazards") or {}).items()
                                              if v in ("Relatively Moderate", "Relatively High", "Very High")},
         "crime_per_100k": d("crime"),
-        "nearest_schools": [{k: x[k] for k in ("name", "level", "km")} for x in (d("schools") or [])[:6]],
-        "amenities_nearest_km": {k: v["nearest_km"] for k, v in am.items()},
-        "noise_environment_nearest_km": {k: v["nearest_km"] for k, v in (d("environment") or {}).items() if v["nearest_km"] is not None},
+        # distances are stored in km; the brief is written for US buyers, so give the model miles
+        "nearest_schools": [{"name": x["name"], "level": x["level"], "distance": _mi(x["km"])} for x in (d("schools") or [])[:6]],
+        "amenities_nearest_distance": {k: _mi(v["nearest_km"]) for k, v in am.items()},
+        "noise_environment_nearest_distance": {k: _mi(v["nearest_km"]) for k, v in (d("environment") or {}).items() if v["nearest_km"] is not None},
         "housing_context": d("housing"),
         "section_scores": {k: v["score"] for k, v in r["sections"].items()},
         "insurance_and_inspection_items": [i["title"] for i in r["implications"]],
