@@ -85,7 +85,8 @@ def _result(bid: str) -> dict:
 @app.get("/api/status")
 def status():
     s = llm.available()
-    return {"ollama": s["ok"], "models": s["models"], "auth_required": bool(APP_PASSPHRASE),
+    # "ollama" is kept as the key name because the frontend reads it; it means "AI backend online".
+    return {"ollama": s["ok"], "backend": llm.LLM_BACKEND, "models": s["models"], "auth_required": bool(APP_PASSPHRASE),
             "mode": "live" if s["ok"] else "demo (cached results)"}
 
 
@@ -239,8 +240,11 @@ def ask(bid: str, body: Ask):
     if not ip.exists():
         raise HTTPException(404, "documents not indexed - run analysis first")
     if not llm.available()["ok"]:
-        raise HTTPException(503, "local AI model offline (demo mode)")
-    return report.ask(json.loads(ip.read_text()), body.question[:500])
+        raise HTTPException(503, "AI model offline (demo mode)")
+    index = json.loads(ip.read_text())
+    if report.refresh_index(index):   # embedding model changed since analysis: re-embed once and save
+        ip.write_text(json.dumps(index))
+    return report.ask(index, body.question[:500])
 
 
 class WhatIf(BaseModel):

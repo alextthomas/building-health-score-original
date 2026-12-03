@@ -1,0 +1,2912 @@
+{
+ "id": "1600-pennsylvania-ave-nw-washington-dc-20500",
+ "address": "1600 PENNSYLVANIA AVE NW, WASHINGTON, DC, 20500",
+ "lat": 38.898702605245,
+ "lon": -77.035189204737,
+ "city": "WASHINGTON",
+ "state": "DC",
+ "tract": "11001980000",
+ "county": "District of Columbia",
+ "analyzed_at": "2026-12-02T12:45:21",
+ "sources": {
+  "geocode": {
+   "status": "ok",
+   "data": {
+    "matched_address": "1600 PENNSYLVANIA AVE NW, WASHINGTON, DC, 20500",
+    "lat": 38.898702605245,
+    "lon": -77.035189204737,
+    "city": "WASHINGTON",
+    "state": "DC",
+    "zip": "20500",
+    "tract_geoid": "11001980000",
+    "county_name": "District of Columbia",
+    "county_geoid": "11001"
+   },
+   "source": "US Census Geocoder",
+   "url": "https://geocoding.geo.census.gov/",
+   "retrieved_at": "2026-12-02T08:10:24",
+   "note": null
+  },
+  "flood": {
+   "status": "ok",
+   "data": {
+    "zone": "X",
+    "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+    "sfha": false,
+    "bfe": -9999.0
+   },
+   "source": "FEMA National Flood Hazard Layer",
+   "url": "https://msc.fema.gov/portal/home",
+   "retrieved_at": "2026-12-02T12:43:45",
+   "note": null
+  },
+  "nri": {
+   "status": "ok",
+   "data": {
+    "tract": "11001980000",
+    "overall_score": 97.26017623345582,
+    "overall_rating": "Relatively High",
+    "expected_loss_rating": "Very High",
+    "resilience_rating": "Very High",
+    "hazards": {
+     "Coastal flooding": "Relatively Moderate",
+     "Inland flooding": "Very High",
+     "Hurricane": "Relatively High",
+     "Wildfire": "Very Low",
+     "Earthquake": "Relatively High",
+     "Tornado": "Relatively Moderate",
+     "Hail": "Relatively High",
+     "Heat wave": "Very Low",
+     "Strong wind": "Relatively High",
+     "Winter weather": "Relatively Moderate",
+     "Landslide": "Relatively Low",
+     "Lightning": "Relatively Low",
+     "Drought": "No Rating",
+     "Ice storm": "Relatively Low",
+     "Cold wave": "Relatively Low",
+     "Tsunami": "Insufficient Data",
+     "Volcanic activity": "Not Applicable",
+     "Avalanche": "Not Applicable"
+    }
+   },
+   "source": "FEMA National Risk Index",
+   "url": "https://hazards.fema.gov/nri/",
+   "retrieved_at": "2026-12-02T09:15:11",
+   "note": null
+  },
+  "crime": {
+   "status": "ok",
+   "data": {
+    "agency": "Washington Police Department",
+    "agency_type": "City",
+    "ori": "DCMPD0000",
+    "violent_crime": {
+     "local": 936.7,
+     "state": 1016.6,
+     "us": 363.4
+    },
+    "state_name": "District of Columbia",
+    "property_crime": {
+     "local": 3633.5,
+     "state": 3739.3,
+     "us": 1766.0
+    },
+    "year": 2024
+   },
+   "source": "FBI Crime Data Explorer",
+   "url": "https://cde.ucr.cjis.gov/",
+   "retrieved_at": "2026-12-02T09:15:14",
+   "note": "Reported offenses per 100,000 residents for the local reporting agency (city/county level, not block level). Rates use resident population, so tourist and commercial centers can appear elevated."
+  },
+  "schools": {
+   "status": "ok",
+   "data": [
+    {
+     "name": "Thomson ES",
+     "level": "elementary",
+     "km": 0.78,
+     "address": "1200 L St. NW, Washington",
+     "lat": 38.903467,
+     "lon": -77.02853
+    },
+    {
+     "name": "School Without Walls HS",
+     "level": "high",
+     "km": 1.1,
+     "address": "2130 G St. NW, Washington",
+     "lat": 38.898083,
+     "lon": -77.047917
+    },
+    {
+     "name": "Thaddeus Stevens Early Learning Center",
+     "level": "other",
+     "km": 1.13,
+     "address": "1050 21st Street NW, Washington",
+     "lat": 38.903189,
+     "lon": -77.046963
+    },
+    {
+     "name": "Ross ES",
+     "level": "elementary",
+     "km": 1.57,
+     "address": "1730 R St. NW, Washington",
+     "lat": 38.912375,
+     "lon": -77.039673
+    },
+    {
+     "name": "Seaton ES",
+     "level": "elementary",
+     "km": 1.58,
+     "address": "1503 10th St. NW, Washington",
+     "lat": 38.910472,
+     "lon": -77.024886
+    },
+    {
+     "name": "Benjamin Banneker HS",
+     "level": "high",
+     "km": 1.76,
+     "address": "1600 9th St. NW, Washington",
+     "lat": 38.912327,
+     "lon": -77.024907
+    },
+    {
+     "name": "John Francis Education Campus",
+     "level": "other",
+     "km": 1.78,
+     "address": "2425 N St NW, Washington",
+     "lat": 38.907477,
+     "lon": -77.052326
+    },
+    {
+     "name": "Garrison ES",
+     "level": "elementary",
+     "km": 1.78,
+     "address": "1200 S St. NW, Washington",
+     "lat": 38.913811,
+     "lon": -77.028267
+    },
+    {
+     "name": "Walker-Jones Education Campus",
+     "level": "other",
+     "km": 1.94,
+     "address": "1125 New Jersey Ave. NW, Washington",
+     "lat": 38.904261,
+     "lon": -77.01398
+    },
+    {
+     "name": "KIPP DC - WILL Academy PCS",
+     "level": "combined/other",
+     "km": 1.95,
+     "address": "421 P STREET NW, Washington",
+     "lat": 38.91011,
+     "lon": -77.018071
+    },
+    {
+     "name": "KIPP DC - Grow Academy PCS",
+     "level": "combined/other",
+     "km": 1.95,
+     "address": "421 P STREET NW, Washington",
+     "lat": 38.91011,
+     "lon": -77.018071
+    },
+    {
+     "name": "KIPP DC - Lead Academy PCS",
+     "level": "combined/other",
+     "km": 1.95,
+     "address": "421 P STREET NW, Washington",
+     "lat": 38.91011,
+     "lon": -77.018071
+    },
+    {
+     "name": "AppleTree Early Learning Center PCS - Southwest",
+     "level": "other",
+     "km": 2.1,
+     "address": "488 VIRGINIA AVENUE SW, Washington",
+     "lat": 38.884485,
+     "lon": -77.019188
+    },
+    {
+     "name": "Cleveland ES",
+     "level": "elementary",
+     "km": 2.12,
+     "address": "1825 8th St. NW, Washington",
+     "lat": 38.915069,
+     "lon": -77.022694
+    },
+    {
+     "name": "Dunbar HS",
+     "level": "high",
+     "km": 2.18,
+     "address": "101 N St. NW, Washington",
+     "lat": 38.907695,
+     "lon": -77.012836
+    },
+    {
+     "name": "Friendship PCS - Armstrong Elementary",
+     "level": "elementary",
+     "km": 2.22,
+     "address": "111 O STREET NW, Washington",
+     "lat": 38.909033,
+     "lon": -77.01328
+    },
+    {
+     "name": "Friendship PCS - Armstrong Middle",
+     "level": "middle",
+     "km": 2.22,
+     "address": "111 O STREET NW, Washington",
+     "lat": 38.909033,
+     "lon": -77.01328
+    },
+    {
+     "name": "Meridian PCS",
+     "level": "other",
+     "km": 2.25,
+     "address": "2120 13TH STREET NW, Washington",
+     "lat": 38.918554,
+     "lon": -77.030066
+    },
+    {
+     "name": "Garnet-Patterson STAY HS",
+     "level": "high",
+     "km": 2.25,
+     "address": "2001 10th St NW, Washington",
+     "lat": 38.917557,
+     "lon": -77.025753
+    },
+    {
+     "name": "Marie Reed ES",
+     "level": "elementary",
+     "km": 2.32,
+     "address": "2201 18th St. NW, Washington",
+     "lat": 38.919122,
+     "lon": -77.040541
+    },
+    {
+     "name": "Jefferson MS Academy",
+     "level": "middle",
+     "km": 2.33,
+     "address": "801 7th St. SW, Washington",
+     "lat": 38.880066,
+     "lon": -77.022977
+    },
+    {
+     "name": "Amidon-Bowen ES",
+     "level": "elementary",
+     "km": 2.57,
+     "address": "401 I St. SW, Washington",
+     "lat": 38.879823,
+     "lon": -77.018149
+    },
+    {
+     "name": "Cardozo Education Campus",
+     "level": "other",
+     "km": 2.67,
+     "address": "1200 Clifton St. NW, Washington",
+     "lat": 38.92215,
+     "lon": -77.028371
+    },
+    {
+     "name": "Hyde-Addison ES",
+     "level": "elementary",
+     "km": 2.75,
+     "address": "3219 O St. NW, Washington",
+     "lat": 38.908151,
+     "lon": -77.064601
+    },
+    {
+     "name": "AppleTree Early Learning PCS - Waterfront Station",
+     "level": "other",
+     "km": 2.75,
+     "address": "1000 4TH STREET SW, Washington",
+     "lat": 38.878389,
+     "lon": -77.017086
+    },
+    {
+     "name": "Capitol Hill Montessori School at Logan",
+     "level": "combined/other",
+     "km": 2.8,
+     "address": "215 G St NE, Washington",
+     "lat": 38.898577,
+     "lon": -77.002844
+    },
+    {
+     "name": "H.D. Cooke ES",
+     "level": "elementary",
+     "km": 2.84,
+     "address": "2525 17th St. NW, Washington",
+     "lat": 38.924059,
+     "lon": -77.038756
+    },
+    {
+     "name": "Tubman ES",
+     "level": "elementary",
+     "km": 2.96,
+     "address": "800 Euclid St. NW, Washington",
+     "lat": 38.923839,
+     "lon": -77.02398
+    },
+    {
+     "name": "AppleTree Early Learning Center PCS - Columbia Heights",
+     "level": "other",
+     "km": 2.97,
+     "address": "2750 14TH STREET NW, Washington",
+     "lat": 38.925304,
+     "lon": -77.032604
+    },
+    {
+     "name": "Howard University MS of Mathematics and Science PCS",
+     "level": "middle",
+     "km": 3.03,
+     "address": "405 HOWARD ROAD PLACE NW, Washington",
+     "lat": 38.922853,
+     "lon": -77.019038
+    },
+    {
+     "name": "Stuart-Hobson MS (Capitol Hill Cluster)",
+     "level": "middle",
+     "km": 3.05,
+     "address": "410 E St. NE, Washington",
+     "lat": 38.896576,
+     "lon": -77.000017
+    },
+    {
+     "name": "Langley ES",
+     "level": "elementary",
+     "km": 3.1,
+     "address": "101 T Street NE, Washington",
+     "lat": 38.91423,
+     "lon": -77.005481
+    },
+    {
+     "name": "Peabody ES (Capitol Hill Cluster)",
+     "level": "elementary",
+     "km": 3.13,
+     "address": "425 C St. NE, Washington",
+     "lat": 38.892854,
+     "lon": -76.999863
+    },
+    {
+     "name": "Two Rivers PCS - 4th Street",
+     "level": "other",
+     "km": 3.16,
+     "address": "1227 4TH STREET NE, Washington",
+     "lat": 38.906727,
+     "lon": -77.000203
+    },
+    {
+     "name": "McKinley Technology HS",
+     "level": "high",
+     "km": 3.22,
+     "address": "151 T St. NE, Washington",
+     "lat": 38.914918,
+     "lon": -77.004311
+    },
+    {
+     "name": "McKinley MS",
+     "level": "middle",
+     "km": 3.22,
+     "address": "151 T. St. NE, Washington",
+     "lat": 38.914918,
+     "lon": -77.004311
+    },
+    {
+     "name": "Brent ES",
+     "level": "elementary",
+     "km": 3.31,
+     "address": "301 North Carolina Ave. SE, Washington",
+     "lat": 38.884642,
+     "lon": -77.001516
+    },
+    {
+     "name": "Ludlow-Taylor ES",
+     "level": "elementary",
+     "km": 3.34,
+     "address": "659 G St. NE, Washington",
+     "lat": 38.898512,
+     "lon": -76.99664
+    },
+    {
+     "name": "Oyster-Adams Bilingual School",
+     "level": "combined/other",
+     "km": 3.36,
+     "address": "2801 Calvert St. NW and 2501 11th St. NW, Washington",
+     "lat": 38.923549,
+     "lon": -77.057264
+    },
+    {
+     "name": "Columbia Heights Education Campus",
+     "level": "other",
+     "km": 3.41,
+     "address": "3101 16th St. NW, Washington",
+     "lat": 38.92937,
+     "lon": -77.035471
+    },
+    {
+     "name": "Duke Ellington School of the Arts",
+     "level": "combined/other",
+     "km": 3.44,
+     "address": "3500 R St. NW, Washington",
+     "lat": 38.91318,
+     "lon": -77.07035
+    },
+    {
+     "name": "Hardy MS",
+     "level": "middle",
+     "km": 3.45,
+     "address": "1819 35th St. NW, Washington",
+     "lat": 38.915415,
+     "lon": -77.068741
+    },
+    {
+     "name": "School-Within-School at Goding",
+     "level": "combined/other",
+     "km": 3.64,
+     "address": "920 F St. NW, Washington",
+     "lat": 38.897617,
+     "lon": -76.993189
+    },
+    {
+     "name": "KIPP DC - College Preparatory PCS",
+     "level": "other",
+     "km": 3.72,
+     "address": "1405 BRENTWOOD PARKWAY NE, Washington",
+     "lat": 38.909321,
+     "lon": -76.994477
+    },
+    {
+     "name": "AppleTree Early Learning Center PCS - Lincoln Park",
+     "level": "other",
+     "km": 3.94,
+     "address": "138 12TH STREET NE, Washington",
+     "lat": 38.89149,
+     "lon": -76.990651
+    },
+    {
+     "name": "Van Ness ES",
+     "level": "elementary",
+     "km": 3.95,
+     "address": "1150 5th St SE, Washington",
+     "lat": 38.877035,
+     "lon": -76.999041
+    },
+    {
+     "name": "Bancroft ES",
+     "level": "elementary",
+     "km": 4.01,
+     "address": "1755 Newton St. NW, Washington",
+     "lat": 38.934502,
+     "lon": -77.04055
+    },
+    {
+     "name": "E.L. Haynes PCS - MS",
+     "level": "middle",
+     "km": 4.07,
+     "address": "3600 GEORGIA AVENUE NW, Washington",
+     "lat": 38.934337,
+     "lon": -77.024322
+    },
+    {
+     "name": "Maury ES",
+     "level": "elementary",
+     "km": 4.08,
+     "address": "1250 Constitution Ave. NE, Washington",
+     "lat": 38.892437,
+     "lon": -76.988693
+    },
+    {
+     "name": "Wheatley Education Campus",
+     "level": "other",
+     "km": 4.08,
+     "address": "1299 Neal St. NE, Washington",
+     "lat": 38.904014,
+     "lon": -76.98857
+    },
+    {
+     "name": "Bruce-Monroe ES at Park View",
+     "level": "elementary",
+     "km": 4.15,
+     "address": "3560 Warder St. NW, Washington",
+     "lat": 38.934397,
+     "lon": -77.021334
+    },
+    {
+     "name": "Eagle Academy PCS - Capitol Riverfront",
+     "level": "combined/other",
+     "km": 4.16,
+     "address": "1900 HALF STREET SW, Washington",
+     "lat": 38.866703,
+     "lon": -77.010209
+    },
+    {
+     "name": "Raymond ES",
+     "level": "elementary",
+     "km": 4.19,
+     "address": "915 Spring Rd. NW, Washington",
+     "lat": 38.935789,
+     "lon": -77.0263
+    },
+    {
+     "name": "Shirley Chisholm ES",
+     "level": "elementary",
+     "km": 4.2,
+     "address": "1001 G St. SE, Washington",
+     "lat": 38.88095,
+     "lon": -76.992375
+    },
+    {
+     "name": "Watkins ES (Capitol Hill Cluster)",
+     "level": "elementary",
+     "km": 4.26,
+     "address": "420 12th St. SE, Washington",
+     "lat": 38.883538,
+     "lon": -76.989942
+    },
+    {
+     "name": "DC Prep PCS - Edgewood ES",
+     "level": "elementary",
+     "km": 4.45,
+     "address": "707 EDGEWOOD STREET NE, Washington",
+     "lat": 38.924243,
+     "lon": -76.995631
+    },
+    {
+     "name": "DC Prep PCS - Edgewood MS",
+     "level": "middle",
+     "km": 4.46,
+     "address": "701 EDGEWOOD STREET NE, Washington",
+     "lat": 38.924719,
+     "lon": -76.996011
+    },
+    {
+     "name": "Washington Latin PCS - Anna Julia Cooper MS",
+     "level": "middle",
+     "km": 4.53,
+     "address": "711 EDGEWOOD STREET NE, Washington",
+     "lat": 38.925052,
+     "lon": -76.995325
+    },
+    {
+     "name": "MacArthur HS",
+     "level": "high",
+     "km": 4.53,
+     "address": "4530 MacArthur Blvd NW, Washington",
+     "lat": 38.9077,
+     "lon": -77.086198
+    },
+    {
+     "name": "Miner ES",
+     "level": "elementary",
+     "km": 4.54,
+     "address": "601 15th St. NE, Washington",
+     "lat": 38.89737,
+     "lon": -76.982707
+    },
+    {
+     "name": "Payne ES",
+     "level": "elementary",
+     "km": 4.62,
+     "address": "1445 C St. SE, Washington",
+     "lat": 38.885093,
+     "lon": -76.984729
+    },
+    {
+     "name": "Eaton ES",
+     "level": "elementary",
+     "km": 4.64,
+     "address": "3301 Lowell St NW, Washington",
+     "lat": 38.932817,
+     "lon": -77.06606
+    },
+    {
+     "name": "Stoddert ES",
+     "level": "elementary",
+     "km": 4.66,
+     "address": "4001 Calvert St. NW, Washington",
+     "lat": 38.922955,
+     "lon": -77.079064
+    },
+    {
+     "name": "Hope Community PCS - Tolson",
+     "level": "other",
+     "km": 4.71,
+     "address": "2917 8TH STREET NE, Washington",
+     "lat": 38.92687,
+     "lon": -76.994601
+    },
+    {
+     "name": "Friendship PCS - Chamberlain Elementary",
+     "level": "elementary",
+     "km": 4.72,
+     "address": "1345 POTOMAC AVENUE SE, Washington",
+     "lat": 38.87933,
+     "lon": -76.986711
+    },
+    {
+     "name": "Friendship PCS - Chamberlain Middle",
+     "level": "middle",
+     "km": 4.72,
+     "address": "1345 POTOMAC AVENUE SE, Washington",
+     "lat": 38.87933,
+     "lon": -76.986711
+    },
+    {
+     "name": "KIPP DC - Connect Academy PCS",
+     "level": "combined/other",
+     "km": 4.75,
+     "address": "1375 MOUNT OLIVET ROAD NE, Washington",
+     "lat": 38.90744,
+     "lon": -76.981461
+    },
+    {
+     "name": "KIPP DC - Spring Academy PCS",
+     "level": "combined/other",
+     "km": 4.75,
+     "address": "1375 MOUNT OLIVET ROAD NE, Washington",
+     "lat": 38.90744,
+     "lon": -76.981461
+    },
+    {
+     "name": "KIPP DC - Northeast Academy PCS",
+     "level": "combined/other",
+     "km": 4.75,
+     "address": "1375 MOUNT OLIVET ROAD NE, Washington",
+     "lat": 38.90744,
+     "lon": -76.981461
+    },
+    {
+     "name": "Noyes ES",
+     "level": "elementary",
+     "km": 4.77,
+     "address": "2725 10th St. NE, Washington",
+     "lat": 38.925162,
+     "lon": -76.991839
+    },
+    {
+     "name": "Powell ES",
+     "level": "elementary",
+     "km": 4.78,
+     "address": "1350 Upshur St. NW, Washington",
+     "lat": 38.941588,
+     "lon": -77.031373
+    },
+    {
+     "name": "Eastern HS",
+     "level": "high",
+     "km": 4.9,
+     "address": "1700 East Capitol St. NE, Washington",
+     "lat": 38.890396,
+     "lon": -76.979549
+    },
+    {
+     "name": "Eliot-Hine MS",
+     "level": "middle",
+     "km": 4.91,
+     "address": "1830 Constitution Ave. NE, Washington",
+     "lat": 38.892684,
+     "lon": -76.979015
+    },
+    {
+     "name": "Cedar Tree Academy PCS",
+     "level": "combined/other",
+     "km": 4.94,
+     "address": "701 HOWARD ROAD SE, Washington",
+     "lat": 38.864203,
+     "lon": -76.999196
+    },
+    {
+     "name": "Roosevelt HS",
+     "level": "high",
+     "km": 4.95,
+     "address": "4301 13th St. NW, Washington",
+     "lat": 38.942971,
+     "lon": -77.029177
+    },
+    {
+     "name": "Truesdell ES",
+     "level": "elementary",
+     "km": 5.01,
+     "address": "4300 13th St. NW, Washington",
+     "lat": 38.943632,
+     "lon": -77.030242
+    },
+    {
+     "name": "MacFarland MS",
+     "level": "middle",
+     "km": 5.03,
+     "address": "4400 Iowa Ave. NW, Washington",
+     "lat": 38.943602,
+     "lon": -77.027842
+    },
+    {
+     "name": "Friendship PCS - Blow Pierce Middle",
+     "level": "middle",
+     "km": 5.09,
+     "address": "725 19TH STREET NE, Washington",
+     "lat": 38.897839,
+     "lon": -76.976372
+    },
+    {
+     "name": "Friendship PCS - Blow Pierce Elementary",
+     "level": "elementary",
+     "km": 5.09,
+     "address": "725 19TH STREET NE, Washington",
+     "lat": 38.897839,
+     "lon": -76.976372
+    },
+    {
+     "name": "Dorothy I. Height ES",
+     "level": "elementary",
+     "km": 5.13,
+     "address": "1300 Allison St NW, Washington",
+     "lat": 38.94471,
+     "lon": -77.030541
+    },
+    {
+     "name": "AppleTree Early Learning Center PCS - Oklahoma Avenue",
+     "level": "other",
+     "km": 5.19,
+     "address": "330 21ST STREET NE, Washington",
+     "lat": 38.89418,
+     "lon": -76.975461
+    },
+    {
+     "name": "Luke C. Moore HS",
+     "level": "high",
+     "km": 5.22,
+     "address": "1001 Monroe St. NE, Washington",
+     "lat": 38.931745,
+     "lon": -76.99229
+    },
+    {
+     "name": "E.L. Haynes PCS - HS",
+     "level": "high",
+     "km": 5.32,
+     "address": "4501 KANSAS AVENUE NW, Washington",
+     "lat": 38.945521,
+     "lon": -77.022433
+    },
+    {
+     "name": "E.L. Haynes PCS - ES",
+     "level": "elementary",
+     "km": 5.32,
+     "address": "4501 KANSAS AVENUE NW, Washington",
+     "lat": 38.945521,
+     "lon": -77.022433
+    },
+    {
+     "name": "Savoy ES",
+     "level": "elementary",
+     "km": 5.36,
+     "address": "2400 Shannon Pl. SE, Washington",
+     "lat": 38.8628,
+     "lon": -76.993812
+    },
+    {
+     "name": "J.O. Wilson ES",
+     "level": "elementary",
+     "km": 5.4,
+     "address": "810 26th St. NE, Washington",
+     "lat": 38.900952,
+     "lon": -76.972883
+    },
+    {
+     "name": "Thurgood Marshall Academy PCS",
+     "level": "combined/other",
+     "km": 5.4,
+     "address": "2427 MARTIN LUTHER KING JR AVENUE SE, Washington",
+     "lat": 38.862333,
+     "lon": -76.993789
+    },
+    {
+     "name": "Mary McLeod Bethune Day Academy PCS",
+     "level": "combined/other",
+     "km": 5.44,
+     "address": "1404 JACKSON STREET NE, Washington",
+     "lat": 38.929495,
+     "lon": -76.986354
+    },
+    {
+     "name": "Phelps Architecture Construction and Engineering HS",
+     "level": "high",
+     "km": 5.48,
+     "address": "704 26th St. NE, Washington",
+     "lat": 38.901818,
+     "lon": -76.971932
+    },
+    {
+     "name": "Excel Academy",
+     "level": "combined/other",
+     "km": 5.53,
+     "address": "2501 Martin Luther King Jr. Ave. SE, Washington",
+     "lat": 38.85977,
+     "lon": -76.995361
+    },
+    {
+     "name": "Two Rivers PCS - Young ES",
+     "level": "elementary",
+     "km": 5.53,
+     "address": "820 26TH STREET NE, Washington",
+     "lat": 38.901162,
+     "lon": -76.971308
+    },
+    {
+     "name": "Two Rivers PCS - Young MS",
+     "level": "middle",
+     "km": 5.53,
+     "address": "830 26TH STREET NE, Washington",
+     "lat": 38.901162,
+     "lon": -76.971308
+    },
+    {
+     "name": "Anacostia HS",
+     "level": "high",
+     "km": 5.56,
+     "address": "1601 16th St. SE, Washington",
+     "lat": 38.86992,
+     "lon": -76.982691
+    },
+    {
+     "name": "Browne Education Campus",
+     "level": "other",
+     "km": 5.59,
+     "address": "850 26th St. NE, Washington",
+     "lat": 38.902592,
+     "lon": -76.970808
+    },
+    {
+     "name": "Elsie Whitlow Stokes Community Freedom PCS - Brookland",
+     "level": "other",
+     "km": 5.61,
+     "address": "3700 OAKVIEW TERRACE NE, Washington",
+     "lat": 38.934926,
+     "lon": -76.990084
+    },
+    {
+     "name": "Kramer MS",
+     "level": "middle",
+     "km": 5.65,
+     "address": "1700 Q St. SE, Washington",
+     "lat": 38.871282,
+     "lon": -76.980233
+    },
+    {
+     "name": "Hearst ES",
+     "level": "elementary",
+     "km": 5.65,
+     "address": "3950 37th St. NW, Washington",
+     "lat": 38.940711,
+     "lon": -77.072016
+    },
+    {
+     "name": "Barnard ES",
+     "level": "elementary",
+     "km": 5.67,
+     "address": "430 Decatur St. NW, Washington",
+     "lat": 38.94789,
+     "lon": -77.01779
+    },
+    {
+     "name": "Ketcham ES",
+     "level": "elementary",
+     "km": 5.75,
+     "address": "1919 15th St. SE, Washington",
+     "lat": 38.866039,
+     "lon": -76.983634
+    },
+    {
+     "name": "DC Prep PCS - Anacostia ES",
+     "level": "elementary",
+     "km": 5.78,
+     "address": "1409 V STREET SE, Washington",
+     "lat": 38.864704,
+     "lon": -76.984729
+    },
+    {
+     "name": "Latin American Montessori Bilingual PCS",
+     "level": "other",
+     "km": 5.81,
+     "address": "5000 14TH STREET NW, Washington",
+     "lat": 38.95098,
+     "lon": -77.034071
+    },
+    {
+     "name": "Langdon ES",
+     "level": "elementary",
+     "km": 5.82,
+     "address": "1900 Evarts St. NE, Washington",
+     "lat": 38.924864,
+     "lon": -76.97693
+    },
+    {
+     "name": "Brookland MS",
+     "level": "middle",
+     "km": 5.83,
+     "address": "1150 Michigan Ave NE, Washington",
+     "lat": 38.938412,
+     "lon": -76.991161
+    },
+    {
+     "name": "John Lewis ES",
+     "level": "elementary",
+     "km": 5.85,
+     "address": "1335 Farragut St NW, Washington",
+     "lat": 38.95126,
+     "lon": -77.032408
+    },
+    {
+     "name": "Mann ES",
+     "level": "elementary",
+     "km": 6.02,
+     "address": "4430 Newark St. NW, Washington",
+     "lat": 38.934166,
+     "lon": -77.087821
+    },
+    {
+     "name": "Lawrence E. Boone ES",
+     "level": "elementary",
+     "km": 6.03,
+     "address": "2200 Minnesota Ave. SE, Washington",
+     "lat": 38.872214,
+     "lon": -76.974376
+    },
+    {
+     "name": "KIPP DC - AIM Academy PCS",
+     "level": "combined/other",
+     "km": 6.2,
+     "address": "2600 DOUGLASS ROAD SE, Washington",
+     "lat": 38.856181,
+     "lon": -76.988929
+    },
+    {
+     "name": "KIPP DC - Discover Academy PCS",
+     "level": "combined/other",
+     "km": 6.2,
+     "address": "2600 DOUGLASS ROAD SE, Washington",
+     "lat": 38.856181,
+     "lon": -76.988929
+    },
+    {
+     "name": "KIPP DC - Heights Academy PCS",
+     "level": "combined/other",
+     "km": 6.2,
+     "address": "2600 DOUGLASS ROAD SE, Washington",
+     "lat": 38.856181,
+     "lon": -76.988929
+    },
+    {
+     "name": "Burroughs ES",
+     "level": "elementary",
+     "km": 6.25,
+     "address": "1820 Monroe St. NE, Washington",
+     "lat": 38.933576,
+     "lon": -76.978472
+    },
+    {
+     "name": "DC Prep PCS - Anacostia MS",
+     "level": "middle",
+     "km": 6.36,
+     "address": "2330 POMEROY RD SE, Washington",
+     "lat": 38.856663,
+     "lon": -76.985316
+    },
+    {
+     "name": "Washington Latin PCS - MS",
+     "level": "middle",
+     "km": 6.42,
+     "address": "5200 2ND STREET NW, Washington",
+     "lat": 38.954029,
+     "lon": -77.013902
+    },
+    {
+     "name": "Washington Latin PCS - Upper School",
+     "level": "combined/other",
+     "km": 6.42,
+     "address": "5200 2ND STREET NW, Washington",
+     "lat": 38.954029,
+     "lon": -77.013902
+    },
+    {
+     "name": "Perry Street Preparatory PCS",
+     "level": "other",
+     "km": 6.46,
+     "address": "1800 PERRY STREET NE, Washington",
+     "lat": 38.936912,
+     "lon": -76.978912
+    },
+    {
+     "name": "Key ES",
+     "level": "elementary",
+     "km": 6.47,
+     "address": "5001 Dana Pl. NW, Washington",
+     "lat": 38.92682,
+     "lon": -77.100651
+    },
+    {
+     "name": "Bunker Hill ES",
+     "level": "elementary",
+     "km": 6.49,
+     "address": "1401 Michigan Ave NE, Washington",
+     "lat": 38.942033,
+     "lon": -76.985009
+    },
+    {
+     "name": "Bridges PCS",
+     "level": "other",
+     "km": 6.49,
+     "address": "100 GALLATIN STREET NE, Washington",
+     "lat": 38.952962,
+     "lon": -77.007484
+    },
+    {
+     "name": "Moten ES",
+     "level": "elementary",
+     "km": 6.52,
+     "address": "1565 Morris Rd. SE, Washington",
+     "lat": 38.856618,
+     "lon": -76.982742
+    },
+    {
+     "name": "Friendship PCS - Technology Preparatory HS",
+     "level": "high",
+     "km": 6.54,
+     "address": "2705 MARTIN LUTHER KING JR AVENUE SE, Washington",
+     "lat": 38.8483,
+     "lon": -76.996292
+    },
+    {
+     "name": "Friendship PCS - Southeast Middle",
+     "level": "middle",
+     "km": 6.57,
+     "address": "645 MILWAUKEE PLACE SE, Washington",
+     "lat": 38.84765,
+     "lon": -76.997018
+    },
+    {
+     "name": "Friendship PCS - Southeast Elementary",
+     "level": "elementary",
+     "km": 6.58,
+     "address": "645 MILWAUKEE PLACE SE, Washington",
+     "lat": 38.84754,
+     "lon": -76.997001
+    },
+    {
+     "name": "River Terrace Education Campus",
+     "level": "other",
+     "km": 6.69,
+     "address": "405 Anacostia Ave. NE, Washington",
+     "lat": 38.895331,
+     "lon": -76.958009
+    },
+    {
+     "name": "DC Bilingual PCS",
+     "level": "other",
+     "km": 6.71,
+     "address": "33 RIGGS ROAD NE, Washington",
+     "lat": 38.954823,
+     "lon": -77.006602
+    },
+    {
+     "name": "Janney ES",
+     "level": "elementary",
+     "km": 6.72,
+     "address": "4130 Albemarle St. NW, Washington",
+     "lat": 38.94747,
+     "lon": -77.080985
+    },
+    {
+     "name": "Murch ES",
+     "level": "elementary",
+     "km": 6.74,
+     "address": "4810 36th St. NW, Washington",
+     "lat": 38.952715,
+     "lon": -77.070503
+    },
+    {
+     "name": "Jackson-Reed HS",
+     "level": "high",
+     "km": 6.78,
+     "address": "3950 Chesapeake St. NW, Washington",
+     "lat": 38.950001,
+     "lon": -77.077659
+    },
+    {
+     "name": "Roots PCS",
+     "level": "other",
+     "km": 6.81,
+     "address": "15 KENNEDY STREET NW, Washington",
+     "lat": 38.956804,
+     "lon": -77.010282
+    },
+    {
+     "name": "Friendship PCS - Woodridge International Middle",
+     "level": "middle",
+     "km": 6.87,
+     "address": "2959 CARLTON AVENUE NE, Washington",
+     "lat": 38.92924,
+     "lon": -76.966101
+    },
+    {
+     "name": "Friendship PCS - Woodridge International Elementary",
+     "level": "elementary",
+     "km": 6.87,
+     "address": "2959 CARLTON AVENUE NE, Washington",
+     "lat": 38.92924,
+     "lon": -76.966101
+    },
+    {
+     "name": "Friendship PCS - Online Academy",
+     "level": "combined/other",
+     "km": 6.88,
+     "address": "1351 NICHOLSON STREET NW, Washington",
+     "lat": 38.960491,
+     "lon": -77.031617
+    },
+    {
+     "name": "Randle Highlands ES",
+     "level": "elementary",
+     "km": 6.9,
+     "address": "1650 30th St. SE, Washington",
+     "lat": 38.870207,
+     "lon": -76.964391
+    },
+    {
+     "name": "Brightwood ES",
+     "level": "elementary",
+     "km": 6.9,
+     "address": "1300 Nicholson St. NW, Washington",
+     "lat": 38.960625,
+     "lon": -77.030166
+    },
+    {
+     "name": "Johnson MS",
+     "level": "middle",
+     "km": 6.9,
+     "address": "1400 Bruce Pl. SE, Washington",
+     "lat": 38.851297,
+     "lon": -76.983723
+    },
+    {
+     "name": "Deal MS",
+     "level": "middle",
+     "km": 6.95,
+     "address": "3815 Fort Dr. NW, Washington",
+     "lat": 38.952896,
+     "lon": -77.075204
+    },
+    {
+     "name": "Kimball ES",
+     "level": "elementary",
+     "km": 6.96,
+     "address": "3375 Minnesota Ave. SE, Washington",
+     "lat": 38.883143,
+     "lon": -76.957309
+    },
+    {
+     "name": "Paul PCS - MS",
+     "level": "middle",
+     "km": 7.02,
+     "address": "5800 8TH STREET NW, Washington",
+     "lat": 38.961383,
+     "lon": -77.025057
+    },
+    {
+     "name": "Paul PCS - International HS",
+     "level": "high",
+     "km": 7.02,
+     "address": "5800 8TH STREET NW, Washington",
+     "lat": 38.961383,
+     "lon": -77.025057
+    },
+    {
+     "name": "King ES",
+     "level": "elementary",
+     "km": 7.03,
+     "address": "3200 6th St. SE, Washington",
+     "lat": 38.842396,
+     "lon": -76.99817
+    },
+    {
+     "name": "Military Road Early Learning Center",
+     "level": "other",
+     "km": 7.07,
+     "address": "1375 Missouri Ave NW, Washington",
+     "lat": 38.962242,
+     "lon": -77.032373
+    },
+    {
+     "name": "Stanton ES",
+     "level": "elementary",
+     "km": 7.24,
+     "address": "2701 Naylor Rd. SE, Washington",
+     "lat": 38.859297,
+     "lon": -76.96858
+    },
+    {
+     "name": "Sousa MS",
+     "level": "middle",
+     "km": 7.27,
+     "address": "3650 Ely Pl. SE, Washington",
+     "lat": 38.88401,
+     "lon": -76.953382
+    },
+    {
+     "name": "KIPP DC - Honor Academy PCS",
+     "level": "combined/other",
+     "km": 7.27,
+     "address": "3301 WHEELER ROAD SE, Washington",
+     "lat": 38.841561,
+     "lon": -76.994334
+    },
+    {
+     "name": "KIPP DC - Pride Academy PCS",
+     "level": "combined/other",
+     "km": 7.27,
+     "address": "3301 WHEELER ROAD SE, Washington",
+     "lat": 38.841561,
+     "lon": -76.994334
+    },
+    {
+     "name": "KIPP DC - Inspire Academy PCS",
+     "level": "combined/other",
+     "km": 7.27,
+     "address": "3301 WHEELER ROAD SE, Washington",
+     "lat": 38.841561,
+     "lon": -76.994334
+    },
+    {
+     "name": "Ballou HS",
+     "level": "high",
+     "km": 7.31,
+     "address": "3401 4th St. SE, Washington",
+     "lat": 38.838443,
+     "lon": -77.001373
+    },
+    {
+     "name": "Ballou STAY HS",
+     "level": "high",
+     "km": 7.31,
+     "address": "3401 4th St. SE, Washington",
+     "lat": 38.838443,
+     "lon": -77.001373
+    },
+    {
+     "name": "Capital City PCS - Lower School",
+     "level": "combined/other",
+     "km": 7.32,
+     "address": "100 PEABODY STREET NW, Washington",
+     "lat": 38.962224,
+     "lon": -77.01293
+    },
+    {
+     "name": "Capital City PCS - MS",
+     "level": "middle",
+     "km": 7.32,
+     "address": "100 PEABODY STREET NW, Washington",
+     "lat": 38.962224,
+     "lon": -77.01293
+    },
+    {
+     "name": "Capital City PCS - HS",
+     "level": "high",
+     "km": 7.32,
+     "address": "100 PEABODY STREET NW, Washington",
+     "lat": 38.962224,
+     "lon": -77.01293
+    },
+    {
+     "name": "Bard HS Early College DC (Bard DC)",
+     "level": "high",
+     "km": 7.33,
+     "address": "1351 Alabama Ave SE, Washington",
+     "lat": 38.84499,
+     "lon": -76.986149
+    },
+    {
+     "name": "Turner ES",
+     "level": "elementary",
+     "km": 7.41,
+     "address": "3264 Stanton Rd. SE, Washington",
+     "lat": 38.847583,
+     "lon": -76.980201
+    },
+    {
+     "name": "Cesar Chavez Public Charter Schools for Public Policy",
+     "level": "combined/other",
+     "km": 7.46,
+     "address": "3701 HAYES STREET NE, Washington",
+     "lat": 38.901338,
+     "lon": -76.949057
+    },
+    {
+     "name": "Eagle Academy PCS - Congress Heights",
+     "level": "combined/other",
+     "km": 7.46,
+     "address": "3400 WHEELER ROAD SE, Washington",
+     "lat": 38.840242,
+     "lon": -76.992913
+    },
+    {
+     "name": "LaSalle-Backus ES",
+     "level": "elementary",
+     "km": 7.47,
+     "address": "501 Riggs Rd. NE, Washington",
+     "lat": 38.959982,
+     "lon": -76.999882
+    },
+    {
+     "name": "AppleTree Early Learning Center PCS - Spring Valley",
+     "level": "other",
+     "km": 7.49,
+     "address": "4900 Massachusetts Ave. NW, Washington",
+     "lat": 38.945764,
+     "lon": -77.097138
+    },
+    {
+     "name": "Hart MS",
+     "level": "middle",
+     "km": 7.56,
+     "address": "601 Mississippi Ave. SE, Washington",
+     "lat": 38.837418,
+     "lon": -76.997357
+    },
+    {
+     "name": "Whittier ES",
+     "level": "elementary",
+     "km": 7.6,
+     "address": "6201 5th St. NW, Washington",
+     "lat": 38.965908,
+     "lon": -77.018994
+    },
+    {
+     "name": "Simon ES",
+     "level": "elementary",
+     "km": 7.62,
+     "address": "401 Mississippi Ave. SE, Washington",
+     "lat": 38.835932,
+     "lon": -76.999994
+    },
+    {
+     "name": "Garfield ES",
+     "level": "elementary",
+     "km": 7.64,
+     "address": "2435 Alabama Ave SE, Washington",
+     "lat": 38.85174,
+     "lon": -76.970808
+    },
+    {
+     "name": "AppleTree Early Learning Center PCS - Douglas Knoll",
+     "level": "other",
+     "km": 7.65,
+     "address": "2017 SAVANNAH TERRACE SE, Washington",
+     "lat": 38.848622,
+     "lon": -76.97456
+    },
+    {
+     "name": "Ida B. Wells MS",
+     "level": "middle",
+     "km": 7.67,
+     "address": "405 Sheridan St. NW, Washington",
+     "lat": 38.966588,
+     "lon": -77.019323
+    },
+    {
+     "name": "Friendship PCS - Ideal Middle",
+     "level": "middle",
+     "km": 7.68,
+     "address": "6130 NORTH CAPITOL STREET NW, Washington",
+     "lat": 38.964939,
+     "lon": -77.009948
+    },
+    {
+     "name": "Friendship PCS - Ideal Elementary",
+     "level": "elementary",
+     "km": 7.68,
+     "address": "6130 NORTH CAPITOL STREET NW, Washington",
+     "lat": 38.964939,
+     "lon": -77.009948
+    },
+    {
+     "name": "Friendship PCS - Collegiate Academy",
+     "level": "combined/other",
+     "km": 7.69,
+     "address": "4095 MINNESOTA AVENUE NE, Washington",
+     "lat": 38.897511,
+     "lon": -76.946307
+    },
+    {
+     "name": "Coolidge HS",
+     "level": "high",
+     "km": 7.74,
+     "address": "6315 5th St. NW, Washington",
+     "lat": 38.967274,
+     "lon": -77.019549
+    },
+    {
+     "name": "The SEED PCS of Washington DC",
+     "level": "other",
+     "km": 7.81,
+     "address": "4300 C STREET SE, Washington",
+     "lat": 38.887059,
+     "lon": -76.9462
+    },
+    {
+     "name": "Beers ES",
+     "level": "elementary",
+     "km": 7.84,
+     "address": "3600 Alabama Ave. SE, Washington",
+     "lat": 38.864597,
+     "lon": -76.955856
+    },
+    {
+     "name": "DC Prep PCS - Benning ES",
+     "level": "elementary",
+     "km": 7.88,
+     "address": "100 41ST STREET NE, Washington",
+     "lat": 38.890718,
+     "lon": -76.944773
+    },
+    {
+     "name": "DC Prep PCS - Benning MS",
+     "level": "middle",
+     "km": 7.88,
+     "address": "100 41ST STREET NE, Washington",
+     "lat": 38.890718,
+     "lon": -76.944773
+    },
+    {
+     "name": "AppleTree Early Learning Center PCS - Parklands at THEARC",
+     "level": "other",
+     "km": 7.95,
+     "address": "1801 MISSISSIPPI AVENUE SE, Washington",
+     "lat": 38.843379,
+     "lon": -76.97709
+    },
+    {
+     "name": "Leckie Education Campus",
+     "level": "other",
+     "km": 8.07,
+     "address": "4201 M.L. King Ave. SW, Washington",
+     "lat": 38.828171,
+     "lon": -77.013269
+    },
+    {
+     "name": "Lafayette ES",
+     "level": "elementary",
+     "km": 8.07,
+     "address": "5701 Broad Branch Rd. NW, Washington",
+     "lat": 38.966611,
+     "lon": -77.06809
+    },
+    {
+     "name": "KIPP DC PCS - Legacy College Preparatory PCS",
+     "level": "other",
+     "km": 8.14,
+     "address": "3999 8TH STREET SE, Washington",
+     "lat": 38.832347,
+     "lon": -76.995396
+    },
+    {
+     "name": "Thomas ES",
+     "level": "elementary",
+     "km": 8.25,
+     "address": "1300 44th St. NE, Washington",
+     "lat": 38.908123,
+     "lon": -76.940567
+    },
+    {
+     "name": "Patterson ES",
+     "level": "elementary",
+     "km": 8.33,
+     "address": "4399 South Capitol Terr. SW, Washington",
+     "lat": 38.826796,
+     "lon": -77.008202
+    },
+    {
+     "name": "Plummer ES",
+     "level": "elementary",
+     "km": 8.36,
+     "address": "4601 Texas Ave. SE, Washington",
+     "lat": 38.887051,
+     "lon": -76.93974
+    },
+    {
+     "name": "Hendley ES",
+     "level": "elementary",
+     "km": 8.36,
+     "address": "425 Chesapeake St. SE, Washington",
+     "lat": 38.828872,
+     "lon": -76.999555
+    },
+    {
+     "name": "Early Childhood Academy PCS",
+     "level": "preschool",
+     "km": 8.38,
+     "address": "885 BARNABY STREET SE, Washington",
+     "lat": 38.831501,
+     "lon": -76.991473
+    },
+    {
+     "name": "Smothers ES",
+     "level": "elementary",
+     "km": 8.39,
+     "address": "4400 Brooks St. NE, Washington",
+     "lat": 38.893629,
+     "lon": -76.938462
+    },
+    {
+     "name": "IDEA PCS",
+     "level": "other",
+     "km": 8.52,
+     "address": "1027 45TH STREET NE, Washington",
+     "lat": 38.904535,
+     "lon": -76.937028
+    },
+    {
+     "name": "Takoma ES",
+     "level": "elementary",
+     "km": 8.55,
+     "address": "7010 Piney Branch Rd. NW, Washington",
+     "lat": 38.975007,
+     "lon": -77.022775
+    },
+    {
+     "name": "Malcolm X ES at Green",
+     "level": "elementary",
+     "km": 8.72,
+     "address": "4430 H St SE, Washington",
+     "lat": 38.879073,
+     "lon": -76.937621
+    },
+    {
+     "name": "Lorraine H. Whitlock ES",
+     "level": "elementary",
+     "km": 8.78,
+     "address": "533 48th Pl NE, Washington",
+     "lat": 38.89701,
+     "lon": -76.933701
+    },
+    {
+     "name": "Kelly Miller MS",
+     "level": "middle",
+     "km": 8.92,
+     "address": "301 49th St. NE, Washington",
+     "lat": 38.893315,
+     "lon": -76.932374
+    },
+    {
+     "name": "KIPP DC - KEY Academy PCS",
+     "level": "combined/other",
+     "km": 8.92,
+     "address": "4801 BENNING ROAD SE, Washington",
+     "lat": 38.88251,
+     "lon": -76.934221
+    },
+    {
+     "name": "KIPP DC - LEAP Academy PCS",
+     "level": "combined/other",
+     "km": 8.92,
+     "address": "4801 BENNING ROAD SE, Washington",
+     "lat": 38.88251,
+     "lon": -76.934221
+    },
+    {
+     "name": "KIPP DC - Promise Academy PCS",
+     "level": "combined/other",
+     "km": 8.92,
+     "address": "4801 BENNING ROAD SE, Washington",
+     "lat": 38.88251,
+     "lon": -76.934221
+    },
+    {
+     "name": "Ron Brown College Preparatory HS",
+     "level": "high",
+     "km": 8.93,
+     "address": "4800 Meade St. NE, Washington",
+     "lat": 38.90655,
+     "lon": -76.932456
+    },
+    {
+     "name": "Houston ES",
+     "level": "elementary",
+     "km": 9.13,
+     "address": "1100 50th Pl. NE, Washington",
+     "lat": 38.905417,
+     "lon": -76.929992
+    },
+    {
+     "name": "Nalle ES",
+     "level": "elementary",
+     "km": 9.14,
+     "address": "219 50th St. SE, Washington",
+     "lat": 38.885988,
+     "lon": -76.930876
+    },
+    {
+     "name": "Shepherd ES",
+     "level": "elementary",
+     "km": 9.55,
+     "address": "7800 14th St NW, Washington",
+     "lat": 38.984623,
+     "lon": -77.034048
+    },
+    {
+     "name": "KIPP DC - Valor Academy PCS",
+     "level": "combined/other",
+     "km": 9.56,
+     "address": "5300 BLAINE STREET NE, Washington",
+     "lat": 38.891978,
+     "lon": -76.925058
+    },
+    {
+     "name": "KIPP DC - Quest Academy PCS",
+     "level": "combined/other",
+     "km": 9.56,
+     "address": "5300 BLAINE STREET NE, Washington",
+     "lat": 38.891978,
+     "lon": -76.925058
+    },
+    {
+     "name": "KIPP DC - Arts and Technology Academy PCS",
+     "level": "combined/other",
+     "km": 9.56,
+     "address": "5300 BLAINE STREET NE, Washington",
+     "lat": 38.891978,
+     "lon": -76.925058
+    },
+    {
+     "name": "C.W. Harris ES",
+     "level": "elementary",
+     "km": 9.59,
+     "address": "301 53rd St. SE, Washington",
+     "lat": 38.883593,
+     "lon": -76.926113
+    },
+    {
+     "name": "Burrville ES",
+     "level": "elementary",
+     "km": 9.65,
+     "address": "801 Division Ave. NE, Washington",
+     "lat": 38.900411,
+     "lon": -76.923753
+    },
+    {
+     "name": "H.D. Woodson HS",
+     "level": "high",
+     "km": 9.71,
+     "address": "540 55th St. NE, Washington",
+     "lat": 38.896865,
+     "lon": -76.922987
+    },
+    {
+     "name": "Drew ES",
+     "level": "elementary",
+     "km": 9.97,
+     "address": "5600 Eads St. NE, Washington",
+     "lat": 38.896037,
+     "lon": -76.920013
+    },
+    {
+     "name": "Elsie Whitlow Stokes Community Freedom PCS - East End",
+     "level": "other",
+     "km": 9.98,
+     "address": "5600 EAST CAPITOL STREET NE, Washington",
+     "lat": 38.89032,
+     "lon": -76.920334
+    },
+    {
+     "name": "Maya Angelou PCS - HS",
+     "level": "high",
+     "km": 9.98,
+     "address": "5600 EAST CAPITOL STREET NE, Washington",
+     "lat": 38.89032,
+     "lon": -76.920334
+    }
+   ],
+   "source": "NCES EDGE public school locations (2024-25)",
+   "url": "https://nces.ed.gov/programs/edge/",
+   "retrieved_at": "2026-12-02T09:15:15",
+   "note": "Nearest public schools by distance; attendance zones and quality ratings are not included (production: licensed school-ratings data). Level inferred from school name."
+  },
+  "amenities": {
+   "status": "ok",
+   "data": {
+    "grocery": {
+     "count": 6,
+     "nearest_km": 0.66,
+     "nearest": "Capital Harvest",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "Capital Harvest",
+       "km": 0.66,
+       "lat": 38.89456,
+       "lon": -77.02969
+      },
+      {
+       "name": "Streets Market",
+       "km": 0.87,
+       "lat": 38.9050411,
+       "lon": -77.0293815
+      },
+      {
+       "name": "Capitol Supermarket",
+       "km": 1.16,
+       "lat": 38.9067904,
+       "lon": -77.0266901
+      },
+      {
+       "name": "Whole Foods Market",
+       "km": 1.2,
+       "lat": 38.9094423,
+       "lon": -77.0335553
+      },
+      {
+       "name": "Whole Foods Market",
+       "km": 1.23,
+       "lat": 38.9010139,
+       "lon": -77.0491346
+      },
+      {
+       "name": "Streets Market",
+       "km": 1.44,
+       "lat": 38.9065572,
+       "lon": -77.0484327
+      }
+     ]
+    },
+    "pharmacy": {
+     "count": 22,
+     "nearest_km": 0.48,
+     "nearest": "CVS Pharmacy",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.48,
+       "lat": 38.8981788,
+       "lon": -77.0406895
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.61,
+       "lat": 38.8956266,
+       "lon": -77.029397
+      },
+      {
+       "name": "Health Mart",
+       "km": 0.62,
+       "lat": 38.900696,
+       "lon": -77.0418942
+      },
+      {
+       "name": "Walgreens",
+       "km": 0.65,
+       "lat": 38.8975696,
+       "lon": -77.0278418
+      },
+      {
+       "name": "Walgreens",
+       "km": 0.65,
+       "lat": 38.8975358,
+       "lon": -77.0278872
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.69,
+       "lat": 38.9044611,
+       "lon": -77.0322853
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.7,
+       "lat": 38.9045962,
+       "lon": -77.0322277
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.75,
+       "lat": 38.9014953,
+       "lon": -77.0272619
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.91,
+       "lat": 38.9022888,
+       "lon": -77.0446848
+      },
+      {
+       "name": "Tschiffely Pharmacy",
+       "km": 0.97,
+       "lat": 38.9048162,
+       "lon": -77.0431962
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.99,
+       "lat": 38.900342,
+       "lon": -77.0464291
+      },
+      {
+       "name": "Walgreens",
+       "km": 1.18,
+       "lat": 38.8999767,
+       "lon": -77.0217001
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 1.19,
+       "lat": 38.90923,
+       "lon": -77.0328487
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 1.2,
+       "lat": 38.9093424,
+       "lon": -77.0328504
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 1.26,
+       "lat": 38.9097855,
+       "lon": -77.0382777
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 1.27,
+       "lat": 38.9098401,
+       "lon": -77.0382365
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 1.29,
+       "lat": 38.9027977,
+       "lon": -77.0212666
+      },
+      {
+       "name": "Walgreens",
+       "km": 1.38,
+       "lat": 38.90545,
+       "lon": -77.0485113
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 1.43,
+       "lat": 38.904798,
+       "lon": -77.049734
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 1.44,
+       "lat": 38.9094458,
+       "lon": -77.0444
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 1.44,
+       "lat": 38.9114,
+       "lon": -77.0382648
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 1.45,
+       "lat": 38.9094661,
+       "lon": -77.0445871
+      }
+     ]
+    },
+    "healthcare": {
+     "count": 20,
+     "nearest_km": 0.58,
+     "nearest": "GW Primary Care",
+     "radius_km": 2.0,
+     "points": [
+      {
+       "name": "GW Primary Care",
+       "km": 0.58,
+       "lat": 38.9039139,
+       "lon": -77.0343101
+      },
+      {
+       "name": "District of Columbia Fire and Emergency Medical Services Engine Company 16",
+       "km": 0.68,
+       "lat": 38.9032842,
+       "lon": -77.0299699
+      },
+      {
+       "name": "One Medical",
+       "km": 0.76,
+       "lat": 38.8986676,
+       "lon": -77.0263848
+      },
+      {
+       "name": "Passport Health Washington DC Travel Clinic",
+       "km": 0.97,
+       "lat": 38.9050189,
+       "lon": -77.0429346
+      },
+      {
+       "name": "Forward",
+       "km": 1.01,
+       "lat": 38.9006863,
+       "lon": -77.0237621
+      },
+      {
+       "name": "Metropolitian Medical Center",
+       "km": 1.05,
+       "lat": 38.8970962,
+       "lon": -77.0471906
+      },
+      {
+       "name": "Claridge Towers Geriatric Health Center",
+       "km": 1.06,
+       "lat": 38.9064,
+       "lon": -77.0279
+      },
+      {
+       "name": "The GWU Medical Faculty Associates Ambulatory Care Center",
+       "km": 1.19,
+       "lat": 38.9013403,
+       "lon": -77.0485059
+      },
+      {
+       "name": "MyEyeDr.",
+       "km": 1.2,
+       "lat": 38.901377,
+       "lon": -77.0217364
+      },
+      {
+       "name": "Whitman-Walker Health",
+       "km": 1.34,
+       "lat": 38.9104565,
+       "lon": -77.0317035
+      },
+      {
+       "name": "George Washington University Hospital",
+       "km": 1.38,
+       "lat": 38.9013529,
+       "lon": -77.0507854
+      },
+      {
+       "name": "Q Street MDs",
+       "km": 1.48,
+       "lat": 38.9112901,
+       "lon": -77.040909
+      },
+      {
+       "name": "Ever/Body Logan Circle",
+       "km": 1.5,
+       "lat": 38.9119683,
+       "lon": -77.0321861
+      },
+      {
+       "name": "GW Medical Faculty Associates",
+       "km": 1.5,
+       "lat": 38.9050601,
+       "lon": -77.0504838
+      },
+      {
+       "name": "healthcare",
+       "km": 1.52,
+       "lat": 38.9056509,
+       "lon": -77.0503043
+      },
+      {
+       "name": "Medical Cosmetic Enhancements",
+       "km": 1.55,
+       "lat": 38.9055663,
+       "lon": -77.0507877
+      },
+      {
+       "name": "Aesthetic Dermatology of Dupont Circle",
+       "km": 1.57,
+       "lat": 38.9117716,
+       "lon": -77.0419737
+      },
+      {
+       "name": "Betty Ford Comprehensive Center",
+       "km": 1.63,
+       "lat": 38.9053894,
+       "lon": -77.0519217
+      },
+      {
+       "name": "West End Plastic Surgery",
+       "km": 1.7,
+       "lat": 38.905043,
+       "lon": -77.0530507
+      },
+      {
+       "name": "Federal City Shelter Clinic",
+       "km": 1.92,
+       "lat": 38.8959,
+       "lon": -77.0133
+      }
+     ]
+    },
+    "park": {
+     "count": 100,
+     "nearest_km": 0.15,
+     "nearest": "Lafayette Square",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "Lafayette Square",
+       "km": 0.15,
+       "lat": 38.8995119,
+       "lon": -77.0365382
+      },
+      {
+       "name": "White House Playground",
+       "km": 0.26,
+       "lat": 38.8970528,
+       "lon": -77.0373928
+      },
+      {
+       "name": "Sherman Park",
+       "km": 0.31,
+       "lat": 38.8959622,
+       "lon": -77.0343887
+      },
+      {
+       "name": "McPherson Square",
+       "km": 0.37,
+       "lat": 38.9019267,
+       "lon": -77.0341023
+      },
+      {
+       "name": "The White House and President's Park",
+       "km": 0.39,
+       "lat": 38.8953714,
+       "lon": -77.0365733
+      },
+      {
+       "name": "park",
+       "km": 0.41,
+       "lat": 38.9000063,
+       "lon": -77.0307363
+      },
+      {
+       "name": "park",
+       "km": 0.46,
+       "lat": 38.9002031,
+       "lon": -77.0302219
+      },
+      {
+       "name": "park",
+       "km": 0.48,
+       "lat": 38.8999819,
+       "lon": -77.0298812
+      },
+      {
+       "name": "Farragut Square",
+       "km": 0.49,
+       "lat": 38.9019416,
+       "lon": -77.0389687
+      },
+      {
+       "name": "Freedom Plaza",
+       "km": 0.5,
+       "lat": 38.8958478,
+       "lon": -77.0307787
+      },
+      {
+       "name": "Franklin Square",
+       "km": 0.52,
+       "lat": 38.901934,
+       "lon": -77.0307906
+      },
+      {
+       "name": "The Ellipse",
+       "km": 0.54,
+       "lat": 38.8939415,
+       "lon": -77.0365501
+      },
+      {
+       "name": "park",
+       "km": 0.58,
+       "lat": 38.9020733,
+       "lon": -77.0300725
+      },
+      {
+       "name": "park",
+       "km": 0.59,
+       "lat": 38.8963577,
+       "lon": -77.0413397
+      },
+      {
+       "name": "park",
+       "km": 0.6,
+       "lat": 38.9041254,
+       "lon": -77.0353117
+      },
+      {
+       "name": "Edward R Murrow Park",
+       "km": 0.65,
+       "lat": 38.8998897,
+       "lon": -77.0425817
+      },
+      {
+       "name": "park",
+       "km": 0.71,
+       "lat": 38.9011903,
+       "lon": -77.0427979
+      },
+      {
+       "name": "park",
+       "km": 0.71,
+       "lat": 38.9010947,
+       "lon": -77.0275864
+      },
+      {
+       "name": "Rawlins Park",
+       "km": 0.78,
+       "lat": 38.8956964,
+       "lon": -77.043336
+      },
+      {
+       "name": "park",
+       "km": 0.79,
+       "lat": 38.8974729,
+       "lon": -77.0442123
+      },
+      {
+       "name": "CenterCityDC NW Park",
+       "km": 0.8,
+       "lat": 38.9010438,
+       "lon": -77.0264896
+      },
+      {
+       "name": "Thomas Circle",
+       "km": 0.82,
+       "lat": 38.9056487,
+       "lon": -77.0319458
+      },
+      {
+       "name": "park",
+       "km": 0.82,
+       "lat": 38.8956974,
+       "lon": -77.0437812
+      },
+      {
+       "name": "park",
+       "km": 0.84,
+       "lat": 38.9054792,
+       "lon": -77.0309002
+      },
+      {
+       "name": "Burke Park",
+       "km": 0.88,
+       "lat": 38.9039794,
+       "lon": -77.0275832
+      }
+     ]
+    },
+    "transit": {
+     "count": 150,
+     "nearest_km": 0.13,
+     "nearest": "15th St NW at New York Ave NW",
+     "radius_km": 1.0,
+     "points": [
+      {
+       "name": "15th St NW at New York Ave NW",
+       "km": 0.13,
+       "lat": 38.8990588,
+       "lon": -77.0337453
+      },
+      {
+       "name": "H St NW at Madison Pl NW",
+       "km": 0.16,
+       "lat": 38.9001318,
+       "lon": -77.0353423
+      },
+      {
+       "name": "H St NW at 16th St NW",
+       "km": 0.17,
+       "lat": 38.9001368,
+       "lon": -77.0360193
+      },
+      {
+       "name": "1504",
+       "km": 0.26,
+       "lat": 38.9001301,
+       "lon": -77.0376143
+      },
+      {
+       "name": "14th St NW at G St NW",
+       "km": 0.27,
+       "lat": 38.8985208,
+       "lon": -77.0320943
+      },
+      {
+       "name": "14th St NW at F St NW",
+       "km": 0.29,
+       "lat": 38.8976335,
+       "lon": -77.0321094
+      },
+      {
+       "name": "The White House",
+       "km": 0.3,
+       "lat": 38.8964821,
+       "lon": -77.0331581
+      },
+      {
+       "name": "14th St NW at New York Ave NW",
+       "km": 0.3,
+       "lat": 38.8991828,
+       "lon": -77.0318173
+      },
+      {
+       "name": "I St NW at 15th St NW",
+       "km": 0.31,
+       "lat": 38.9013843,
+       "lon": -77.0343775
+      },
+      {
+       "name": "G St NW at 14th St NW",
+       "km": 0.32,
+       "lat": 38.8982476,
+       "lon": -77.031516
+      },
+      {
+       "name": "14th St NW at I St NW",
+       "km": 0.36,
+       "lat": 38.9009227,
+       "lon": -77.0320862
+      },
+      {
+       "name": "H St NW at 14th St NW",
+       "km": 0.37,
+       "lat": 38.9001618,
+       "lon": -77.0313633
+      },
+      {
+       "name": "15th St NW at I St NW & K St NW",
+       "km": 0.37,
+       "lat": 38.9020238,
+       "lon": -77.0344763
+      },
+      {
+       "name": "14th St NW at Pennsylvania Ave NW",
+       "km": 0.37,
+       "lat": 38.8963878,
+       "lon": -77.0320883
+      },
+      {
+       "name": "I St NW at 14th St NW",
+       "km": 0.38,
+       "lat": 38.9014236,
+       "lon": -77.0326154
+      },
+      {
+       "name": "McPherson Square",
+       "km": 0.4,
+       "lat": 38.9013627,
+       "lon": -77.0320064
+      },
+      {
+       "name": "14th St NW at I St NW",
+       "km": 0.4,
+       "lat": 38.9011324,
+       "lon": -77.031817
+      },
+      {
+       "name": "14th St NW at Pennsylvania Ave NW",
+       "km": 0.42,
+       "lat": 38.895972,
+       "lon": -77.031817
+      },
+      {
+       "name": "K St NW at 15th St NW",
+       "km": 0.42,
+       "lat": 38.9024614,
+       "lon": -77.0349049
+      },
+      {
+       "name": "K St NW at 16th St NW",
+       "km": 0.42,
+       "lat": 38.9024583,
+       "lon": -77.0358649
+      },
+      {
+       "name": "K St NW at 16th St NW",
+       "km": 0.44,
+       "lat": 38.9024522,
+       "lon": -77.0367999
+      },
+      {
+       "name": "Franklin Square & Bus Bay D",
+       "km": 0.44,
+       "lat": 38.9014234,
+       "lon": -77.0314915
+      },
+      {
+       "name": "K St NW at 15th St NW",
+       "km": 0.44,
+       "lat": 38.9026188,
+       "lon": -77.0352633
+      },
+      {
+       "name": "17th St NW at I St NW",
+       "km": 0.44,
+       "lat": 38.9015762,
+       "lon": -77.0386028
+      },
+      {
+       "name": "17th St NW at I St NW",
+       "km": 0.44,
+       "lat": 38.9010678,
+       "lon": -77.0393244
+      }
+     ]
+    },
+    "dining": {
+     "count": 618,
+     "nearest_km": 0.18,
+     "nearest": "Old Ebbitt Grill",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "Old Ebbitt Grill",
+       "km": 0.18,
+       "lat": 38.898056,
+       "lon": -77.0333288
+      },
+      {
+       "name": "Joe's Seafood, Prime Steak & Stone Crab - Washington DC",
+       "km": 0.18,
+       "lat": 38.8999964,
+       "lon": -77.0338962
+      },
+      {
+       "name": "Opaline",
+       "km": 0.22,
+       "lat": 38.9003972,
+       "lon": -77.03392
+      },
+      {
+       "name": "The Cheesecake Factory",
+       "km": 0.22,
+       "lat": 38.9000564,
+       "lon": -77.0333929
+      },
+      {
+       "name": "VUE Rooftop",
+       "km": 0.25,
+       "lat": 38.8969064,
+       "lon": -77.0333929
+      },
+      {
+       "name": "Potbelly",
+       "km": 0.26,
+       "lat": 38.8990854,
+       "lon": -77.0321734
+      },
+      {
+       "name": "Bobby Van's Steakhouse",
+       "km": 0.26,
+       "lat": 38.900575,
+       "lon": -77.033389
+      },
+      {
+       "name": "M.E. Swing's",
+       "km": 0.27,
+       "lat": 38.8977995,
+       "lon": -77.0322831
+      },
+      {
+       "name": "The Hamilton",
+       "km": 0.28,
+       "lat": 38.8975571,
+       "lon": -77.0322785
+      },
+      {
+       "name": "MXDC Cocina Mexicana",
+       "km": 0.28,
+       "lat": 38.8976883,
+       "lon": -77.0322055
+      },
+      {
+       "name": "The Occidental",
+       "km": 0.29,
+       "lat": 38.8968259,
+       "lon": -77.0328124
+      },
+      {
+       "name": "Fireclay",
+       "km": 0.29,
+       "lat": 38.896899,
+       "lon": -77.0327312
+      },
+      {
+       "name": "Starbucks",
+       "km": 0.3,
+       "lat": 38.9000558,
+       "lon": -77.03219
+      },
+      {
+       "name": "Ceiba Restaurant & Lounge",
+       "km": 0.31,
+       "lat": 38.8985435,
+       "lon": -77.0316162
+      },
+      {
+       "name": "Eye Street Grill",
+       "km": 0.31,
+       "lat": 38.901517,
+       "lon": -77.035562
+      },
+      {
+       "name": "La Grande Boucherie",
+       "km": 0.31,
+       "lat": 38.8981231,
+       "lon": -77.0317333
+      },
+      {
+       "name": "The Bombay Club",
+       "km": 0.32,
+       "lat": 38.9006413,
+       "lon": -77.0378587
+      },
+      {
+       "name": "Cafe du Parc",
+       "km": 0.32,
+       "lat": 38.8965926,
+       "lon": -77.0326751
+      },
+      {
+       "name": "RARE Steaks & Seafood",
+       "km": 0.32,
+       "lat": 38.901499,
+       "lon": -77.0358052
+      },
+      {
+       "name": "Poki DC",
+       "km": 0.33,
+       "lat": 38.8999365,
+       "lon": -77.0317433
+      },
+      {
+       "name": "Gong Cha",
+       "km": 0.33,
+       "lat": 38.8998832,
+       "lon": -77.0317456
+      },
+      {
+       "name": "Corner Bakery",
+       "km": 0.35,
+       "lat": 38.8971432,
+       "lon": -77.0316782
+      },
+      {
+       "name": "Blackfinn",
+       "km": 0.35,
+       "lat": 38.9011922,
+       "lon": -77.0376679
+      },
+      {
+       "name": "Teaism",
+       "km": 0.35,
+       "lat": 38.900385,
+       "lon": -77.0386085
+      },
+      {
+       "name": "Subway",
+       "km": 0.35,
+       "lat": 38.901177,
+       "lon": -77.0326878
+      }
+     ]
+    },
+    "fitness": {
+     "count": 58,
+     "nearest_km": 0.26,
+     "nearest": "Dahn Yoga",
+     "radius_km": 2.0,
+     "points": [
+      {
+       "name": "Dahn Yoga",
+       "km": 0.26,
+       "lat": 38.898618,
+       "lon": -77.03222
+      },
+      {
+       "name": "Thesis Gym",
+       "km": 0.3,
+       "lat": 38.8999855,
+       "lon": -77.0321901
+      },
+      {
+       "name": "Washington Sports Club",
+       "km": 0.36,
+       "lat": 38.89754,
+       "lon": -77.0312784
+      },
+      {
+       "name": "Nflux",
+       "km": 0.55,
+       "lat": 38.9011794,
+       "lon": -77.0407403
+      },
+      {
+       "name": "Fit Club",
+       "km": 0.64,
+       "lat": 38.8992757,
+       "lon": -77.0278789
+      },
+      {
+       "name": "Orangetheory Fitness",
+       "km": 0.67,
+       "lat": 38.904049,
+       "lon": -77.0316899
+      },
+      {
+       "name": "Gold's Gym",
+       "km": 0.7,
+       "lat": 38.9039314,
+       "lon": -77.0397511
+      },
+      {
+       "name": "Yoga District",
+       "km": 0.85,
+       "lat": 38.9011405,
+       "lon": -77.0445055
+      },
+      {
+       "name": "Fitness First",
+       "km": 0.86,
+       "lat": 38.9033304,
+       "lon": -77.0431559
+      },
+      {
+       "name": "Washington Sports Club",
+       "km": 0.89,
+       "lat": 38.901808,
+       "lon": -77.044643
+      },
+      {
+       "name": "CorePower Yoga",
+       "km": 0.91,
+       "lat": 38.9053643,
+       "lon": -77.0412773
+      },
+      {
+       "name": "CorePower Yoga",
+       "km": 0.97,
+       "lat": 38.9001038,
+       "lon": -77.0241182
+      },
+      {
+       "name": "CitySwing",
+       "km": 0.98,
+       "lat": 38.9021086,
+       "lon": -77.0248064
+      },
+      {
+       "name": "New York Sports Club",
+       "km": 0.98,
+       "lat": 38.9062357,
+       "lon": -77.0410569
+      },
+      {
+       "name": "Vida Fitness",
+       "km": 1.04,
+       "lat": 38.9016377,
+       "lon": -77.0238061
+      },
+      {
+       "name": "Kraken",
+       "km": 1.05,
+       "lat": 38.8959346,
+       "lon": -77.0236346
+      },
+      {
+       "name": "Pole Pressure",
+       "km": 1.07,
+       "lat": 38.9080304,
+       "lon": -77.0323835
+      },
+      {
+       "name": "Equinox",
+       "km": 1.13,
+       "lat": 38.9017229,
+       "lon": -77.0227473
+      },
+      {
+       "name": "Planet Fitness",
+       "km": 1.18,
+       "lat": 38.899492,
+       "lon": -77.0215406
+      },
+      {
+       "name": "Epic Yoga",
+       "km": 1.19,
+       "lat": 38.9079629,
+       "lon": -77.0420697
+      },
+      {
+       "name": "BC Strength Training",
+       "km": 1.19,
+       "lat": 38.9062435,
+       "lon": -77.0253801
+      },
+      {
+       "name": "Fuse Pilates",
+       "km": 1.21,
+       "lat": 38.9092743,
+       "lon": -77.0317289
+      },
+      {
+       "name": "Humble Beast Crossfit",
+       "km": 1.23,
+       "lat": 38.9082352,
+       "lon": -77.0423194
+      },
+      {
+       "name": "Charles E. Smith Center",
+       "km": 1.23,
+       "lat": 38.8978412,
+       "lon": -77.0493532
+      },
+      {
+       "name": "BYNDfit",
+       "km": 1.25,
+       "lat": 38.8971474,
+       "lon": -77.020859
+      }
+     ]
+    },
+    "library": {
+     "count": 11,
+     "nearest_km": 0.87,
+     "nearest": "Jacob Burns Law Library",
+     "radius_km": 2.0,
+     "points": [
+      {
+       "name": "Jacob Burns Law Library",
+       "km": 0.87,
+       "lat": 38.8988633,
+       "lon": -77.0452471
+      },
+      {
+       "name": "Interior Library",
+       "km": 0.88,
+       "lat": 38.8937771,
+       "lon": -77.0431214
+      },
+      {
+       "name": "Martin Luther King Jr. Memorial Library",
+       "km": 0.9,
+       "lat": 38.8986914,
+       "lon": -77.0247662
+      },
+      {
+       "name": "Gelman Library",
+       "km": 1.14,
+       "lat": 38.8992181,
+       "lon": -77.0483773
+      },
+      {
+       "name": "Kiplinger Research Library",
+       "km": 1.16,
+       "lat": 38.9025715,
+       "lon": -77.0226842
+      },
+      {
+       "name": "Paul Himmelfarb Health Sciences Library",
+       "km": 1.35,
+       "lat": 38.9003,
+       "lon": -77.0506
+      },
+      {
+       "name": "West End Neighborhood Library",
+       "km": 1.48,
+       "lat": 38.9039046,
+       "lon": -77.0509621
+      },
+      {
+       "name": "The Society of the Cincinnati Library",
+       "km": 1.71,
+       "lat": 38.9106526,
+       "lon": -77.047541
+      },
+      {
+       "name": "Watha T. Daniel-Shaw Neighborhood Library",
+       "km": 1.88,
+       "lat": 38.9123699,
+       "lon": -77.022479
+      },
+      {
+       "name": "Edward Bennett Williams Law Library",
+       "km": 1.92,
+       "lat": 38.8987305,
+       "lon": -77.0130516
+      },
+      {
+       "name": "Northwest One Neighborhood Library",
+       "km": 1.94,
+       "lat": 38.9039919,
+       "lon": -77.0138624
+      }
+     ]
+    }
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-12-02T12:45:21",
+   "note": "Straight-line distances. Community-mapped; coverage varies by area. \u00a9 OpenStreetMap contributors (ODbL)."
+  },
+  "environment": {
+   "status": "ok",
+   "data": {
+    "major road": {
+     "nearest_km": 0.43,
+     "nearest": "K Street Northwest",
+     "radius_km": 0.6
+    },
+    "railway": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.6
+    },
+    "airport": {
+     "nearest_km": 5.28,
+     "nearest": "Ronald Reagan Washington National Airport",
+     "radius_km": 6.0
+    },
+    "industrial area": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.5
+    },
+    "landfill": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 2.0
+    },
+    "power plant": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 2.0
+    }
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-12-02T12:45:21",
+   "note": "Proximity to noise/environmental sources. \u00a9 OpenStreetMap contributors (ODbL)."
+  },
+  "housing": {
+   "status": "ok",
+   "data": {
+    "median_home_value": 733400.0,
+    "median_gross_rent": 1931.0,
+    "owner_occupied_pct": 40.9,
+    "median_year_built": 1960.0,
+    "release": "ACS 2024 1-year",
+    "geography": "county"
+   },
+   "source": "US Census ACS 5-year (via Census Reporter)",
+   "url": "https://censusreporter.org/",
+   "retrieved_at": "2026-12-02T09:20:00",
+   "note": null
+  }
+ },
+ "sections": {
+  "hazards": {
+   "score": 48,
+   "reasons": [
+    "Inland flooding: Very High (FEMA National Risk Index)",
+    "Hurricane: Relatively High (FEMA National Risk Index)",
+    "Earthquake: Relatively High (FEMA National Risk Index)",
+    "Hail: Relatively High (FEMA National Risk Index)",
+    "Strong wind: Relatively High (FEMA National Risk Index)",
+    "FEMA flood zone X: minimal flood hazard"
+   ],
+   "label": "Natural hazards & flood"
+  },
+  "safety": {
+   "score": 37,
+   "reasons": [
+    "Violent crime: 937 per 100k (0.9x the District of Columbia rate; US 363)",
+    "Property crime: 3,634 per 100k (1.0x the District of Columbia rate; US 1,766)",
+    "Reporting agency: Washington Police Department (2024); city/county level, not block level"
+   ],
+   "label": "Reported crime"
+  },
+  "schools": {
+   "score": 99,
+   "reasons": [
+    "Nearest elementary: Thomson Es (0.8 km)",
+    "Nearest middle: Friendship Pcs - Armstrong Middle (2.2 km)",
+    "Nearest high: School Without Walls Hs (1.1 km)",
+    "Distance only - assigned schools and bus service depend on district attendance zones"
+   ],
+   "label": "School access"
+  },
+  "convenience": {
+   "score": 100,
+   "reasons": [
+    "Grocery: 0.7 km, walkable (6 within 1.5 km)",
+    "Healthcare: 0.6 km, walkable (20 within 2 km)",
+    "Pharmacy: 0.5 km, walkable (22 within 1.5 km)",
+    "Park/playground: 0.1 km, walkable (100 within 1.5 km)",
+    "Restaurants/caf\u00e9s: 0.2 km, walkable (618 within 1.5 km)",
+    "Library: 0.9 km, walkable (11 within 2 km)",
+    "Gym/sports: 0.3 km, walkable (58 within 2 km)",
+    "Transit stop: 0.1 km"
+   ],
+   "label": "Everyday convenience"
+  },
+  "quiet": {
+   "score": 73,
+   "reasons": [
+    "Major road within 600 m (0.4 km)",
+    "Airport within 6 km (5.3 km)"
+   ],
+   "label": "Noise & environment"
+  }
+ },
+ "default_weights": {
+  "hazards": 3,
+  "safety": 3,
+  "schools": 2,
+  "convenience": 2,
+  "quiet": 2
+ },
+ "fit": 67,
+ "implications": [
+  {
+   "severity": "high",
+   "title": "Wind/hurricane exposure",
+   "detail": "Expect a separate hurricane/named-storm deductible. Ask for a wind-mitigation inspection, roof age, and impact-rated openings.",
+   "source": "FEMA NRI"
+  },
+  {
+   "severity": "medium",
+   "title": "Hail-prone area",
+   "detail": "Ask for roof age, material (impact-resistant shingles), and prior hail claims; roof replacement may be needed for coverage.",
+   "source": "FEMA NRI"
+  },
+  {
+   "severity": "medium",
+   "title": "Earthquake exposure",
+   "detail": "Standard policies exclude earthquakes; consider separate coverage and ask about seismic retrofitting.",
+   "source": "FEMA NRI"
+  },
+  {
+   "severity": "medium",
+   "title": "Severe wind/tornado",
+   "detail": "Check roof-to-wall connections and whether there is a safe room or basement.",
+   "source": "FEMA NRI"
+  },
+  {
+   "severity": "medium",
+   "title": "Older housing stock in this area",
+   "detail": "Median year built here is 1960. Homes built before 1978 require a lead-based paint disclosure; also ask about asbestos, wiring, and plumbing updates.",
+   "source": "US Census ACS"
+  },
+  {
+   "severity": "low",
+   "title": "Airport nearby",
+   "detail": "An airport is 5.3 km away; check the airport's published noise contours and flight paths.",
+   "source": "OpenStreetMap"
+  }
+ ],
+ "model": "gemini-flash-lite-latest",
+ "brief": {
+  "what_to_know": [
+   "The property is located in FEMA Flood Zone X, designated as an area of minimal flood hazard [FEMA flood map].",
+   "The FEMA Risk Index rates the overall natural hazard risk as relatively high, with inland flooding rated as very high and hurricane, earthquake, hail, and strong wind rated as relatively high [FEMA Risk Index].",
+   "City-wide crime statistics from the Washington Police Department for 2024 report a violent crime rate of 936.7 and a property crime rate of 3633.5 per 100,000 residents [FBI crime data].",
+   "Nearby educational facilities include Thomson ES at 0.78 km and School Without Walls HS at 1.1 km distance [NCES schools].",
+   "Local amenities include transit at 0.13 km, parks at 0.15 km, dining at 0.18 km, and grocery stores at 0.66 km [OpenStreetMap].",
+   "Housing context data reports a median home value of $733,400, a median gross rent of $1,931, and a median year built of 1960 for the county [Census ACS]."
+  ],
+  "questions": [
+   "What specific flood mitigation or drainage systems are currently installed on the property given the very high inland flooding rating [FEMA Risk Index]?",
+   "What are the estimated annual insurance costs for coverage related to the rated hazards, including wind, hail, and earthquake exposures [FEMA Risk Index]?",
+   "Has the property sustained any damage from past severe weather events, such as strong winds or heavy rainfall [FEMA Risk Index]?",
+   "What structural updates have been made to the property considering the median year built of 1960 for housing stock in the county [Census ACS]?",
+   "Are there any specific local building codes or insurance requirements applicable due to the identified regional hazard exposures [FEMA Risk Index]?"
+  ]
+ },
+ "elapsed_s": 101.5
+}

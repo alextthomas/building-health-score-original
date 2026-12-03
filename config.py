@@ -12,11 +12,25 @@ MODEL_DIR = DATA_DIR / "model"
 PORTFOLIO_CSV = DATA_DIR / "portfolio.csv"
 WEB_DIR = ROOT / "web"
 
+# LLM backend: "ollama" (local models, default) or "gemini" (Google Gemini API; prompts leave the machine).
+LLM_BACKEND = os.getenv("BHS_LLM_BACKEND", "ollama").strip().lower()
+if LLM_BACKEND not in ("ollama", "gemini"):
+    raise RuntimeError(f"BHS_LLM_BACKEND must be 'ollama' or 'gemini', got {LLM_BACKEND!r}")
+
 # Local models via Ollama. Ollama stays on localhost; only the app is exposed to the LAN.
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
-TEXT_MODEL = os.getenv("BHS_TEXT_MODEL", "qwen2.5:32b")
-VISION_MODEL = os.getenv("BHS_VISION_MODEL", "qwen2.5vl:7b")
-EMBED_MODEL = os.getenv("BHS_EMBED_MODEL", "nomic-embed-text")
+
+# Gemini API. The key comes from the environment only (never commit it).
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_URL = os.getenv("GEMINI_URL", "https://generativelanguage.googleapis.com/v1beta")
+
+_DEFAULTS = {
+    "ollama": {"text": "qwen2.5:32b", "vision": "qwen2.5vl:7b", "embed": "nomic-embed-text"},
+    "gemini": {"text": "gemini-flash-lite-latest", "vision": "gemini-flash-lite-latest", "embed": "gemini-embedding-001"},
+}[LLM_BACKEND]
+TEXT_MODEL = os.getenv("BHS_TEXT_MODEL", _DEFAULTS["text"])
+VISION_MODEL = os.getenv("BHS_VISION_MODEL", _DEFAULTS["vision"])
+EMBED_MODEL = os.getenv("BHS_EMBED_MODEL", _DEFAULTS["embed"])
 LLM_TIMEOUT_S = float(os.getenv("BHS_LLM_TIMEOUT", "600"))
 
 # Web app

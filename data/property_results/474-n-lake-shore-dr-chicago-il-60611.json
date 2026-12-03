@@ -1,0 +1,1471 @@
+{
+ "id": "474-n-lake-shore-dr-chicago-il-60611",
+ "address": "474 N LAKE SHORE DR, CHICAGO, IL, 60611",
+ "lat": 41.890940813604,
+ "lon": -87.614307732017,
+ "city": "CHICAGO",
+ "state": "IL",
+ "tract": "17031081402",
+ "county": "Cook County",
+ "analyzed_at": "2026-12-02T13:04:40",
+ "sources": {
+  "geocode": {
+   "status": "ok",
+   "data": {
+    "matched_address": "474 N LAKE SHORE DR, CHICAGO, IL, 60611",
+    "lat": 41.890940813604,
+    "lon": -87.614307732017,
+    "city": "CHICAGO",
+    "state": "IL",
+    "zip": "60611",
+    "tract_geoid": "17031081402",
+    "county_name": "Cook County",
+    "county_geoid": "17031"
+   },
+   "source": "US Census Geocoder",
+   "url": "https://geocoding.geo.census.gov/",
+   "retrieved_at": "2026-12-02T12:49:46",
+   "note": null
+  },
+  "flood": {
+   "status": "ok",
+   "data": {
+    "zone": "X",
+    "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+    "sfha": false,
+    "bfe": -9999.0
+   },
+   "source": "FEMA National Flood Hazard Layer",
+   "url": "https://msc.fema.gov/portal/home",
+   "retrieved_at": "2026-12-02T12:49:51",
+   "note": null
+  },
+  "nri": {
+   "status": "ok",
+   "data": {
+    "tract": "17031081402",
+    "overall_score": 36.41206759183285,
+    "overall_rating": "Relatively Low",
+    "expected_loss_rating": "Relatively Moderate",
+    "resilience_rating": "Relatively High",
+    "hazards": {
+     "Coastal flooding": "Very Low",
+     "Inland flooding": "Very Low",
+     "Hurricane": "Very Low",
+     "Wildfire": "No Rating",
+     "Earthquake": "Very Low",
+     "Tornado": "Relatively High",
+     "Hail": "Relatively Low",
+     "Heat wave": "Relatively High",
+     "Strong wind": "Relatively Low",
+     "Winter weather": "Relatively Moderate",
+     "Landslide": "Very Low",
+     "Lightning": "Very Low",
+     "Drought": "No Rating",
+     "Ice storm": "Very Low",
+     "Cold wave": "Relatively High",
+     "Tsunami": "Insufficient Data",
+     "Volcanic activity": "Not Applicable",
+     "Avalanche": "Not Applicable"
+    }
+   },
+   "source": "FEMA National Risk Index",
+   "url": "https://hazards.fema.gov/nri/",
+   "retrieved_at": "2026-12-02T12:49:52",
+   "note": null
+  },
+  "crime": {
+   "status": "ok",
+   "data": {
+    "agency": "Chicago Police Department",
+    "agency_type": "City",
+    "ori": "ILCPD0000",
+    "violent_crime": {
+     "local": 539.8,
+     "state": 294.9,
+     "us": 363.4
+    },
+    "state_name": "Illinois",
+    "property_crime": {
+     "local": 3489.9,
+     "state": 1766.1,
+     "us": 1766.0
+    },
+    "year": 2024
+   },
+   "source": "FBI Crime Data Explorer",
+   "url": "https://cde.ucr.cjis.gov/",
+   "retrieved_at": "2026-12-02T12:49:54",
+   "note": "Reported offenses per 100,000 residents for the local reporting agency (city/county level, not block level). Rates use resident population, so tourist and commercial centers can appear elevated."
+  },
+  "schools": {
+   "status": "ok",
+   "data": [
+    {
+     "name": "Ogden Elem School",
+     "level": "elementary",
+     "km": 1.6,
+     "address": "24 W Walton St, Chicago",
+     "lat": 41.9002,
+     "lon": -87.6291
+    },
+    {
+     "name": "Intrinsic 2 Charter High School",
+     "level": "high",
+     "km": 1.77,
+     "address": "79 W Monroe St Ste 400, Chicago",
+     "lat": 41.880598,
+     "lon": -87.630555
+    },
+    {
+     "name": "Salazar Elem Bilingual Center",
+     "level": "elementary",
+     "km": 2.01,
+     "address": "160 W Wendell St, Chicago",
+     "lat": 41.9016,
+     "lon": -87.6339
+    },
+    {
+     "name": "Payton College Preparatory HS",
+     "level": "high",
+     "km": 2.1,
+     "address": "1034 N Wells St, Chicago",
+     "lat": 41.9017,
+     "lon": -87.6352
+    },
+    {
+     "name": "Jones College Prep High School",
+     "level": "high",
+     "km": 2.25,
+     "address": "700 S State St, Chicago",
+     "lat": 41.87346,
+     "lon": -87.62794
+    },
+    {
+     "name": "Franklin Elem Fine Arts Center",
+     "level": "elementary",
+     "km": 2.49,
+     "address": "225 W Evergreen Ave, Chicago",
+     "lat": 41.9064,
+     "lon": -87.6361
+    },
+    {
+     "name": "Manierre Elem School",
+     "level": "elementary",
+     "km": 2.86,
+     "address": "1420 N Hudson Ave, Chicago",
+     "lat": 41.908,
+     "lon": -87.6401
+    },
+    {
+     "name": "Skinner Elem School",
+     "level": "elementary",
+     "km": 3.14,
+     "address": "111 S Throop St, Chicago",
+     "lat": 41.9071,
+     "lon": -87.6454
+    },
+    {
+     "name": "LaSalle Elem Language Academy",
+     "level": "elementary",
+     "km": 3.2,
+     "address": "1734 N Orleans St, Chicago",
+     "lat": 41.9138,
+     "lon": -87.6378
+    },
+    {
+     "name": "Newberry Elem Math & Science Acad",
+     "level": "elementary",
+     "km": 3.7,
+     "address": "700 W Willow St, Chicago",
+     "lat": 41.9142,
+     "lon": -87.6462
+    },
+    {
+     "name": "Lincoln Park High School",
+     "level": "high",
+     "km": 4.07,
+     "address": "2001 N Orchard St, Chicago",
+     "lat": 41.9193,
+     "lon": -87.6454
+    },
+    {
+     "name": "Otis Elem School",
+     "level": "elementary",
+     "km": 4.21,
+     "address": "525 N Armour St, Chicago",
+     "lat": 41.8916,
+     "lon": -87.6652
+    },
+    {
+     "name": "Chicago World Language Academy",
+     "level": "combined/other",
+     "km": 4.25,
+     "address": "1340 W Harrison St, Chicago",
+     "lat": 41.8748,
+     "lon": -87.6609
+    },
+    {
+     "name": "Young Magnet High School",
+     "level": "high",
+     "km": 4.32,
+     "address": "211 S Laflin St, Chicago",
+     "lat": 41.8783,
+     "lon": -87.6637
+    },
+    {
+     "name": "Smyth  J Elem School",
+     "level": "elementary",
+     "km": 4.32,
+     "address": "1059 W 13th St, Chicago",
+     "lat": 41.8653,
+     "lon": -87.6535
+    },
+    {
+     "name": "Lincoln Elem School",
+     "level": "elementary",
+     "km": 4.49,
+     "address": "615 W Kemper Pl, Chicago",
+     "lat": 41.9244,
+     "lon": -87.6446
+    },
+    {
+     "name": "National Teachers Elem Academy",
+     "level": "elementary",
+     "km": 4.5,
+     "address": "55 W Cermak Rd, Chicago",
+     "lat": 41.8519,
+     "lon": -87.6288
+    },
+    {
+     "name": "Rudolph Elem Learning Center",
+     "level": "elementary",
+     "km": 4.51,
+     "address": "1628 W Washington Blvd, Chicago",
+     "lat": 41.883818,
+     "lon": -87.667993
+    },
+    {
+     "name": "Wells Community Academy HS",
+     "level": "high",
+     "km": 4.56,
+     "address": "936 N Ashland Ave, Chicago",
+     "lat": 41.8992,
+     "lon": -87.6683
+    },
+    {
+     "name": "Lozano Elem Bilingual & Intl Ctr",
+     "level": "elementary",
+     "km": 4.65,
+     "address": "1501 N Greenview Ave, Chicago",
+     "lat": 41.9091,
+     "lon": -87.6649
+    },
+    {
+     "name": "Graham  R Training Center",
+     "level": "other",
+     "km": 4.69,
+     "address": "2347 S Wabash Ave, Chicago",
+     "lat": 41.8495,
+     "lon": -87.625
+    },
+    {
+     "name": "William Brown Magnet Elem School",
+     "level": "elementary",
+     "km": 4.78,
+     "address": "54 N Hermitage Ave, Chicago",
+     "lat": 41.883,
+     "lon": -87.6711
+    },
+    {
+     "name": "Joseph Jungman Magnet Elem School",
+     "level": "elementary",
+     "km": 4.79,
+     "address": "1746 S Miller St, Chicago",
+     "lat": 41.8586,
+     "lon": -87.6525
+    },
+    {
+     "name": "Haines Elem School",
+     "level": "elementary",
+     "km": 4.85,
+     "address": "247 W 23rd Pl, Chicago",
+     "lat": 41.8498,
+     "lon": -87.6338
+    },
+    {
+     "name": "Walsh Elem School",
+     "level": "elementary",
+     "km": 4.9,
+     "address": "2015 S Peoria St, Chicago",
+     "lat": 41.8547,
+     "lon": -87.6479
+    },
+    {
+     "name": "Talcott Elem School",
+     "level": "elementary",
+     "km": 4.97,
+     "address": "1840 W Ohio St, Chicago",
+     "lat": 41.8928,
+     "lon": -87.6743
+    },
+    {
+     "name": "Mayer Elem School",
+     "level": "elementary",
+     "km": 5.03,
+     "address": "2250 N Clifton Ave, Chicago",
+     "lat": 41.9228,
+     "lon": -87.6574
+    },
+    {
+     "name": "Alcott Elem School",
+     "level": "elementary",
+     "km": 5.04,
+     "address": "2625 N Orchard St, Chicago",
+     "lat": 41.9296,
+     "lon": -87.646
+    },
+    {
+     "name": "Burr Elem School",
+     "level": "elementary",
+     "km": 5.08,
+     "address": "1621 W Wabansia Ave, Chicago",
+     "lat": 41.9121,
+     "lon": -87.6687
+    },
+    {
+     "name": "Pilsen Elem Community Academy",
+     "level": "elementary",
+     "km": 5.35,
+     "address": "1420 W 17th St, Chicago",
+     "lat": 41.8589,
+     "lon": -87.6625
+    },
+    {
+     "name": "Simpson Acad HS for Young Women",
+     "level": "high",
+     "km": 5.36,
+     "address": "1321 S Paulina St, Chicago",
+     "lat": 41.8645,
+     "lon": -87.6685
+    },
+    {
+     "name": "Drake Elem School",
+     "level": "elementary",
+     "km": 5.41,
+     "address": "2710 S Dearborn St, Chicago",
+     "lat": 41.843492,
+     "lon": -87.628695
+    },
+    {
+     "name": "Pritzker Elem School",
+     "level": "elementary",
+     "km": 5.54,
+     "address": "2009 W Schiller St, Chicago",
+     "lat": 41.9066,
+     "lon": -87.6778
+    },
+    {
+     "name": "Ward  J Elem School",
+     "level": "elementary",
+     "km": 5.55,
+     "address": "2701 S Shields Ave, Chicago",
+     "lat": 41.8435,
+     "lon": -87.6351
+    },
+    {
+     "name": "Ruth Bader Ginsburg Elementary",
+     "level": "elementary",
+     "km": 5.65,
+     "address": "1003 N Leavitt St, Chicago",
+     "lat": 41.8997,
+     "lon": -87.6816
+    },
+    {
+     "name": "Dett Elem School",
+     "level": "elementary",
+     "km": 5.65,
+     "address": "2131 W Monroe St, Chicago",
+     "lat": 41.8796,
+     "lon": -87.6808
+    },
+    {
+     "name": "Sheridan Elem Math & Science Acad",
+     "level": "elementary",
+     "km": 5.65,
+     "address": "533 W 27th St, Chicago",
+     "lat": 41.8442,
+     "lon": -87.641
+    },
+    {
+     "name": "Drummond Elem School",
+     "level": "elementary",
+     "km": 5.69,
+     "address": "1845 W Cortland St, Chicago",
+     "lat": 41.9158,
+     "lon": -87.6744
+    },
+    {
+     "name": "Mitchell Elem School",
+     "level": "elementary",
+     "km": 5.7,
+     "address": "2233 W Ohio St, Chicago",
+     "lat": 41.892,
+     "lon": -87.6832
+    },
+    {
+     "name": "IL Center for Rehab & Educ-R",
+     "level": "other",
+     "km": 5.71,
+     "address": "1950 W Roosevelt Rd, Chicago",
+     "lat": 41.8672,
+     "lon": -87.6755
+    },
+    {
+     "name": "Dunbar Vocational Career Acad HS",
+     "level": "high",
+     "km": 5.72,
+     "address": "3000 S King Dr, Chicago",
+     "lat": 41.8396,
+     "lon": -87.6187
+    },
+    {
+     "name": "Cooper Elem Dual Language Academy",
+     "level": "elementary",
+     "km": 5.86,
+     "address": "1624 W 19th St, Chicago",
+     "lat": 41.8562,
+     "lon": -87.6676
+    },
+    {
+     "name": "Harriet Tubman Elem School",
+     "level": "elementary",
+     "km": 5.89,
+     "address": "2851 N Seminary Ave, Chicago",
+     "lat": 41.934,
+     "lon": -87.6557
+    },
+    {
+     "name": "Juarez Community Academy HS",
+     "level": "high",
+     "km": 5.93,
+     "address": "1450 W Cermak Rd, Chicago",
+     "lat": 41.852914,
+     "lon": -87.66456
+    },
+    {
+     "name": "Sabin Elem Magnet School",
+     "level": "elementary",
+     "km": 5.96,
+     "address": "2216 W Hirsch St, Chicago",
+     "lat": 41.9075,
+     "lon": -87.6828
+    },
+    {
+     "name": "Irving Elem School",
+     "level": "elementary",
+     "km": 6.07,
+     "address": "749 S Oakley Blvd, Chicago",
+     "lat": 41.8718,
+     "lon": -87.683
+    },
+    {
+     "name": "Clemente Community Academy HS",
+     "level": "high",
+     "km": 6.07,
+     "address": "1147 N Western Ave, Chicago",
+     "lat": 41.9026,
+     "lon": -87.686
+    },
+    {
+     "name": "De Diego Elem Community Academy",
+     "level": "elementary",
+     "km": 6.11,
+     "address": "1313 N Claremont Ave, Chicago",
+     "lat": 41.9057,
+     "lon": -87.6854
+    },
+    {
+     "name": "John J Pershing Magnet Elementary",
+     "level": "elementary",
+     "km": 6.12,
+     "address": "3200 S Calumet Ave, Chicago",
+     "lat": 41.836,
+     "lon": -87.6185
+    },
+    {
+     "name": "Cook Co Juvenile-Jefferson Alt HS",
+     "level": "high",
+     "km": 6.13,
+     "address": "1100 S Hamilton Ave, Chicago",
+     "lat": 41.8677,
+     "lon": -87.6814
+    },
+    {
+     "name": "Healy Elem School",
+     "level": "elementary",
+     "km": 6.14,
+     "address": "3010 S Parnell Ave, Chicago",
+     "lat": 41.8394,
+     "lon": -87.641
+    },
+    {
+     "name": "IYC Chicago",
+     "level": "other",
+     "km": 6.15,
+     "address": "136 N Western Ave, Chicago",
+     "lat": 41.884126,
+     "lon": -87.687997
+    },
+    {
+     "name": "Nettelhorst Elem School",
+     "level": "elementary",
+     "km": 6.18,
+     "address": "3252 N Broadway St, Chicago",
+     "lat": 41.9416,
+     "lon": -87.645
+    },
+    {
+     "name": "Chopin Elem School",
+     "level": "elementary",
+     "km": 6.2,
+     "address": "2450 W Rice St, Chicago",
+     "lat": 41.8972,
+     "lon": -87.6887
+    },
+    {
+     "name": "Orozco Elem Fine Arts & Sciences",
+     "level": "elementary",
+     "km": 6.21,
+     "address": "1940 W 18th St, Chicago",
+     "lat": 41.858,
+     "lon": -87.6749
+    },
+    {
+     "name": "Prescott Elem School",
+     "level": "elementary",
+     "km": 6.22,
+     "address": "1632 W Wrightwood Ave, Chicago",
+     "lat": 41.92909,
+     "lon": -87.669294
+    },
+    {
+     "name": "Phoenix Military Academy HS",
+     "level": "high",
+     "km": 6.27,
+     "address": "145 S Campbell Ave, Chicago",
+     "lat": 41.8791,
+     "lon": -87.6884
+    },
+    {
+     "name": "Pulaski Intl Sch of Chicago",
+     "level": "other",
+     "km": 6.53,
+     "address": "2230 W McLean Ave, Chicago",
+     "lat": 41.9187,
+     "lon": -87.6838
+    },
+    {
+     "name": "Whittier Elem School",
+     "level": "elementary",
+     "km": 6.67,
+     "address": "1900 W 23rd St, Chicago",
+     "lat": 41.8506,
+     "lon": -87.674
+    },
+    {
+     "name": "Holden Elem School",
+     "level": "elementary",
+     "km": 6.73,
+     "address": "1104 W 31st St, Chicago",
+     "lat": 41.8383,
+     "lon": -87.6543
+    },
+    {
+     "name": "Chicago Military Academy HS",
+     "level": "high",
+     "km": 6.74,
+     "address": "3519 S Giles Ave, Chicago",
+     "lat": 41.8304,
+     "lon": -87.6189
+    },
+    {
+     "name": "Hawthorne Elem Scholastic Academy",
+     "level": "elementary",
+     "km": 6.76,
+     "address": "3319 N Clifton Ave, Chicago",
+     "lat": 41.9425,
+     "lon": -87.6576
+    },
+    {
+     "name": "Burley Elem School",
+     "level": "elementary",
+     "km": 6.97,
+     "address": "1630 W Barry Ave, Chicago",
+     "lat": 41.9381,
+     "lon": -87.6698
+    },
+    {
+     "name": "Armour Elem School",
+     "level": "elementary",
+     "km": 6.98,
+     "address": "950 W 33rd Pl, Chicago",
+     "lat": 41.8341,
+     "lon": -87.65
+    },
+    {
+     "name": "Minnie Minoso Academy",
+     "level": "combined/other",
+     "km": 7.08,
+     "address": "3527 S Wallace St, Chicago",
+     "lat": 41.8304,
+     "lon": -87.6408
+    },
+    {
+     "name": "Cather Elem School",
+     "level": "elementary",
+     "km": 7.09,
+     "address": "2908 W Washington Blvd, Chicago",
+     "lat": 41.883295,
+     "lon": -87.699339
+    },
+    {
+     "name": "Inter-American Elem Magnet School",
+     "level": "elementary",
+     "km": 7.11,
+     "address": "851 W Waveland Ave, Chicago",
+     "lat": 41.9486,
+     "lon": -87.6514
+    },
+    {
+     "name": "Wells Preparatory Elem Academy",
+     "level": "elementary",
+     "km": 7.11,
+     "address": "249 E 37th St, Chicago",
+     "lat": 41.8271,
+     "lon": -87.6198
+    },
+    {
+     "name": "Pickard Elem School",
+     "level": "elementary",
+     "km": 7.13,
+     "address": "2301 W 21st Pl, Chicago",
+     "lat": 41.8528,
+     "lon": -87.6836
+    },
+    {
+     "name": "Moos Elem School",
+     "level": "elementary",
+     "km": 7.23,
+     "address": "1711 N California Ave, Chicago",
+     "lat": 41.913072,
+     "lon": -87.696405
+    },
+    {
+     "name": "Chalmers STEAM Elementary",
+     "level": "elementary",
+     "km": 7.25,
+     "address": "2745 W Roosevelt Rd, Chicago",
+     "lat": 41.8662,
+     "lon": -87.6953
+    },
+    {
+     "name": "Chase Elem School",
+     "level": "elementary",
+     "km": 7.28,
+     "address": "2021 N Point St, Chicago",
+     "lat": 41.9181,
+     "lon": -87.6944
+    },
+    {
+     "name": "Plamondon Elem School",
+     "level": "elementary",
+     "km": 7.32,
+     "address": "2642 W 15th Pl, Chicago",
+     "lat": 41.8604,
+     "lon": -87.6926
+    },
+    {
+     "name": "Jahn Elem School",
+     "level": "elementary",
+     "km": 7.37,
+     "address": "3149 N Wolcott Ave, Chicago",
+     "lat": 41.9392,
+     "lon": -87.6753
+    },
+    {
+     "name": "Phillips Academy High School",
+     "level": "high",
+     "km": 7.41,
+     "address": "244 E Pershing Rd, Chicago",
+     "lat": 41.8244,
+     "lon": -87.6199
+    },
+    {
+     "name": "Goethe Elem School",
+     "level": "elementary",
+     "km": 7.42,
+     "address": "2236 N Rockwell St, Chicago",
+     "lat": 41.9228,
+     "lon": -87.6931
+    },
+    {
+     "name": "Manley Career Academy High School",
+     "level": "high",
+     "km": 7.44,
+     "address": "2935 W Polk St, Chicago",
+     "lat": 41.8708,
+     "lon": -87.7
+    },
+    {
+     "name": "Morton Elem Career Academy",
+     "level": "elementary",
+     "km": 7.49,
+     "address": "431 N Troy St, Chicago",
+     "lat": 41.889545,
+     "lon": -87.704773
+    },
+    {
+     "name": "Jensen Elem Scholastic Academy",
+     "level": "elementary",
+     "km": 7.52,
+     "address": "3030 W Harrison St, Chicago",
+     "lat": 41.8741,
+     "lon": -87.7023
+    },
+    {
+     "name": "Greeley Elem School",
+     "level": "elementary",
+     "km": 7.54,
+     "address": "832 W Sheridan Rd, Chicago",
+     "lat": 41.9531,
+     "lon": -87.6506
+    },
+    {
+     "name": "Beidler Elem School",
+     "level": "elementary",
+     "km": 7.56,
+     "address": "3151 W Walnut St, Chicago",
+     "lat": 41.8852,
+     "lon": -87.7053
+    },
+    {
+     "name": "Yates Elem School",
+     "level": "elementary",
+     "km": 7.56,
+     "address": "1839 N Richmond St, Chicago",
+     "lat": 41.9148,
+     "lon": -87.6998
+    },
+    {
+     "name": "Finkl Elem School",
+     "level": "elementary",
+     "km": 7.57,
+     "address": "2332 S Western Ave, Chicago",
+     "lat": 41.8497,
+     "lon": -87.687
+    },
+    {
+     "name": "Kellman Corporate Community Elem",
+     "level": "elementary",
+     "km": 7.64,
+     "address": "3030 W Arthington St, Chicago",
+     "lat": 41.8703,
+     "lon": -87.7023
+    },
+    {
+     "name": "Hamilton Elem School",
+     "level": "elementary",
+     "km": 7.64,
+     "address": "1650 W Cornelia Ave, Chicago",
+     "lat": 41.9454,
+     "lon": -87.6706
+    },
+    {
+     "name": "Locke A Elem Charter Academy",
+     "level": "elementary",
+     "km": 7.66,
+     "address": "3141 W Jackson Blvd, Chicago",
+     "lat": 41.8771,
+     "lon": -87.705
+    },
+    {
+     "name": "Disney Elem Magnet School",
+     "level": "elementary",
+     "km": 7.8,
+     "address": "4140 N Marine Dr, Chicago",
+     "lat": 41.9568,
+     "lon": -87.6469
+    },
+    {
+     "name": "Marshall Metropolitan High School",
+     "level": "high",
+     "km": 7.81,
+     "address": "3250 W Adams St, Chicago",
+     "lat": 41.8789,
+     "lon": -87.7072
+    },
+    {
+     "name": "Faraday Elem School",
+     "level": "elementary",
+     "km": 7.84,
+     "address": "3250 W Monroe St, Chicago",
+     "lat": 41.8799,
+     "lon": -87.7078
+    },
+    {
+     "name": "Blaine Elem School",
+     "level": "elementary",
+     "km": 7.88,
+     "address": "1420 W Grace St, Chicago",
+     "lat": 41.9509,
+     "lon": -87.665
+    },
+    {
+     "name": "Hammond Elem School",
+     "level": "elementary",
+     "km": 8.01,
+     "address": "2819 W 21st Pl, Chicago",
+     "lat": 41.8526,
+     "lon": -87.6962
+    },
+    {
+     "name": "Johnson STEAM Elementary",
+     "level": "elementary",
+     "km": 8.06,
+     "address": "1420 S Albany Ave, Chicago",
+     "lat": 41.8619,
+     "lon": -87.7035
+    },
+    {
+     "name": "Brentano Elem Math & Science Acad",
+     "level": "elementary",
+     "km": 8.11,
+     "address": "2723 N Fairfield Ave, Chicago",
+     "lat": 41.9311,
+     "lon": -87.6961
+    },
+    {
+     "name": "James Farmer Jr. Elementary",
+     "level": "elementary",
+     "km": 8.11,
+     "address": "4214 S Saint Lawrence Ave, Chicago",
+     "lat": 41.81806,
+     "lon": -87.612147
+    },
+    {
+     "name": "Lowell Elem School",
+     "level": "elementary",
+     "km": 8.14,
+     "address": "3320 W Hirsch St, Chicago",
+     "lat": 41.9067,
+     "lon": -87.7104
+    },
+    {
+     "name": "Audubon Elem School",
+     "level": "elementary",
+     "km": 8.23,
+     "address": "3500 N Hoyne Ave, Chicago",
+     "lat": 41.9454,
+     "lon": -87.6816
+    },
+    {
+     "name": "Brennemann Elem School",
+     "level": "elementary",
+     "km": 8.23,
+     "address": "4251 N Clarendon Ave, Chicago",
+     "lat": 41.9602,
+     "lon": -87.6494
+    },
+    {
+     "name": "Greene N Elem School",
+     "level": "elementary",
+     "km": 8.28,
+     "address": "3525 S Honore St, Chicago",
+     "lat": 41.8297,
+     "lon": -87.6712
+    },
+    {
+     "name": "Robinson Elem School",
+     "level": "elementary",
+     "km": 8.3,
+     "address": "4225 S Lake Park Ave, Chicago",
+     "lat": 41.8172,
+     "lon": -87.5986
+    },
+    {
+     "name": "Telpochcalli Elem School",
+     "level": "elementary",
+     "km": 8.33,
+     "address": "2832 W 24th Blvd, Chicago",
+     "lat": 41.849,
+     "lon": -87.697608
+    },
+    {
+     "name": "Darwin Elem School",
+     "level": "elementary",
+     "km": 8.34,
+     "address": "3116 W Belden Ave, Chicago",
+     "lat": 41.9235,
+     "lon": -87.7051
+    },
+    {
+     "name": "Raby High School",
+     "level": "high",
+     "km": 8.39,
+     "address": "3545 W Fulton Blvd, Chicago",
+     "lat": 41.8858,
+     "lon": -87.7154
+    },
+    {
+     "name": "Maria Saucedo Magnet Academy",
+     "level": "combined/other",
+     "km": 8.4,
+     "address": "2850 W 24th Blvd, Chicago",
+     "lat": 41.8486,
+     "lon": -87.6983
+    },
+    {
+     "name": "Lake View High School",
+     "level": "high",
+     "km": 8.47,
+     "address": "4015 N Ashland Ave, Chicago",
+     "lat": 41.9555,
+     "lon": -87.6686
+    },
+    {
+     "name": "Hendricks Elem Community Academy",
+     "level": "elementary",
+     "km": 8.5,
+     "address": "4316 S Princeton Ave, Chicago",
+     "lat": 41.8159,
+     "lon": -87.6339
+    },
+    {
+     "name": "Mollison Elem School",
+     "level": "elementary",
+     "km": 8.5,
+     "address": "4415 S Dr Martin L King Jr Dr, Chicago",
+     "lat": 41.814543,
+     "lon": -87.615986
+    },
+    {
+     "name": "Stowe Elem School",
+     "level": "elementary",
+     "km": 8.52,
+     "address": "3444 W Wabansia Ave, Chicago",
+     "lat": 41.9126,
+     "lon": -87.7131
+    },
+    {
+     "name": "Spry Elem Community School",
+     "level": "elementary",
+     "km": 8.56,
+     "address": "2400 S Marshall Blvd, Chicago",
+     "lat": 41.847637,
+     "lon": -87.699794
+    },
+    {
+     "name": "Woodson South Elem School",
+     "level": "elementary",
+     "km": 8.57,
+     "address": "4414 S Evans Ave, Chicago",
+     "lat": 41.814,
+     "lon": -87.6087
+    },
+    {
+     "name": "Everett Elem School",
+     "level": "elementary",
+     "km": 8.6,
+     "address": "3419 S Bell Ave, Chicago",
+     "lat": 41.8317,
+     "lon": -87.6811
+    },
+    {
+     "name": "Ericson Elem Scholastic Academy",
+     "level": "elementary",
+     "km": 8.61,
+     "address": "3600 W 5th Ave, Chicago",
+     "lat": 41.8759,
+     "lon": -87.7163
+    },
+    {
+     "name": "King College Prep High School",
+     "level": "high",
+     "km": 8.62,
+     "address": "4445 S Drexel Blvd, Chicago",
+     "lat": 41.8139,
+     "lon": -87.6029
+    },
+    {
+     "name": "Ward  L Elem School",
+     "level": "elementary",
+     "km": 8.68,
+     "address": "646 N Lawndale Ave, Chicago",
+     "lat": 41.8933,
+     "lon": -87.7191
+    },
+    {
+     "name": "Cook Co Juvenile Det -York Alt HS",
+     "level": "high",
+     "km": 8.71,
+     "address": "2700 S California Ave, Chicago",
+     "lat": 41.842679,
+     "lon": -87.697088
+    },
+    {
+     "name": "Kanoon Elem Magnet School",
+     "level": "elementary",
+     "km": 8.71,
+     "address": "2233 S Kedzie Ave, Chicago",
+     "lat": 41.8505,
+     "lon": -87.7044
+    },
+    {
+     "name": "Cameron Elem School",
+     "level": "elementary",
+     "km": 8.72,
+     "address": "1234 N Monticello Ave, Chicago",
+     "lat": 41.904256,
+     "lon": -87.718108
+    },
+    {
+     "name": "Lane Technical High School",
+     "level": "high",
+     "km": 8.75,
+     "address": "2501 W Addison St, Chicago",
+     "lat": 41.9454,
+     "lon": -87.6906
+    },
+    {
+     "name": "Lawndale Elem Community Academy",
+     "level": "elementary",
+     "km": 8.76,
+     "address": "3500 W Douglas Blvd, Chicago",
+     "lat": 41.8633,
+     "lon": -87.7134
+    },
+    {
+     "name": "Bell Elem School",
+     "level": "elementary",
+     "km": 8.84,
+     "address": "3730 N Oakley Ave, Chicago",
+     "lat": 41.9495,
+     "lon": -87.6866
+    },
+    {
+     "name": "Gregory Math & Sci Elem Academy",
+     "level": "elementary",
+     "km": 8.94,
+     "address": "3715 W Polk St, Chicago",
+     "lat": 41.8705,
+     "lon": -87.7187
+    },
+    {
+     "name": "Courtenay Elem Language Arts Ctr",
+     "level": "elementary",
+     "km": 8.94,
+     "address": "4420 N Beacon St, Chicago",
+     "lat": 41.9623,
+     "lon": -87.6641
+    },
+    {
+     "name": "Ariel Elem Community Academy",
+     "level": "elementary",
+     "km": 8.97,
+     "address": "1119 E 46th St, Chicago",
+     "lat": 41.811188,
+     "lon": -87.598128
+    },
+    {
+     "name": "Graham  A Elem School",
+     "level": "elementary",
+     "km": 8.99,
+     "address": "4436 S Union Ave, Chicago",
+     "lat": 41.8131,
+     "lon": -87.6436
+    },
+    {
+     "name": "Funston Elem School",
+     "level": "elementary",
+     "km": 9.02,
+     "address": "2010 N Central Park Ave, Chicago",
+     "lat": 41.917794,
+     "lon": -87.717105
+    },
+    {
+     "name": "Farragut Career Academy HS",
+     "level": "high",
+     "km": 9.04,
+     "address": "2345 S Christiana Ave, Chicago",
+     "lat": 41.849562,
+     "lon": -87.708282
+    },
+    {
+     "name": "Linne Elem School",
+     "level": "elementary",
+     "km": 9.12,
+     "address": "3221 N Sacramento Ave, Chicago",
+     "lat": 41.940248,
+     "lon": -87.702373
+    },
+    {
+     "name": "Ravenswood Elem School",
+     "level": "elementary",
+     "km": 9.12,
+     "address": "4332 N Paulina St, Chicago",
+     "lat": 41.9611,
+     "lon": -87.6714
+    },
+    {
+     "name": "Avondale - Logandale Elem Sch",
+     "level": "elementary",
+     "km": 9.13,
+     "address": "3212 W George St, Chicago",
+     "lat": 41.9343,
+     "lon": -87.708
+    },
+    {
+     "name": "Dvorak Technology Acad Elem Sch",
+     "level": "elementary",
+     "km": 9.14,
+     "address": "3615 W 16th St, Chicago",
+     "lat": 41.8585,
+     "lon": -87.7158
+    },
+    {
+     "name": "Crown Elem Comm Acd Fine Arts Ctr",
+     "level": "elementary",
+     "km": 9.2,
+     "address": "2128 S Saint Louis Ave, Chicago",
+     "lat": 41.852537,
+     "lon": -87.712786
+    },
+    {
+     "name": "Herzl Elem School",
+     "level": "elementary",
+     "km": 9.2,
+     "address": "3711 W Douglas Blvd, Chicago",
+     "lat": 41.861834,
+     "lon": -87.71837
+    },
+    {
+     "name": "Coonley Elem School",
+     "level": "elementary",
+     "km": 9.21,
+     "address": "4046 N Leavitt St, Chicago",
+     "lat": 41.9555,
+     "lon": -87.684
+    },
+    {
+     "name": "Melody Elem School",
+     "level": "elementary",
+     "km": 9.23,
+     "address": "3937 W Wilcox St, Chicago",
+     "lat": 41.8783,
+     "lon": -87.7245
+    },
+    {
+     "name": "Beethoven Elem School",
+     "level": "elementary",
+     "km": 9.25,
+     "address": "25 W 47th St, Chicago",
+     "lat": 41.8083,
+     "lon": -87.6272
+    },
+    {
+     "name": "Madero Middle School",
+     "level": "middle",
+     "km": 9.32,
+     "address": "3202 W 28th St, Chicago",
+     "lat": 41.8416,
+     "lon": -87.7053
+    },
+    {
+     "name": "McCormick Elem School",
+     "level": "elementary",
+     "km": 9.38,
+     "address": "2712 S Sawyer Ave, Chicago",
+     "lat": 41.842,
+     "lon": -87.7065
+    },
+    {
+     "name": "Marine Leadership Academy - Ames",
+     "level": "combined/other",
+     "km": 9.38,
+     "address": "1920 N Hamlin Ave, Chicago",
+     "lat": 41.915984,
+     "lon": -87.722478
+    },
+    {
+     "name": "Horizon Science Acad-McKinley Pk",
+     "level": "other",
+     "km": 9.45,
+     "address": "2245 W Pershing Rd, Chicago",
+     "lat": 41.822594,
+     "lon": -87.682103
+    },
+    {
+     "name": "Burroughs Elem School",
+     "level": "elementary",
+     "km": 9.48,
+     "address": "3542 S Washtenaw Ave, Chicago",
+     "lat": 41.8288,
+     "lon": -87.6926
+    },
+    {
+     "name": "McCutcheon Elem School",
+     "level": "elementary",
+     "km": 9.52,
+     "address": "4865 N Sheridan Rd, Chicago",
+     "lat": 41.9712,
+     "lon": -87.6544
+    },
+    {
+     "name": "Bronzeville Academy Charter Sch",
+     "level": "combined/other",
+     "km": 9.55,
+     "address": "4930 S Cottage Grove Ave, Chicago",
+     "lat": 41.8052,
+     "lon": -87.606919
+    },
+    {
+     "name": "Tilden Career Communty Academy HS",
+     "level": "high",
+     "km": 9.57,
+     "address": "4747 S Union Ave, Chicago",
+     "lat": 41.8075,
+     "lon": -87.6425
+    },
+    {
+     "name": "Mozart Elem School",
+     "level": "elementary",
+     "km": 9.58,
+     "address": "2200 N Hamlin Ave, Chicago",
+     "lat": 41.9214,
+     "lon": -87.7226
+    },
+    {
+     "name": "Penn Elem School",
+     "level": "elementary",
+     "km": 9.62,
+     "address": "1616 S Avers Ave, Chicago",
+     "lat": 41.858396,
+     "lon": -87.721933
+    },
+    {
+     "name": "Tilton Elem School",
+     "level": "elementary",
+     "km": 9.64,
+     "address": "223 N Keeler Ave, Chicago",
+     "lat": 41.8839,
+     "lon": -87.7304
+    },
+    {
+     "name": "Webster Elem School",
+     "level": "elementary",
+     "km": 9.64,
+     "address": "4055 W Arthington St, Chicago",
+     "lat": 41.8698,
+     "lon": -87.7272
+    },
+    {
+     "name": "Reavis Elem Math & Sci Spec Schl",
+     "level": "elementary",
+     "km": 9.65,
+     "address": "834 E 50th St, Chicago",
+     "lat": 41.8044,
+     "lon": -87.6054
+    },
+    {
+     "name": "Cardenas Elem School",
+     "level": "elementary",
+     "km": 9.65,
+     "address": "2345 S Millard Ave, Chicago",
+     "lat": 41.8482,
+     "lon": -87.7157
+    },
+    {
+     "name": "Logan Square Elementary",
+     "level": "elementary",
+     "km": 9.66,
+     "address": "3651 W Schubert Ave, Chicago",
+     "lat": 41.9294,
+     "lon": -87.719
+    },
+    {
+     "name": "Nobel Elem School",
+     "level": "elementary",
+     "km": 9.69,
+     "address": "4127 W Hirsch St, Chicago",
+     "lat": 41.9058,
+     "lon": -87.7297
+    },
+    {
+     "name": "Shoesmith Elem School",
+     "level": "elementary",
+     "km": 9.72,
+     "address": "1330 E 50th St, Chicago",
+     "lat": 41.8048,
+     "lon": -87.5943
+    },
+    {
+     "name": "Piccolo Elem Specialty School",
+     "level": "elementary",
+     "km": 9.79,
+     "address": "1040 N Keeler Ave, Chicago",
+     "lat": 41.9003,
+     "lon": -87.7319
+    },
+    {
+     "name": "West Park Elem Academy",
+     "level": "elementary",
+     "km": 9.91,
+     "address": "1425 N Tripp Ave, Chicago",
+     "lat": 41.9069,
+     "lon": -87.7321
+    },
+    {
+     "name": "Kenwood Academy High School",
+     "level": "high",
+     "km": 9.95,
+     "address": "5015 S Blackstone Ave, Chicago",
+     "lat": 41.803407,
+     "lon": -87.589655
+    }
+   ],
+   "source": "NCES EDGE public school locations (2024-25)",
+   "url": "https://nces.ed.gov/programs/edge/",
+   "retrieved_at": "2026-12-02T12:49:55",
+   "note": "Nearest public schools by distance; attendance zones and quality ratings are not included (production: licensed school-ratings data). Level inferred from school name."
+  },
+  "amenities": {
+   "status": "unavailable",
+   "data": null,
+   "source": "osm_v2",
+   "url": "",
+   "retrieved_at": "2026-12-02T13:02:11",
+   "note": "RemoteProtocolError: Server disconnected without sending a response."
+  },
+  "environment": {
+   "status": "unavailable",
+   "data": null,
+   "source": "osm_v2",
+   "url": "",
+   "retrieved_at": "2026-12-02T13:04:39",
+   "note": "ReadTimeout: The read operation timed out"
+  },
+  "housing": {
+   "status": "ok",
+   "data": {
+    "median_home_value": 636300.0,
+    "median_gross_rent": 2966.0,
+    "owner_occupied_pct": 30.3,
+    "median_year_built": 2002.0,
+    "release": "ACS 2024 5-year",
+    "geography": "census tract"
+   },
+   "source": "US Census ACS 5-year (via Census Reporter)",
+   "url": "https://censusreporter.org/",
+   "retrieved_at": "2026-12-02T13:04:40",
+   "note": null
+  }
+ },
+ "sections": {
+  "hazards": {
+   "score": 58,
+   "reasons": [
+    "Tornado: Relatively High (FEMA National Risk Index)",
+    "Heat wave: Relatively High (FEMA National Risk Index)",
+    "Cold wave: Relatively High (FEMA National Risk Index)",
+    "FEMA flood zone X: minimal flood hazard"
+   ],
+   "label": "Natural hazards & flood"
+  },
+  "safety": {
+   "score": 33,
+   "reasons": [
+    "Violent crime: 540 per 100k (1.8x the Illinois rate; US 363)",
+    "Property crime: 3,490 per 100k (2.0x the Illinois rate; US 1,766)",
+    "Reporting agency: Chicago Police Department (2024); city/county level, not block level"
+   ],
+   "label": "Reported crime"
+  },
+  "schools": {
+   "score": 84,
+   "reasons": [
+    "Nearest elementary: Ogden Elem School (1.6 km)",
+    "Nearest middle: Madero Middle School (9.3 km)",
+    "Nearest high: Intrinsic 2 Charter High School (1.8 km)",
+    "Distance only - assigned schools and bus service depend on district attendance zones"
+   ],
+   "label": "School access"
+  },
+  "convenience": {
+   "score": null,
+   "reasons": [
+    "Amenity data unavailable"
+   ],
+   "label": "Everyday convenience"
+  },
+  "quiet": {
+   "score": null,
+   "reasons": [
+    "Environment data unavailable"
+   ],
+   "label": "Noise & environment"
+  }
+ },
+ "default_weights": {
+  "hazards": 3,
+  "safety": 3,
+  "schools": 2,
+  "convenience": 2,
+  "quiet": 2
+ },
+ "fit": 55,
+ "implications": [
+  {
+   "severity": "medium",
+   "title": "Severe wind/tornado",
+   "detail": "Check roof-to-wall connections and whether there is a safe room or basement.",
+   "source": "FEMA NRI"
+  },
+  {
+   "severity": "low",
+   "title": "Extreme heat",
+   "detail": "Confirm HVAC age and capacity; budget for cooling costs.",
+   "source": "FEMA NRI"
+  },
+  {
+   "severity": "low",
+   "title": "Winter weather",
+   "detail": "Inspect insulation, pipes, and for ice-dam history.",
+   "source": "FEMA NRI"
+  },
+  {
+   "severity": "medium",
+   "title": "Higher reported crime than state average",
+   "detail": "Reported rates are city/county-wide. Review local police incident maps for the specific blocks and ask about building security.",
+   "source": "FBI CDE"
+  }
+ ],
+ "model": "gemini-flash-lite-latest",
+ "brief": {
+  "what_to_know": [
+   "The property is located in FEMA flood zone X, designated as an area of minimal flood hazard with no Special Flood Hazard Area (SFHA) present [FEMA flood map].",
+   "The FEMA Risk Index rates the overall natural hazard risk as relatively low, with relatively high ratings for tornado, heat wave, and cold wave hazards, and a relatively moderate rating for winter weather [FEMA Risk Index].",
+   "Reported crime figures from the Chicago Police Department show city-wide rates of 539.8 for violent crime and 3489.9 for property crime per 100,000 residents [FBI crime data].",
+   "Nearby educational facilities include Ogden Elem School at 1.6 km and Intrinsic 2 Charter High School at 1.77 km [NCES schools].",
+   "Housing context data for the census tract reports a median home value of $636,300, a median gross rent of $2,966, an owner-occupied percentage of 30.3%, and a median year built of 2002 [Census ACS]."
+  ],
+  "questions": [
+   "What specific building materials and window specifications are used to withstand severe wind and tornado events?",
+   "How does the building's heating and cooling system perform during extreme cold waves and heat waves?",
+   "What are the historical winter weather maintenance and snow removal procedures for the property and surrounding access points?",
+   "What specific insurance endorsements or coverage adjustments are recommended for properties in this specific census tract and hazard profile?",
+   "Are there any special assessments or association rules regarding building envelope resilience against severe weather?"
+  ]
+ },
+ "elapsed_s": 892.5
+}
