@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import math
 
+from app.property.units import fmt_dist
+
 RATING_PTS = {"Very Low": 0, "Relatively Low": 1, "Relatively Moderate": 2, "Relatively High": 3, "Very High": 4}
 SECTIONS = {
     "hazards": "Natural hazards & flood",
@@ -100,10 +102,10 @@ def schools(rows: list[dict] | None) -> dict:
         if best:
             s = tiered(best["km"], 1.5, 8.0, 12.0) - (0 if cands else 5)
             scores.append(max(0, s))
-            reasons.append(f"Nearest {level}: {best['name'].title()} ({best['km']:.1f} km)")
+            reasons.append(f"Nearest {level}: {best['name'].title()} ({fmt_dist(best['km'])})")
         else:
             scores.append(30)
-            reasons.append(f"No {level} school identified within 10 km (level is inferred from names; check with the district)")
+            reasons.append(f"No {level} school identified within {fmt_dist(10)} (level is inferred from names; check with the district)")
     reasons.append("Distance only - assigned schools and bus service depend on district attendance zones")
     return {"score": _clamp(sum(scores) / 3), "reasons": reasons}
 
@@ -127,22 +129,22 @@ def convenience(am: dict | None) -> dict:
         total += w * tiered(km, walk, drive, d.get("radius_km"))
         if km is not None:
             how = "walkable" if km <= walk else "short drive" if km <= drive else "longer drive"
-            reasons.append(f"{label}: {km:.1f} km, {how} ({d['count']} within {d['radius_km']:g} km)")
+            reasons.append(f"{label}: {fmt_dist(km)}, {how} ({d['count']} within {fmt_dist(d['radius_km'])})")
         else:
-            reasons.append(f"{label}: none found within {d.get('radius_km', 0):g} km (may be unmapped)")
+            reasons.append(f"{label}: none found within {fmt_dist(d.get('radius_km'))} (may be unmapped)")
     t = (am.get("transit") or {}).get("nearest_km")
     total += TRANSIT_WEIGHT * (100 if t is not None and t <= 0.4 else 75 if t is not None else 45)
-    reasons.append(f"Transit stop: {t:.1f} km" if t is not None else "Car-dependent: no transit stop within 1 km")
+    reasons.append(f"Transit stop: {fmt_dist(t)}" if t is not None else f"Car-dependent: no transit stop within {fmt_dist(1)}")
     return {"score": _clamp(total), "reasons": reasons}
 
 
-ENV_PENALTY = {  # category: [(within_km, penalty, phrase)]
-    "major road": [(0.15, 35, "highway/major road within 150 m (noise, air quality)"), (0.6, 15, "major road within 600 m")],
-    "railway": [(0.2, 25, "rail line within 200 m (noise/vibration)"), (0.6, 10, "rail line within 600 m")],
-    "airport": [(3, 30, "airport within 3 km (possible flight-path noise)"), (6, 12, "airport within 6 km")],
-    "industrial area": [(0.5, 15, "industrial land use within 500 m")],
-    "landfill": [(2, 20, "landfill within 2 km")],
-    "power plant": [(2, 15, "power plant within 2 km")],
+ENV_PENALTY = {  # category: [(within_km, penalty, phrase)]; {d} = within_km shown in US units
+    "major road": [(0.15, 35, "highway/major road within {d} (noise, air quality)"), (0.6, 15, "major road within {d}")],
+    "railway": [(0.2, 25, "rail line within {d} (noise/vibration)"), (0.6, 10, "rail line within {d}")],
+    "airport": [(3, 30, "airport within {d} (possible flight-path noise)"), (6, 12, "airport within {d}")],
+    "industrial area": [(0.5, 15, "industrial land use within {d}")],
+    "landfill": [(2, 20, "landfill within {d}")],
+    "power plant": [(2, 15, "power plant within {d}")],
 }
 
 
@@ -157,7 +159,8 @@ def quiet(env: dict | None) -> dict:
         for within, pen, phrase in rules:
             if km <= within:
                 s -= pen
-                reasons.append(f"{phrase[0].upper() + phrase[1:]} ({km:.1f} km)")
+                phrase = phrase.format(d=fmt_dist(within))
+                reasons.append(f"{phrase[0].upper() + phrase[1:]} ({fmt_dist(km)})")
                 break
     if not reasons:
         reasons.append("No major noise or industrial sources detected nearby")
@@ -207,7 +210,7 @@ def implications(flood, nri, crime, env, housing) -> list[dict]:
             "Reported rates are city/county-wide. Review local police incident maps for the specific blocks and ask about building security.", "FBI CDE")
     a = (env or {}).get("airport", {}).get("nearest_km")
     if a is not None and a <= 6:
-        add("low", "Airport nearby", f"An airport is {a:.1f} km away; check the airport's published noise contours and flight paths.", "OpenStreetMap")
+        add("low", "Airport nearby", f"An airport is {fmt_dist(a)} away; check the airport's published noise contours and flight paths.", "OpenStreetMap")
     r = (env or {}).get("major road", {}).get("nearest_km")
     if r is not None and r <= 0.15:
         add("low", "Next to a major road", "Visit at rush hour to judge noise; consider air filtration.", "OpenStreetMap")

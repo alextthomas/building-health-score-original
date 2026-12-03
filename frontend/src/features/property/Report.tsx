@@ -12,7 +12,7 @@ import {
   Accordion, AccordionItem, Badge, Button, Card, CardHeader, Dialog, DialogContent, Skeleton, Slider, StatusBadge,
   Tabs, TabsContent, TabsList, TabsTrigger, Term, Tip, ToggleGroup, ToggleItem,
 } from "@/components/ui";
-import { cn, km, money, scoreBand, splitAddress, titleCase } from "@/lib/utils";
+import { cn, dist, money, scoreBand, splitAddress, titleCase } from "@/lib/utils";
 import {
   CAT, CATS, FALLBACK_TIERS, PERSONAS, PRIORITY, RATING_BAND, RATING_LEVEL, SECTIONS, TIER, fitScore, tierOf, verdict,
   type Cat, type SectionKey, type Thresholds, type Weights,
@@ -146,7 +146,7 @@ function ThingsToKnow({ r }: { r: any }) {
   const am = ok(r, "amenities");
   if (am?.grocery?.nearest_km != null) {
     const g = am.grocery.nearest_km;
-    items.push({ good: g <= 5, text: `Grocery ${g.toFixed(1)} km away (${g <= 1 ? "walkable" : g <= 5 ? "short drive" : "longer drive"})` });
+    items.push({ good: g <= 5, text: `Grocery ${dist(g)} away (${g <= 1 ? "walkable" : g <= 5 ? "short drive" : "longer drive"})` });
   }
   for (const s of SECTIONS) if ((r.sections[s.key]?.score ?? 0) >= 90 && items.length < 5) items.push({ good: true, text: `Strong ${s.label.toLowerCase()}` });
   return (
@@ -374,7 +374,7 @@ function Neighborhood({ r, thresholds }: { r: any; thresholds: Thresholds }) {
                   <span className="grid size-9 shrink-0 place-items-center rounded-full text-white" style={{ background: c.color }}><c.icon className="size-4" aria-hidden /></span>
                   <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{p.name}</span><span className="text-xs text-ink-3">{c.label}</span></span>
                   <span className="text-right">
-                    <span className="block text-sm font-semibold tabular-nums">{km(p.km)}</span>
+                    <span className="block text-sm font-semibold tabular-nums">{dist(p.km)}</span>
                     {p.tier && <span className="text-xs font-semibold" style={{ color: TIER[p.tier].hex }}>{TIER[p.tier].label}</span>}
                   </span>
                 </button>
@@ -386,7 +386,7 @@ function Neighborhood({ r, thresholds }: { r: any; thresholds: Thresholds }) {
       </Card>
 
       <Card>
-        <CardHeader icon={<ListChecks className="size-5" />} title="How far are your everyday errands?" subtitle={transit != null ? `Nearest transit stop: ${km(transit)}` : "Car-dependent: no transit stop within 1 km"} />
+        <CardHeader icon={<ListChecks className="size-5" />} title="How far are your everyday errands?" subtitle={transit != null ? `Nearest transit stop: ${dist(transit)}` : `Car-dependent: no transit stop within ${dist(1)}`} />
         <div className="px-6 pb-6"><ErrandStrip rows={errands} thresholds={thresholds} /></div>
       </Card>
 
@@ -397,8 +397,8 @@ function Neighborhood({ r, thresholds }: { r: any; thresholds: Thresholds }) {
             {Object.entries(env as Record<string, any>).map(([k, v]) => (
               <div key={k} className={cn("rounded-2xl p-4", v.nearest_km != null ? "bg-amber-50" : "bg-sand-50")}>
                 <div className="text-sm capitalize text-ink-3">{k}</div>
-                <div className="mt-1 text-lg font-bold">{v.nearest_km != null ? km(v.nearest_km) : "None nearby"}</div>
-                <div className="text-xs text-ink-3">searched {v.radius_km} km</div>
+                <div className="mt-1 text-lg font-bold">{v.nearest_km != null ? dist(v.nearest_km) : "None nearby"}</div>
+                <div className="text-xs text-ink-3">searched {dist(v.radius_km)}</div>
               </div>
             ))}
           </div>
@@ -438,8 +438,8 @@ function Schools({ r, thresholds }: { r: any; thresholds: Thresholds }) {
               <div key={lv} className="flex items-center gap-4 rounded-2xl bg-sand-50 p-4">
                 <span className="grid size-11 place-items-center rounded-xl text-white" style={{ background: CAT.schools.color }}><GraduationCap className="size-5" aria-hidden /></span>
                 <div className="min-w-0 flex-1"><div className="text-xs font-semibold uppercase tracking-wide text-ink-3">{lv}</div>
-                  <div className="truncate font-semibold">{s ? titleCase(s.name) : "None identified within 10 km"}</div></div>
-                {s && <div className="text-right"><div className="font-bold tabular-nums">{km(s.km)}</div>{t && <div className="text-xs font-semibold" style={{ color: TIER[t].hex }}>{TIER[t].label}</div>}</div>}
+                  <div className="truncate font-semibold">{s ? titleCase(s.name) : `None identified within ${dist(10)}`}</div></div>
+                {s && <div className="text-right"><div className="font-bold tabular-nums">{dist(s.km)}</div>{t && <div className="text-xs font-semibold" style={{ color: TIER[t].hex }}>{TIER[t].label}</div>}</div>}
               </div>
             );
           })}
@@ -448,13 +448,13 @@ function Schools({ r, thresholds }: { r: any; thresholds: Thresholds }) {
         </div>
       </Card>
       <Card>
-        <CardHeader title="All nearby public schools" subtitle={`${sch.length} within 10 km`} />
+        <CardHeader title="All nearby public schools" subtitle={`${sch.length} within ${dist(10)}`} />
         <div className="max-h-[440px] overflow-y-auto px-6 pb-6">
           <table className="w-full text-[15px]">
             <thead className="sticky top-0 bg-white text-left text-xs uppercase tracking-wide text-ink-3"><tr><th className="py-2">School</th><th>Level*</th><th className="text-right">Distance</th></tr></thead>
             <tbody>{sch.map((s: any) => (
               <tr key={s.name + s.km} className="border-t border-sand-100"><td className="py-2.5 pr-2">{titleCase(s.name)}</td>
-                <td><Badge className="capitalize">{s.level}</Badge></td><td className="text-right tabular-nums">{km(s.km)}</td></tr>
+                <td><Badge className="capitalize">{s.level}</Badge></td><td className="text-right tabular-nums">{dist(s.km)}</td></tr>
             ))}</tbody>
           </table>
           <p className="mt-2 text-xs text-ink-3">*Level is inferred from the school's name.</p>

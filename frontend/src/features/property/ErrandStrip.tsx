@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { dist, KM_PER_MI } from "@/lib/utils";
 import { CAT, TIER, tierOf, type Cat, type Thresholds } from "./model";
 
 /* "How far are your everyday errands?" - one row per category on a shared sqrt distance axis.
@@ -6,8 +7,8 @@ import { CAT, TIER, tierOf, type Cat, type Thresholds } from "./model";
    Dataviz rules: dot marks >= 8px, recessive axis, legend present, direct labels, hover tooltip, table-equivalent text. */
 export type ErrandRow = { cat: Cat; km: number | null; name: string | null; count: number; radius: number };
 
-const MAX = 12;
-const TICKS = [0, 0.5, 1, 2, 5, 10];
+const MAX = 12; // km (axis end, ~7.5 mi)
+const TICKS_MI = [0, 0.25, 0.5, 1, 3, 6]; // labelled in miles, positioned in km
 
 export function ErrandStrip({ rows, thresholds, onPick }: { rows: ErrandRow[]; thresholds: Thresholds; onPick?: (cat: Cat) => void }) {
   const [hover, setHover] = useState<number | null>(null);
@@ -26,10 +27,10 @@ export function ErrandStrip({ rows, thresholds, onPick }: { rows: ErrandRow[]; t
       </div>
       <div className="relative overflow-x-auto">
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[560px]" role="img" aria-label="Distance to the nearest place in each errand category">
-          {TICKS.map((t) => (
+          {TICKS_MI.map((t) => (
             <g key={t}>
-              <line x1={x(t)} x2={x(t)} y1={top - 6} y2={H - 8} stroke="#e1e0d9" strokeWidth={1} />
-              <text x={x(t)} y={top - 12} textAnchor="middle" fontSize={11} fill="#6b645c" style={{ fontVariantNumeric: "tabular-nums" }}>{t} km</text>
+              <line x1={x(t * KM_PER_MI)} x2={x(t * KM_PER_MI)} y1={top - 6} y2={H - 8} stroke="#e1e0d9" strokeWidth={1} />
+              <text x={x(t * KM_PER_MI)} y={top - 12} textAnchor="middle" fontSize={11} fill="#6b645c" style={{ fontVariantNumeric: "tabular-nums" }}>{t} mi</text>
             </g>
           ))}
           {rows.map((r, i) => {
@@ -52,11 +53,11 @@ export function ErrandStrip({ rows, thresholds, onPick }: { rows: ErrandRow[]; t
                   <>
                     <circle cx={x(r.km)} cy={y} r={hover === i ? 9 : 7.5} fill={c.color} stroke="#fff" strokeWidth={2.5} />
                     <text x={Math.min(x(r.km) + 14, W - 4)} y={y - 11} fontSize={12} fill="#44403c" textAnchor={x(r.km) > W - 170 ? "end" : "start"}>
-                      {r.km.toFixed(1)} km · {tier ? TIER[tier].label.toLowerCase() : ""}
+                      {dist(r.km)} · {tier ? TIER[tier].label.toLowerCase() : ""}
                     </text>
                   </>
                 ) : (
-                  <text x={x(MAX) - 4} y={y + 4} fontSize={12} fill="#6b645c" textAnchor="end">none found within {r.radius} km</text>
+                  <text x={x(MAX) - 4} y={y + 4} fontSize={12} fill="#6b645c" textAnchor="end">none found within {dist(r.radius)}</text>
                 )}
               </g>
             );
@@ -65,7 +66,7 @@ export function ErrandStrip({ rows, thresholds, onPick }: { rows: ErrandRow[]; t
         {hover != null && rows[hover] && (
           <div className="pointer-events-none absolute right-2 top-0 rounded-xl bg-ink px-3 py-2 text-sm text-white shadow-lift">
             <b>{CAT[rows[hover].cat].label}</b>: {rows[hover].name || "none found"}
-            {rows[hover].km != null && <> · {rows[hover].km!.toFixed(1)} km</>} · {rows[hover].count} within {rows[hover].radius} km
+            {rows[hover].km != null && <> · {dist(rows[hover].km)}</>} · {rows[hover].count} within {dist(rows[hover].radius)}
           </div>
         )}
       </div>

@@ -302,10 +302,10 @@ def property_recent():
 
 @app.get("/api/property/{pid}")
 def property_result(pid: str):
-    p = prop.result_path(_pid(pid))
-    if not p.exists():
+    pid = _pid(pid)
+    if not prop.result_path(pid).exists():
         raise HTTPException(404, "not analyzed yet")
-    return json.loads(p.read_text(encoding="utf-8"))
+    return prop.load(pid)
 
 
 @app.get("/api/property/{pid}/analyze")

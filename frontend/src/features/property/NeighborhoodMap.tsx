@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import L from "leaflet";
 import { Circle, MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import { Home } from "lucide-react";
+import { dist } from "@/lib/utils";
 import { CAT, TIER, type Cat, type Tier } from "./model";
 
 export type Place = { id: string; cat: Cat; name: string; km: number; lat: number; lon: number; tier: Tier | null };
@@ -61,7 +62,7 @@ export function NeighborhoodMap({ lat, lon, places, activeId, onSelect, rings = 
           pathOptions={{ color: ringStyle[i].hex, weight: 2, dashArray: "6 6", fillColor: ringStyle[i].hex, fillOpacity: i === 0 ? 0.07 : 0.03 }} />
       ))}
       {rings.map((km, i) => (
-        <Marker key={`l${km}`} position={[lat + km / 111, lon]} icon={ringLabel(`${ringStyle[i].label} · ${km} km`)} interactive={false} />
+        <Marker key={`l${km}`} position={[lat + km / 111, lon]} icon={ringLabel(`${ringStyle[i].label} · ${dist(km)}`)} interactive={false} />
       ))}
       <Marker position={[lat, lon]} icon={homeIcon} zIndexOffset={2000}><Popup><b>This address</b></Popup></Marker>
       {places.map((p) => (
@@ -70,7 +71,7 @@ export function NeighborhoodMap({ lat, lon, places, activeId, onSelect, rings = 
           <Popup>
             <div className="text-xs font-semibold uppercase tracking-wide" style={{ color: CAT[p.cat].color }}>{CAT[p.cat].label}</div>
             <div className="text-[15px] font-semibold text-ink">{p.name}</div>
-            <div className="mt-1 text-sm text-ink-2">{p.km.toFixed(1)} km away{p.tier ? ` · ${TIER[p.tier].label.toLowerCase()}` : ""}</div>
+            <div className="mt-1 text-sm text-ink-2">{dist(p.km)} away{p.tier ? ` · ${TIER[p.tier].label.toLowerCase()}` : ""}</div>
           </Popup>
         </Marker>
       ))}

@@ -24,7 +24,9 @@ export function Shell() {
     window.addEventListener("auth-required", h);
     return () => window.removeEventListener("auth-required", h);
   }, []);
-  useEffect(() => window.scrollTo({ top: 0 }), [loc.pathname]);
+  // Braces matter: newer browsers return a Promise from scrollTo(), and React would call
+  // an arrow's return value as the effect cleanup, crashing the app on the next navigation.
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [loc.pathname]);
 
   return (
     <div className="min-h-screen">

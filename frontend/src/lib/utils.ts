@@ -5,7 +5,15 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const km = (v?: number | null, d = 1) => (v == null ? "—" : `${v.toFixed(d)} km`);
+/* Distances arrive from the API in km (scores and thresholds are computed in km); show them in US units. */
+export const KM_PER_MI = 1.609344;
+/** km -> "0.4 mi", or feet (nearest 50) under 0.1 mi. Must match app/property/units.py. */
+export const dist = (km?: number | null, d = 1) => {
+  if (km == null) return "—";
+  const mi = km / KM_PER_MI;
+  if (mi < 0.1) return `${Math.max(50, Math.round((mi * 5280) / 50) * 50)} ft`;
+  return `${mi.toFixed(d)} mi`;
+};
 export const money = (v?: number | null) => (v == null ? "—" : `$${Math.round(v).toLocaleString()}`);
 export const pct = (v?: number | null, d = 0) => (v == null ? "—" : `${(v * 100).toFixed(d)}%`);
 
