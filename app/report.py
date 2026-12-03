@@ -56,7 +56,18 @@ def build_index(pages_by_doc: dict[str, list[str]]) -> dict:
             if buf.strip():
                 chunks.append({"doc": doc, "page": i, "text": buf})
     vecs = llm.embed([c["text"] for c in chunks]) if chunks else []
-    return {"chunks": chunks, "vectors": vecs}
+    return {"chunks": chunks, "vectors": vecs, "embed_model": llm.EMBED_ID}
+
+
+def refresh_index(index: dict) -> bool:
+    """Re-embed an index built with a different embedding model. Returns True if it changed.
+    Vectors from different models aren't comparable (indexes built before this field existed
+    used Ollama's nomic-embed-text)."""
+    if not index.get("chunks") or index.get("embed_model", "ollama:nomic-embed-text") == llm.EMBED_ID:
+        return False
+    index["vectors"] = llm.embed([c["text"] for c in index["chunks"]])
+    index["embed_model"] = llm.EMBED_ID
+    return True
 
 
 QA_SYSTEM = """Answer the question using ONLY the excerpts. Cite each claim as [doc p.N].

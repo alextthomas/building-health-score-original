@@ -1,0 +1,22 @@
+{
+ "id": "1600-pennsylvania-ave-nw-washington-dc-20500",
+ "input": "1600 Pennsylvania Ave NW, Washington, DC 20500",
+ "geocode": {
+  "status": "ok",
+  "data": {
+   "matched_address": "1600 PENNSYLVANIA AVE NW, WASHINGTON, DC, 20500",
+   "lat": 38.898702605245,
+   "lon": -77.035189204737,
+   "city": "WASHINGTON",
+   "state": "DC",
+   "zip": "20500",
+   "tract_geoid": "11001980000",
+   "county_name": "District of Columbia",
+   "county_geoid": "11001"
+  },
+  "source": "US Census Geocoder",
+  "url": "https://geocoding.geo.census.gov/",
+  "retrieved_at": "2026-12-02T08:10:24",
+  "note": null
+ }
+}

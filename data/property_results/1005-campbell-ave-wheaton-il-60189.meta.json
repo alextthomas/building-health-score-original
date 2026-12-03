@@ -1,0 +1,22 @@
+{
+ "id": "1005-campbell-ave-wheaton-il-60189",
+ "input": "1005 campbell avenue wheaton IL 60189",
+ "geocode": {
+  "status": "ok",
+  "data": {
+   "matched_address": "1005 CAMPBELL AVE, WHEATON, IL, 60189",
+   "lat": 41.85597213782,
+   "lon": -88.098525832909,
+   "city": "WHEATON",
+   "state": "IL",
+   "zip": "60189",
+   "tract_geoid": "17043842703",
+   "county_name": "DuPage County",
+   "county_geoid": "17043"
+  },
+  "source": "US Census Geocoder",
+  "url": "https://geocoding.geo.census.gov/",
+  "retrieved_at": "2026-12-02T09:29:20",
+  "note": null
+ }
+}
