@@ -1,0 +1,138 @@
+{
+  "as_of": "2026-12-08",
+  "notes": "Single source of truth for the JS calculator and the Python engine/agent. Update yearly (loan limits in late Nov, FHA limits early Dec) and weekly for market rates.",
+  "sources": {
+    "conforming_limits": "FHFA 2027 conforming loan limits, announced 2026-11-24",
+    "fha_limits": "HUD/FHA 2027 forward mortgage limits, announced 2026-12",
+    "fha_mip": "HUD ML 2023-05 annual MIP schedule; UFMIP 1.75%",
+    "va_funding_fee": "VA.gov funding fee table",
+    "va_residual": "VA Lenders Handbook (M26-7) ch.4 residual income table, loans >= $80,000",
+    "dti": "Fannie Mae Selling Guide B3-6-02 (36%/45% manual, 50% DU); HUD 4000.1 (31/43 manual, AUS up to 46.9/56.9); USDA HB-1-3555 (29/41)",
+    "market_rate": "Freddie Mac PMMS, week of 2026-12-03"
+  },
+  "market": { "rate_30yr": 7.21, "rate_15yr": 6.50, "rate_source": "Freddie Mac PMMS average, Dec 3, 2026" },
+  "limits": {
+    "year": 2027,
+    "conforming_baseline": 855400,
+    "conforming_high_cost_ceiling": 1283100,
+    "fha_floor": 556010,
+    "fha_ceiling": 1283100
+  },
+  "programs": {
+    "conventional": {
+      "label": "Conventional (Fannie/Freddie)",
+      "min_down_pct": 0.05,
+      "min_down_pct_first_time": 0.03,
+      "min_credit": 620,
+      "loan_limit": "conforming",
+      "mi": "pmi",
+      "student_zero_payment_pct": 0.01,
+      "nontaxable_grossup": 0.25,
+      "ratios": {
+        "conservative": { "front": null, "back": 0.36, "label": "Manual underwriting" },
+        "typical":      { "front": null, "back": 0.45, "label": "Typical DU/LPA approval" },
+        "stretch":      { "front": null, "back": 0.50, "label": "DU maximum" }
+      }
+    },
+    "fha": {
+      "label": "FHA",
+      "min_down_pct": 0.035,
+      "min_down_pct_low_credit": 0.10,
+      "min_credit": 580,
+      "min_credit_absolute": 500,
+      "loan_limit": "fha",
+      "mi": "fha",
+      "upfront_fee_pct": 0.0175,
+      "student_zero_payment_pct": 0.005,
+      "nontaxable_grossup": 0.15,
+      "ratios": {
+        "conservative": { "front": 0.31,  "back": 0.43,  "label": "Manual underwriting" },
+        "typical":      { "front": 0.40,  "back": 0.50,  "label": "Typical TOTAL Scorecard approval" },
+        "stretch":      { "front": 0.469, "back": 0.569, "label": "AUS maximum" }
+      }
+    },
+    "va": {
+      "label": "VA",
+      "min_down_pct": 0.0,
+      "min_credit": 580,
+      "loan_limit": "none",
+      "mi": "none",
+      "student_zero_payment_mode": "va_5pct_annual",
+      "nontaxable_grossup": 0.25,
+      "residual_income": true,
+      "ratios": {
+        "conservative": { "front": null, "back": 0.41, "label": "VA benchmark" },
+        "typical":      { "front": null, "back": 0.50, "label": "Typical AUS approval (residual income 120%)" },
+        "stretch":      { "front": null, "back": 0.60, "label": "Strong residual income" }
+      }
+    },
+    "usda": {
+      "label": "USDA Guaranteed",
+      "min_down_pct": 0.0,
+      "min_credit": 640,
+      "loan_limit": "none",
+      "mi": "usda",
+      "upfront_fee_pct": 0.01,
+      "annual_fee_pct": 0.0035,
+      "student_zero_payment_pct": 0.005,
+      "nontaxable_grossup": 0.25,
+      "ratios": {
+        "conservative": { "front": 0.29, "back": 0.41, "label": "USDA standard" },
+        "typical":      { "front": 0.29, "back": 0.41, "label": "GUS Accept" },
+        "stretch":      { "front": 0.32, "back": 0.44, "label": "GUS with compensating factors" }
+      }
+    },
+    "jumbo": {
+      "label": "Jumbo",
+      "min_down_pct": 0.10,
+      "min_credit": 700,
+      "loan_limit": "none",
+      "mi": "none",
+      "student_zero_payment_pct": 0.01,
+      "nontaxable_grossup": 0.25,
+      "ratios": {
+        "conservative": { "front": null, "back": 0.36, "label": "Conservative jumbo" },
+        "typical":      { "front": null, "back": 0.43, "label": "Typical jumbo" },
+        "stretch":      { "front": null, "back": 0.45, "label": "Jumbo maximum" }
+      }
+    }
+  },
+  "fha_mip": {
+    "threshold": 726200,
+    "long_term": { "le_threshold": [[0.95, 0.0050], [1.01, 0.0055]], "gt_threshold": [[0.95, 0.0070], [1.01, 0.0075]] },
+    "short_term": { "le_threshold": [[0.90, 0.0015], [1.01, 0.0040]], "gt_threshold": [[0.78, 0.0015], [0.90, 0.0040], [1.01, 0.0065]] }
+  },
+  "va_funding_fee": {
+    "first_use":      [[0.05, 0.0215], [0.10, 0.0150], [1.01, 0.0125]],
+    "subsequent_use": [[0.05, 0.0330], [0.10, 0.0150], [1.01, 0.0125]]
+  },
+  "pmi": {
+    "note": "Estimated annual borrower-paid monthly PMI rates (30-yr fixed, standard coverage). Real quotes vary by insurer.",
+    "credit_bands": [760, 740, 720, 700, 680, 660, 640, 620],
+    "ltv_bands": [
+      { "max_ltv": 0.85, "rates": [0.0019, 0.0020, 0.0023, 0.0025, 0.0028, 0.0038, 0.0041, 0.0044] },
+      { "max_ltv": 0.90, "rates": [0.0028, 0.0038, 0.0046, 0.0055, 0.0065, 0.0090, 0.0099, 0.0108] },
+      { "max_ltv": 0.95, "rates": [0.0038, 0.0053, 0.0066, 0.0078, 0.0096, 0.0128, 0.0140, 0.0151] },
+      { "max_ltv": 0.97, "rates": [0.0058, 0.0070, 0.0087, 0.0099, 0.0121, 0.0154, 0.0170, 0.0186] }
+    ]
+  },
+  "va_residual": {
+    "maintenance_per_sqft": 0.14,
+    "regions": ["northeast", "midwest", "south", "west"],
+    "table": {
+      "1": [450, 441, 441, 491],
+      "2": [755, 738, 738, 823],
+      "3": [909, 889, 889, 990],
+      "4": [1025, 1003, 1003, 1117],
+      "5": [1062, 1039, 1039, 1158]
+    },
+    "per_additional_member": 80
+  },
+  "defaults": {
+    "property_tax_rate": 0.011,
+    "insurance_rate": 0.006,
+    "closing_cost_pct": 0.03,
+    "effective_tax_rate": 0.22,
+    "sqft": 1800
+  }
+}

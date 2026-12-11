@@ -216,3 +216,63 @@ def embed(texts: list[str]) -> list[list[float]]:
 
 def vision_json(system: str, user: str, image: Path) -> dict:
     return chat_json(system, user, model=VISION_MODEL, images=[image])
+
+
+# ---------------------------------------------------------------- tool calling (Gemini)
+
+def _gemini_schema(s: dict) -> dict:
+    """JSON-schema subset Gemini accepts: string-only enums, objects must list properties."""
+    out = {k: v for k, v in s.items() if k in ("type", "description", "enum", "required", "items")}
+    if "enum" in out and not all(isinstance(e, str) for e in out["enum"]):
+        out.pop("enum")
+    if "properties" in s:
+        out["properties"] = {k: _gemini_schema(v) for k, v in s["properties"].items()}
+    if "items" in out:
+        out["items"] = _gemini_schema(out["items"])
+    return out
+
+
+def tool_chat(system: str, history: list[dict], tools: list[dict], run_tool, model: str = TEXT_MODEL,
+              max_steps: int = 6) -> tuple[str, list[dict]]:
+    """One assistant turn with function calling (Gemini backend only).
+
+    history: [{"role": "user"|"assistant", "text": str}, ...] ending with the user's message.
+    tools:   [{"name", "description", "parameters": <JSON schema object>}]
+    run_tool(name, args) -> dict is called for every function call the model makes.
+    Returns (reply_text, [{"name", "args"}] of the tools used this turn).
+
+    Only plain text is kept between turns; tool calls and results live inside one turn (Gemini needs
+    its own function-call parts, including thought signatures, echoed back exactly within the turn).
+    """
+    if not GEMINI:
+        raise LLMUnavailable("The assistant needs the Gemini backend (BHS_LLM_BACKEND=gemini).")
+    contents = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["text"]}]}
+                for m in history]
+    decls = [{"name": t["name"], "description": t["description"], "parameters": _gemini_schema(t["parameters"])}
+             for t in tools]
+    used: list[dict] = []
+    for _ in range(max_steps):
+        out = _gemini_post(f"models/{model}:generateContent", {
+            "system_instruction": {"parts": [{"text": system}]},
+            "contents": contents,
+            "tools": [{"functionDeclarations": decls}],
+            "generationConfig": {"temperature": 0.2},
+        })
+        try:
+            content = out["candidates"][0]["content"]
+        except (KeyError, IndexError) as e:
+            reason = (out.get("promptFeedback") or {}).get("blockReason") or \
+                     (out.get("candidates") or [{}])[0].get("finishReason", "no candidates")
+            raise LLMUnavailable(f"Gemini returned no answer ({reason})") from e
+        parts = content.get("parts") or []
+        calls = [p["functionCall"] for p in parts if "functionCall" in p]
+        if not calls:
+            return "".join(p.get("text", "") for p in parts).strip(), used
+        contents.append(content)  # echo the model turn back unchanged
+        responses = []
+        for c in calls:
+            args = c.get("args") or {}
+            used.append({"name": c["name"], "args": args})
+            responses.append({"functionResponse": {"name": c["name"], "response": run_tool(c["name"], args)}})
+        contents.append({"role": "user", "parts": responses})
+    return "Sorry, I couldn't finish that. Please try rephrasing.", used

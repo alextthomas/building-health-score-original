@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Building2, Home, Lock, MapPinned, Sigma } from "lucide-react";
+import { Building2, Calculator, Home, Lock, MapPinned, Sigma } from "lucide-react";
 import { api, postJSON } from "@/lib/api";
 import { Button, Dialog, DialogContent } from "./ui";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ const NAV = [
   { to: "/", label: "Home", icon: Home, end: true },
   { to: "/property", label: "Property Intelligence", icon: MapPinned },
   { to: "/condo", label: "Condo & HOA Risk", icon: Building2 },
+  { to: "/financing", label: "Home financing", icon: Calculator },
   { to: "/model", label: "Model card", icon: Sigma },
 ];
 
