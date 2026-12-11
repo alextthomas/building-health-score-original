@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  AlertTriangle, ArrowLeft, Building2, CheckCircle2, ExternalLink, FileText, GraduationCap, Info, ListChecks, Map as MapIcon,
+  AlertTriangle, ArrowLeft, Building2, Calculator, CheckCircle2, ExternalLink, FileText, GraduationCap, Info, ListChecks, Map as MapIcon,
   MessageCircleQuestion, Printer, RefreshCw, Settings2, ShieldAlert, Sparkles, Droplets, Home as HomeIcon,
 } from "lucide-react";
 import { api } from "@/lib/api";
@@ -25,6 +25,16 @@ const SRC_TAG = /\[(FEMA flood map|FEMA Risk Index|FBI crime data|NCES schools|O
 function Cited({ text }: { text: string }) {
   const parts = text.split(SRC_TAG);
   return <>{parts.map((p, i) => (i % 2 ? <Badge key={i} className="ml-1 bg-brand-50 align-middle text-[11px] text-brand-700">{p}</Badge> : <span key={i}>{p}</span>))}</>;
+}
+
+/** Home financing page prefilled with this property's state, county and the area's median home value. */
+function financingLink(r: any): string {
+  const p = new URLSearchParams({ from: r.id, address: r.address || "" });
+  if (r.state) p.set("state", r.state);
+  if (/^\d{11}$/.test(r.tract || "")) p.set("county", r.tract.slice(0, 5)); // tract GEOID starts with the county FIPS
+  const median = ok(r, "housing")?.median_home_value;
+  if (median > 0) p.set("price", String(Math.round(median)));
+  return `/financing?${p}`;
 }
 
 export function PropertyReport() {
@@ -51,6 +61,7 @@ export function PropertyReport() {
       <div className="no-print mb-4 flex items-center justify-between gap-3">
         <Button variant="ghost" size="sm" onClick={() => nav("/property")}><ArrowLeft className="size-4" />New search</Button>
         <div className="flex gap-2">
+          <Button variant="secondary" size="sm" onClick={() => nav(financingLink(r))}><Calculator className="size-4" />What can I afford?</Button>
           <Button variant="secondary" size="sm" onClick={() => nav(`/property/research/${id}`)}><RefreshCw className="size-4" />Refresh data</Button>
           <Button variant="secondary" size="sm" onClick={() => window.print()}><Printer className="size-4" />Print</Button>
         </div>
@@ -413,6 +424,9 @@ function Neighborhood({ r, thresholds }: { r: any; thresholds: Thresholds }) {
             </div>
           ) : <p className="px-6 pb-4 text-ink-3">Unavailable</p>}
           <p className="px-6 pb-4 text-xs text-ink-3">Housing facts only. Information about residents is intentionally excluded (Fair Housing).</p>
+          <Link to={financingLink(r)} className="no-print mx-6 mb-3 flex items-center gap-3 rounded-2xl bg-brand-50 p-4 text-brand-700 transition hover:bg-brand-100">
+            <Calculator className="size-5" aria-hidden /><span className="flex-1 text-sm"><b>What can I afford here?</b> Estimate your mortgage pre-approval and find lenders in {r.county || "this county"}.</span>
+          </Link>
           <Link to="/condo" className="no-print mx-6 mb-6 flex items-center gap-3 rounded-2xl bg-brand-50 p-4 text-brand-700 transition hover:bg-brand-100">
             <Building2 className="size-5" aria-hidden /><span className="flex-1 text-sm"><b>Condo or HOA?</b> The association's finances matter too. Run an HOA document analysis.</span>
           </Link>

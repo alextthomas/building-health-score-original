@@ -13,6 +13,7 @@ import { CondoPortfolio } from "@/features/condo/Portfolio";
 import { CondoAnalyze } from "@/features/condo/Analyze";
 import { CondoReport } from "@/features/condo/Report";
 import { ModelCard } from "@/features/model/ModelCard";
+import { Financing } from "@/features/financing/Financing";
 
 const qc = new QueryClient({
   defaultOptions: { queries: { retry: (n, e: any) => e?.status !== 401 && e?.status !== 404 && n < 2, staleTime: 30_000, refetchOnWindowFocus: false } },
@@ -32,6 +33,7 @@ createRoot(document.getElementById("root")!).render(
               <Route path="condo" element={<CondoPortfolio />} />
               <Route path="condo/analyze/:id" element={<CondoAnalyze />} />
               <Route path="condo/:id" element={<CondoReport />} />
+              <Route path="financing" element={<Financing />} />
               <Route path="model" element={<ModelCard />} />
               <Route path="*" element={<Home />} />
             </Route>
