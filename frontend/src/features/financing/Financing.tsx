@@ -9,6 +9,8 @@ import { Button, Card, CardHeader, ToggleGroup, ToggleItem } from "@/components/
 import { cn, money, splitAddress } from "@/lib/utils";
 import { Assistant } from "./Assistant";
 import { Lenders } from "./Lenders";
+import { Offers, horizonYears, toApiOffer, useOffers } from "./Offers";
+import { LenderTips } from "./Tips";
 import { PAYMENT_PARTS, PROGRAMS, SCEN, bindingText, engineInput, limitPct, pctf, sample, type Form, type Program } from "./model";
 
 const STORE = "bh-preapproval-v1";
@@ -42,6 +44,8 @@ function Calculator_({ rules, params }: { rules: any; params: URLSearchParams })
   useEffect(() => { if (saved) localStorage.setItem(STORE, JSON.stringify(form)); }, [form, saved]);
 
   const input = useMemo(() => engineInput(form), [form]);
+  const { offers, setOffers, horizon, setHorizon } = useOffers();
+  const apiOffers = useMemo(() => offers.map(toApiOffer).filter((o): o is Record<string, unknown> => !!o), [offers]);
   const debounced = useDebounced(input, 200);
   const q = useQuery({
     queryKey: ["preapproval", debounced], queryFn: () => postJSON("/api/mortgage/preapproval", debounced),
@@ -114,8 +118,10 @@ function Calculator_({ rules, params }: { rules: any; params: URLSearchParams })
       </div>
 
       <div className="mt-8 space-y-5">
+        <LenderTips />
         <Lenders program={form.program} initialState={params.get("state") || undefined} initialCounty={params.get("county") || undefined} />
-        <Assistant inputs={input} available={!!rules.assistant} />
+        <Offers offers={offers} setOffers={setOffers} horizon={horizon} setHorizon={setHorizon} gemini={!!rules.assistant} defaultLoan={r?.scenarios?.typical?.total_loan || undefined} />
+        <Assistant inputs={input} offers={apiOffers} horizonYears={horizonYears(horizon)} available={!!rules.assistant} />
         <HowItWorks rules={rules} />
       </div>
     </Page>

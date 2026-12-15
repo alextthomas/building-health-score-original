@@ -1,0 +1,1 @@
+{"t": 1797376902.9679189, "key": "aggregations?counties=17031&leis=254900O723MCLR701H50&loan_purposes=1&loan_types=1&years=2025", "v": {"parameters": {"county": "17031", "lei": "254900O723MCLR701H50", "loan_types": "1", "loan_purposes": "1"}, "aggregations": [{"count": 1340, "sum": 216180000.0, "loan_types": "1", "loan_purposes": "1"}], "servedFrom": "cache"}}

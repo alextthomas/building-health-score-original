@@ -12,12 +12,13 @@ import re
 
 from app import llm
 from app.mortgage import finite, lenders
+from app.mortgage import offers as offers_mod
 from app.mortgage.underwriting import compute, implied_dti, load_rules
 
 RULES = load_rules()
 
 SYSTEM = """You are the Building Health home-financing assistant. You help home buyers estimate a
-mortgage pre-approval and find lenders.
+mortgage pre-approval, find lenders and compare the Loan Estimates lenders send them.
 
 Rules:
 - NEVER calculate loan amounts, payments or ratios yourself. Always call estimate_preapproval and
@@ -33,6 +34,10 @@ Rules:
 - For lenders, call find_lenders with the state and county and the loan program. Say the list comes
   from public HMDA lending records, show application volume and denial rate, and tell them to verify
   the loan officer on NMLS Consumer Access and to compare Loan Estimates from at least three lenders.
+- To compare lender offers, call compare_offers. Lead with which offer costs least over the time they
+  expect to keep the loan, then explain the trade-off (points and upfront cost vs monthly payment, using
+  the break-even months), and repeat any warnings. Remind them to check each loan officer's license on
+  NMLS Consumer Access.
 - This is an estimate, not a loan offer or financial advice. A lender's pre-approval depends on the
   verified credit report, income documents and reserves.
 - Fair lending: never ask about or use race, ethnicity, religion, sex, familial status, disability or
@@ -68,6 +73,19 @@ BORROWER = {"type": "object", "required": ["base_income_annual"], "properties": 
     "family_size": {"type": "integer"},
 }}
 
+OFFER = {"type": "object", "required": ["name"], "properties": {
+    "name": {"type": "string", "description": "Lender name"},
+    "loan_amount": {"type": "number"}, "rate": {"type": "number", "description": "Percent, e.g. 6.875"},
+    "apr": {"type": "number"}, "term_years": {"type": "integer"},
+    "program": {"type": "string", "enum": _PROGRAMS},
+    "origination_charges": {"type": "number", "description": "Loan Estimate page 2 section A total, includes points"},
+    "points": {"type": "number", "description": "Dollars"},
+    "lender_credits": {"type": "number"}, "services_cost": {"type": "number", "description": "Sections B + C"},
+    "monthly_pi": {"type": "number"}, "monthly_mi": {"type": "number"}, "cash_to_close": {"type": "number"},
+    "rate_lock_expires": {"type": "string", "description": "YYYY-MM-DD"},
+    "estimate_date": {"type": "string", "description": "YYYY-MM-DD"},
+}}
+
 TOOLS = [
     {"name": "estimate_preapproval",
      "description": "Compute the home price a lender would likely pre-approve, using agency underwriting rules "
@@ -83,6 +101,16 @@ TOOLS = [
          "county": {"type": "string", "description": "County name, e.g. Greenville"},
          "program": {"type": "string", "enum": _PROGRAMS},
          "top": {"type": "integer"},
+     }}},
+    {"name": "compare_offers",
+     "description": "Compare Loan Estimates from different lenders: cost over 5 years and over a chosen number of "
+                    "years, lowest rate/APR/upfront cost, break-even months for paying points, and warnings. Call this "
+                    "for ANY question about which offer is cheaper or better.",
+     "parameters": {"type": "object", "properties": {
+         "offers": {"type": "array", "items": OFFER,
+                    "description": "Leave out to use the offers the user saved on the page. For a what-if, pass only the "
+                                   "lender name and the fields that change; saved values fill in the rest."},
+         "horizon_years": {"type": "number", "description": "How long they expect to keep the loan, in years (default 7)"},
      }}},
     {"name": "check_lender_letter",
      "description": "Given the borrower's details and the price on a real pre-approval letter, return the "
@@ -109,13 +137,51 @@ def _slim(result: dict) -> dict:
     }
 
 
-def run_tool(name: str, args: dict) -> dict:
+def _slim_offers(r: dict) -> dict:
+    names = [o.get("name") for o in r["offers"]]
+    rd = lambda v: round(v) if isinstance(v, float) else v  # noqa: E731
+    return {
+        "horizon_years": r["horizon_years"], "method": r["method"], "warnings": r["warnings"],
+        "best": {k: names[i] for k, i in r["best"].items()},
+        "offers": [{
+            "name": o.get("name"), "rate": o["rate"], "apr": o.get("apr"), "loan_amount": rd(o["loan_amount"]),
+            "monthly_pi": rd(o["monthly_pi"]), "monthly_mi": rd(o["monthly_mi"]), "upfront_cost": rd(o["upfront_cost"]),
+            "cost_5yr": rd(o["cost_5yr"]["total_cost"]), "cost_horizon": rd(o["cost_horizon"]["total_cost"]),
+            "breakeven": o.get("breakeven"), "lock_days_left": o.get("lock_days_left"), "flags": o["flags"],
+        } for o in r["offers"]],
+    }
+
+
+def _merge_offers(saved: list[dict], given: list[dict]) -> list[dict]:
+    """Saved page offers are the source of truth; the model's offers only override fields (what-ifs) or add
+    new lenders. This stops the model from silently dropping fields when it re-types an offer."""
+    if not given:
+        return [dict(o) for o in saved]
+    by_name = {str(o.get("name", "")).strip().lower(): o for o in saved}
+    out, used = [], set()
+    for g in given:
+        key = str(g.get("name", "")).strip().lower()
+        base = by_name.get(key, {})
+        used.add(key)
+        out.append({**base, **{k: v for k, v in g.items() if v is not None}})
+    # keep saved offers the model didn't mention, so a what-if still compares against all of them
+    out += [dict(o) for k, o in by_name.items() if k not in used]
+    return out
+
+
+def run_tool(name: str, args: dict, saved_offers: list[dict] | None = None, horizon_years: float | None = None) -> dict:
     try:
         if name == "estimate_preapproval":
             return finite(_slim(compute(args, RULES)))
         if name == "find_lenders":
             return finite(lenders.find_lenders(args["state"], args.get("county"),
                                                args.get("program", "conventional"), top=int(args.get("top", 8))))
+        if name == "compare_offers":
+            chosen = _merge_offers(saved_offers or [], args.get("offers") or [])
+            if not chosen:
+                return {"error": "No offers to compare. Ask the user for each lender's loan amount, rate, APR and fees."}
+            years = float(args.get("horizon_years") or horizon_years or 7)
+            return finite(_slim_offers(offers_mod.compare(chosen, years)))
         if name == "check_lender_letter":
             r = implied_dti(args["borrower"], float(args["approved_price"]), RULES)
             return finite({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
@@ -124,14 +190,22 @@ def run_tool(name: str, args: dict) -> dict:
         return {"error": f"{type(e).__name__}: {e}"}
 
 
-def chat(history: list[dict], calculator_inputs: dict | None = None) -> dict:
+def chat(history: list[dict], calculator_inputs: dict | None = None, offers: list[dict] | None = None,
+         horizon_years: float | None = None) -> dict:
     """history: [{"role": "user"|"assistant", "text"}] ending with the user's message."""
     system = SYSTEM
     if calculator_inputs:
         system += ("\n\nThe user's calculator on this page currently has these inputs (same fields as "
                    "estimate_preapproval). Use them for questions about 'my' numbers unless the user gives "
                    "different ones, and say which values you used:\n" + json.dumps(calculator_inputs))
-    reply, used = llm.tool_chat(system, history, TOOLS, run_tool)
+    if offers:
+        system += ("\n\nThe user has saved these Loan Estimates in the offer comparison on this page"
+                   + (f" and expects to keep the loan about {horizon_years:g} years" if horizon_years else "")
+                   + ". For questions about their offers, call compare_offers WITHOUT the offers argument; the saved "
+                   "offers are used automatically. Only pass offers for a what-if (name plus the changed fields). "
+                   "Use the tool's numbers, including mortgage insurance in the monthly payment:\n" + json.dumps(offers))
+    reply, used = llm.tool_chat(system, history, TOOLS,
+                                lambda n, a: run_tool(n, a, offers, horizon_years))
     return {"reply": tidy(reply), "tools_used": [u["name"] for u in used]}
 
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ExternalLink, Landmark, Loader2, Search } from "lucide-react";
+import { Check, ExternalLink, Landmark, Loader2, Search } from "lucide-react";
 import { api } from "@/lib/api";
 import { Badge, Button, Card, CardHeader } from "@/components/ui";
 import { money } from "@/lib/utils";
@@ -13,6 +13,7 @@ export function Lenders({ program, initialState, initialCounty }: { program: Pro
   const [state, setState] = useState(initialState && STATES.includes(initialState) ? initialState : "");
   const [county, setCounty] = useState(initialCounty || "");
   const [search, setSearch] = useState<{ state: string; county: string; program: Program } | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
 
   const counties = useQuery({
     queryKey: ["mortgage-counties", state], enabled: !!state, staleTime: Infinity,
@@ -65,7 +66,8 @@ export function Lenders({ program, initialState, initialCounty }: { program: Pro
                 <table className="w-full min-w-[620px] text-sm">
                   <thead className="text-left text-xs uppercase tracking-wide text-ink-3">
                     <tr><th className="py-2">Lender</th><th className="text-right">{progLabel} purchase applications</th>
-                      <th className="text-right">Purchase loans made*</th><th className="text-right">Avg loan*</th><th className="text-right">Denial rate*</th></tr>
+                      <th className="text-right">Purchase loans made*</th><th className="text-right">Avg loan*</th><th className="text-right">Denial rate*</th>
+                      <th className="pl-3 text-right">License</th></tr>
                   </thead>
                   <tbody>
                     {res.data.lenders.map((l: any) => (
@@ -75,6 +77,14 @@ export function Lenders({ program, initialState, initialCounty }: { program: Pro
                         <td className="text-right tabular-nums">{l.purchase_loans.toLocaleString()}</td>
                         <td className="text-right tabular-nums">{money(l.avg_loan)}</td>
                         <td className="text-right tabular-nums">{pctf(l.denial_rate)}</td>
+                        <td className="pl-3 text-right">
+                          <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener noreferrer"
+                            title="Opens NMLS Consumer Access and copies the lender's name so you can paste it into the search"
+                            onClick={() => navigator.clipboard?.writeText(l.name).then(() => { setCopied(l.lei); setTimeout(() => setCopied(null), 4000); }).catch(() => {})}
+                            className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-brand-700 underline">
+                            {copied === l.lei ? <><Check className="size-3.5" />Name copied</> : <>Check<ExternalLink className="size-3" /></>}
+                          </a>
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -82,8 +92,7 @@ export function Lenders({ program, initialState, initialCounty }: { program: Pro
               </div>
             )}
             <p className="mt-3 text-xs text-ink-3">*All loan types. Ranked by {progLabel} home-purchase applications. {res.data.note}{" "}
-              <a className="inline-flex items-center gap-0.5 font-semibold text-brand-700 underline" href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener noreferrer">
-                NMLS Consumer Access<ExternalLink className="size-3" /></a></p>
+              "Check" opens NMLS Consumer Access and copies the lender's name; automated NMLS lookups aren't allowed, so the search runs on their site.</p>
           </div>
         )}
       </div>

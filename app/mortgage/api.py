@@ -4,14 +4,17 @@ from __future__ import annotations
 from typing import Literal
 
 import httpx
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, File, HTTPException, Query, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app import llm
-from app.mortgage import agent, finite, lenders
+from app.mortgage import agent, finite, lenders, loan_estimate
+from app.mortgage import offers as offers_mod
 from app.mortgage.underwriting import compute, implied_dti
 
 router = APIRouter(prefix="/api/mortgage")
+MAX_LE_BYTES = 10 * 1024 * 1024
 RULES = agent.RULES
 Program = Literal["conventional", "fha", "va", "usda", "jumbo"]
 _MONEY = 20_000_000  # upper bound for any dollar input
@@ -68,6 +71,32 @@ class LetterIn(BaseModel):
     approved_price: float = Field(gt=0, le=_MONEY)
 
 
+class Offer(BaseModel):
+    """One Loan Estimate. Dollar fields are dollars; rate and apr are annual percent (6.875)."""
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(min_length=1, max_length=120)
+    nmls_id: str | None = Field(None, max_length=20, pattern=r"^\d*$")
+    program: Program | None = None
+    loan_amount: float = Field(gt=0, le=_MONEY)
+    rate: float = Field(gt=0, le=25)
+    apr: float | None = Field(None, gt=0, le=30)
+    term_years: int = Field(30, ge=5, le=40)
+    origination_charges: float | None = _amt()
+    points: float | None = _amt()
+    lender_credits: float | None = _amt()
+    services_cost: float | None = _amt()
+    monthly_pi: float | None = _amt()
+    monthly_mi: float | None = _amt()
+    cash_to_close: float | None = Field(None, ge=-_MONEY, le=_MONEY)
+    rate_lock_expires: str | None = Field(None, max_length=10, pattern=r"^\d{4}-\d{2}-\d{2}$|^$")
+    estimate_date: str | None = Field(None, max_length=10, pattern=r"^\d{4}-\d{2}-\d{2}$|^$")
+
+
+class OffersIn(BaseModel):
+    offers: list[Offer] = Field(min_length=1, max_length=8)
+    horizon_years: float = Field(7, ge=1, le=30)
+
+
 class ChatMsg(BaseModel):
     role: Literal["user", "assistant"]
     text: str = Field(min_length=1, max_length=4000)
@@ -76,6 +105,8 @@ class ChatMsg(BaseModel):
 class ChatIn(BaseModel):
     messages: list[ChatMsg] = Field(min_length=1, max_length=30)
     calculator_inputs: Borrower | None = None
+    offers: list[Offer] | None = Field(None, max_length=8)
+    offers_horizon_years: float | None = Field(None, ge=1, le=30)
 
     @model_validator(mode="after")
     def _ends_with_user(self):
@@ -130,10 +161,32 @@ def find_lenders(state: str = Query(min_length=2, max_length=2), county: str | N
         raise HTTPException(502, f"HMDA data service unavailable, try again shortly ({type(e).__name__})")
 
 
+@router.post("/offers/compare")
+def compare_offers(body: OffersIn):
+    return finite(offers_mod.compare([o.model_dump(exclude_none=True) for o in body.offers], body.horizon_years))
+
+
+@router.post("/offers/extract")
+async def extract_offer(file: UploadFile = File(...)):
+    """Read a Loan Estimate PDF with the AI model. The PDF is processed in memory and not stored."""
+    data = await file.read(MAX_LE_BYTES + 1)
+    if len(data) > MAX_LE_BYTES or not data.startswith(b"%PDF"):
+        raise HTTPException(400, "Upload a Loan Estimate PDF under 10 MB.")
+    if not llm.available()["ok"]:
+        raise HTTPException(503, "The AI model is offline, so PDFs can't be read right now. Enter the numbers by hand.")
+    try:
+        return await run_in_threadpool(loan_estimate.extract, data)
+    except loan_estimate.NotALoanEstimate as e:
+        raise HTTPException(422, str(e))
+    except llm.LLMUnavailable as e:
+        raise HTTPException(503, str(e))
+
+
 @router.post("/chat")
 def chat(body: ChatIn):
     inputs = body.calculator_inputs.engine_input() if body.calculator_inputs else None
+    offers = [o.model_dump(exclude_none=True) for o in body.offers] if body.offers else None
     try:
-        return agent.chat([m.model_dump() for m in body.messages], inputs)
+        return agent.chat([m.model_dump() for m in body.messages], inputs, offers, body.offers_horizon_years)
     except llm.LLMUnavailable as e:
         raise HTTPException(503, str(e))
