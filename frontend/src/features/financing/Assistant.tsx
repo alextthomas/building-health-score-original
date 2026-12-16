@@ -8,7 +8,7 @@ import type { EngineInput } from "./model";
 
 type Msg = { role: "user" | "assistant"; text: string; tools?: string[]; error?: boolean };
 const TOOL_LABEL: Record<string, string> = {
-  estimate_preapproval: "Ran the calculator", find_lenders: "Searched HMDA lenders", check_lender_letter: "Checked a letter",
+  estimate_preapproval: "Ran the calculator", find_lenders: "Searched HMDA lenders", check_lender_letter: "Checked a letter", compare_offers: "Compared your offers",
 };
 const SUGGEST = [
   "Based on my numbers, what can I afford?",
@@ -19,7 +19,8 @@ const SUGGEST = [
 const plain = (s: string) => s.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^\s*[*-]\s+/gm, "• ");
 
 /** Chat with the Gemini assistant. Every number it gives comes from the same engine as the calculator. */
-export function Assistant({ inputs, available }: { inputs: EngineInput; available: boolean }) {
+export function Assistant({ inputs, offers, horizonYears, available }:
+  { inputs: EngineInput; offers: Record<string, unknown>[]; horizonYears: number; available: boolean }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
   const [useMine, setUseMine] = useState(true);
@@ -39,7 +40,7 @@ export function Assistant({ inputs, available }: { inputs: EngineInput; availabl
     try {
       const r = await postJSON("/api/mortgage/chat", {
         messages: history.slice(-20).map(({ role, text }) => ({ role, text: text.slice(0, 4000) })),
-        ...(useMine ? { calculator_inputs: inputs } : {}),
+        ...(useMine ? { calculator_inputs: inputs, ...(offers.length ? { offers, offers_horizon_years: horizonYears } : {}) } : {}),
       });
       setMsgs((m) => [...m, { role: "assistant", text: r.reply || "(no answer)", tools: r.tools_used }]);
     } catch (e: any) {
@@ -57,7 +58,7 @@ export function Assistant({ inputs, available }: { inputs: EngineInput; availabl
       ) : (
         <>
           <div ref={box} className="max-h-[28rem] min-h-40 space-y-3 overflow-y-auto px-6" aria-live="polite">
-            {msgs.length === 0 && <div className="flex flex-wrap gap-2">{SUGGEST.map((s) => <Button key={s} variant="secondary" size="sm" onClick={() => send(s)}>{s}</Button>)}</div>}
+            {msgs.length === 0 && <div className="flex flex-wrap gap-2">{[...SUGGEST, ...(offers.length > 1 ? ["Which of my offers is cheapest, and are the points worth it?"] : [])].map((s) => <Button key={s} variant="secondary" size="sm" onClick={() => send(s)}>{s}</Button>)}</div>}
             {msgs.map((m, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={cn("max-w-[88%]", m.role === "user" && "ml-auto")}>
                 <div className={cn("whitespace-pre-line rounded-2xl px-4 py-3 text-[15px] leading-relaxed",
@@ -77,9 +78,9 @@ export function Assistant({ inputs, available }: { inputs: EngineInput; availabl
           </form>
           <label className="mx-6 mb-5 mt-2 flex items-center gap-2 text-sm text-ink-3">
             <input type="checkbox" className="size-4 accent-brand-600" checked={useMine} onChange={(e) => setUseMine(e.target.checked)} />
-            Let the assistant see the numbers in my calculator
+            Let the assistant see the numbers in my calculator{offers.length ? " and my Loan Estimates" : ""}
           </label>
-          <p className="mx-6 mb-5 -mt-2 text-xs text-ink-3">Messages{useMine ? " and calculator numbers" : ""} are sent to Google Gemini to answer. Don't include account numbers or your SSN.</p>
+          <p className="mx-6 mb-5 -mt-2 text-xs text-ink-3">Messages{useMine ? ` and ${offers.length ? "calculator and offer" : "calculator"} numbers` : ""} are sent to Google Gemini to answer. Don't include account numbers or your SSN.</p>
         </>
       )}
     </Card>
