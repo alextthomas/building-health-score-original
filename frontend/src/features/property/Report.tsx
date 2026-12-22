@@ -331,11 +331,26 @@ function CrimeBars({ title, d, crime }: { title: string; d: any; crime: any }) {
   );
 }
 
+/** Shown instead of a blank or misleading section when a public data service couldn't be reached. */
+function SourceDown({ r, src, what }: { r: any; src: string; what: string }) {
+  const nav = useNavigate();
+  const note: string | undefined = r.sources?.[src]?.note;
+  // older saved reports hold a raw error such as "JSONDecodeError: ..."; show a plain sentence for those
+  const msg = note && !/^[A-Za-z]+(Error|Timeout|Exception)\b/.test(note) ? note : "OpenStreetMap's free servers didn't answer. Try again in a few minutes.";
+  return (
+    <div role="status" className="mx-6 mb-6 rounded-2xl bg-amber-50 p-4 text-sm text-warn-ink">
+      <p><b>{what} couldn't be loaded.</b> {msg}</p>
+      <Button variant="secondary" size="sm" className="no-print mt-3" onClick={() => nav(`/property/research/${r.id}`)}><RefreshCw className="size-4" />Try again</Button>
+    </div>
+  );
+}
+
 /* ---------- Neighborhood ---------- */
 function Neighborhood({ r, thresholds }: { r: any; thresholds: Thresholds }) {
   const am = ok(r, "amenities") || {}, env = ok(r, "environment") || {}, hs = ok(r, "housing"), sch = ok(r, "schools") || [];
   const [on, setOn] = useState<Set<Cat>>(new Set(["grocery", "pharmacy", "healthcare", "park", "schools", "dining"]));
   const [active, setActive] = useState<string | null>(null);
+  const amOk = r.sources?.amenities?.status === "ok", envOk = r.sources?.environment?.status === "ok";
 
   const places = useMemo<Place[]>(() => {
     const out: Place[] = [];
@@ -351,7 +366,7 @@ function Neighborhood({ r, thresholds }: { r: any; thresholds: Thresholds }) {
 
   const errands: ErrandRow[] = CATS.filter((c) => c.key !== "transit").map((c) => c.key === "schools"
     ? { cat: c.key, km: sch[0]?.km ?? null, name: sch[0] ? titleCase(sch[0].name) : null, count: sch.length, radius: 10 }
-    : { cat: c.key, km: am[c.key]?.nearest_km ?? null, name: am[c.key]?.nearest ?? null, count: am[c.key]?.count ?? 0, radius: am[c.key]?.radius_km ?? 0 });
+    : { cat: c.key, km: am[c.key]?.nearest_km ?? null, name: am[c.key]?.nearest ?? null, count: am[c.key]?.count ?? 0, radius: am[c.key]?.radius_km ?? 0 }).filter((e) => amOk || e.cat === "schools");
   const transit = am.transit?.nearest_km;
   const nearestList = CATS.filter((c) => on.has(c.key)).map((c) => places.find((p) => p.cat === c.key)).filter(Boolean) as Place[];
 
@@ -373,6 +388,7 @@ function Neighborhood({ r, thresholds }: { r: any; thresholds: Thresholds }) {
             );
           })}
         </div>
+        {!amOk && <p className="px-6 pb-3 text-sm text-warn-ink" role="status">Nearby places couldn't be loaded right now. Details are below.</p>}
         <div className="grid lg:grid-cols-[1fr_320px]">
           <div className="px-4 pb-4 lg:pr-0"><NeighborhoodMap lat={r.lat} lon={r.lon} places={places} activeId={active} onSelect={setActive} /></div>
           <div className="max-h-[476px] overflow-y-auto px-4 pb-4">
@@ -397,14 +413,16 @@ function Neighborhood({ r, thresholds }: { r: any; thresholds: Thresholds }) {
       </Card>
 
       <Card>
-        <CardHeader icon={<ListChecks className="size-5" />} title="How far are your everyday errands?" subtitle={transit != null ? `Nearest transit stop: ${dist(transit)}` : `Car-dependent: no transit stop within ${dist(1)}`} />
+        <CardHeader icon={<ListChecks className="size-5" />} title="How far are your everyday errands?" subtitle={!amOk ? "Distances to shops, parks and transit need OpenStreetMap data" : transit != null ? `Nearest transit stop: ${dist(transit)}` : `Car-dependent: no transit stop within ${dist(1)}`} />
+        {!amOk && <SourceDown r={r} src="amenities" what="Errand distances" />}
         <div className="px-6 pb-6"><ErrandStrip rows={errands} thresholds={thresholds} /></div>
       </Card>
 
       <div className="grid gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader icon={<Info className="size-5" />} title="Noise & environment" subtitle="Highways, rail, airports and industry nearby (OpenStreetMap)" />
-          <div className="grid grid-cols-2 gap-3 px-6 pb-6 sm:grid-cols-3">
+          {!envOk && <SourceDown r={r} src="environment" what="Noise and environment data" />}
+          <div className={cn("grid grid-cols-2 gap-3 px-6 pb-6 sm:grid-cols-3", !envOk && "hidden")}>
             {Object.entries(env as Record<string, any>).map(([k, v]) => (
               <div key={k} className={cn("rounded-2xl p-4", v.nearest_km != null ? "bg-amber-50" : "bg-sand-50")}>
                 <div className="text-sm capitalize text-ink-3">{k}</div>

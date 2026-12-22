@@ -7,11 +7,13 @@ Failures never raise - the report degrades gracefully.
 """
 from __future__ import annotations
 
+import logging
 import math
 import os
 import re
 import time
 from datetime import datetime
+from urllib.parse import urlparse
 
 import httpx
 
@@ -32,6 +34,17 @@ def _env(status, data, source, url, note=None):
 
 class RateLimited(RuntimeError):
     pass
+
+
+log = logging.getLogger("bhs.sources")
+
+
+class SourceBusy(RuntimeError):
+    """A public data service is overloaded or down. `user_message` is written for people; str(e) has the technical detail."""
+
+    def __init__(self, user_message: str, detail: str = ""):
+        super().__init__(detail or user_message)
+        self.user_message = user_message
 
 
 def _get(url, params=None, method="GET", data=None, retries=2):
@@ -65,7 +78,8 @@ def _cached(source: str, key: str, fn, ttl_s: float = 30 * 86400):
         stale = cache.get(source, key, ttl_s=None)
         if stale is not None:
             return {**stale, "note": (stale.get("note") or "") + " (cached copy - source offline)"}
-        return _env("unavailable", None, source, "", f"{type(e).__name__}: {str(e)[:160]}")
+        note = getattr(e, "user_message", None) or f"{type(e).__name__}: {str(e)[:160]}"
+        return _env("unavailable", None, source, "", note)
 
 
 def haversine_km(lat1, lon1, lat2, lon2) -> float:
@@ -301,7 +315,85 @@ ENV_CATS = {
 }
 
 
-OVERPASS_ENDPOINTS = ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
+# Public Overpass servers in the order we try them, with how many seconds to wait for each answer.
+# overpass-api.de is the main instance. When it is busy it can queue a query for most of a minute (we measured 52 s),
+# so it gets the longest wait. The others answered the same query with identical results in 2 s and 14 s.
+# Mirrors come and go: overpass.kumi.systems and overpass.private.coffee currently answer with an HTML error page
+# ("open64 ... osm3s_osm_base: No such file"), so they are not listed. Re-check this list if lookups start failing.
+OVERPASS_ENDPOINTS = (
+    ("https://overpass-api.de/api/interpreter", 90),
+    ("https://overpass.openstreetmap.fr/api/interpreter", 45),
+    ("https://maps.mail.ru/osm/tools/overpass/api/interpreter", 45),
+)
+OVERPASS_DEADLINE_S = 120          # stop starting new attempts after this long in total
+OVERPASS_ROUNDS = 2                # a second pass over servers that were only busy (not broken)
+OVERPASS_FAILURE_MEMORY_S = 30     # after a failed lookup, don't repeat the same query for this long
+_osm_failed: dict[str, tuple[float, "SourceBusy"]] = {}
+
+
+class _Busy(Exception):
+    """Worth trying again or trying another server (overloaded, timed out, rate limited)."""
+
+
+class _Broken(Exception):
+    """This server returns something unusable (error page, wrong format); skip it for this lookup."""
+
+
+def _overpass_post(url: str, query: str, wait: float) -> dict:
+    try:
+        r = httpx.post(url, data={"data": query}, headers=UA, timeout=wait, follow_redirects=True)
+    except httpx.TimeoutException:
+        raise _Busy(f"no answer in {wait:.0f}s") from None
+    except httpx.TransportError as e:
+        raise _Busy(type(e).__name__) from None
+    if r.status_code in (429, 502, 503, 504):
+        raise _Busy(f"HTTP {r.status_code}")
+    if r.status_code >= 400:
+        raise _Broken(f"HTTP {r.status_code}")
+    try:
+        j = r.json()
+    except ValueError:
+        # some mirrors answer 200 with an HTML error page instead of data
+        raise _Broken("sent a web page instead of data") from None
+    remark = str(j.get("remark") or "")
+    if "runtime error" in remark.lower():
+        raise _Busy(remark[:80])  # Overpass ran out of time or memory, so the result may be incomplete
+    if not isinstance(j.get("elements"), list):
+        raise _Broken("reply had no 'elements'")
+    return j
+
+
+def _overpass_fetch(query: str) -> dict:
+    """Ask the public Overpass servers in turn; raise SourceBusy with a plain-language message if none answers."""
+    deadline = time.monotonic() + OVERPASS_DEADLINE_S
+    skip: set[str] = set()
+    why: dict[str, str] = {}
+    for rnd in range(OVERPASS_ROUNDS):
+        tried = False
+        for url, wait in OVERPASS_ENDPOINTS:
+            host = urlparse(url).netloc
+            left = deadline - time.monotonic()
+            if url in skip or left < 5:
+                continue
+            tried = True
+            try:
+                j = _overpass_post(url, query, min(wait, left))
+                if url != OVERPASS_ENDPOINTS[0][0]:
+                    log.info("Overpass lookup served by %s after: %s", host, why or "main server skipped")
+                return j
+            except _Busy as e:
+                why[host] = str(e)
+            except _Broken as e:
+                why[host] = str(e)
+                skip.add(url)
+        if not tried or rnd == OVERPASS_ROUNDS - 1:
+            break
+        time.sleep(3)
+    detail = "; ".join(f"{h}: {w}" for h, w in why.items()) or "no server could be tried in time"
+    log.warning("Overpass lookup failed (%s)", detail)
+    raise SourceBusy("OpenStreetMap's free servers are busy or down right now. Try again in a few minutes.", detail)
+
+
 
 
 def _overpass(lat, lon, cats: dict) -> dict:
@@ -310,15 +402,7 @@ def _overpass(lat, lon, cats: dict) -> dict:
         for s in sel.split(";"):
             parts.append(f'{s}(around:{r},{lat},{lon});')
     q = f"[out:json][timeout:90];({''.join(parts)});out center tags 6000;"
-    j, err = None, None
-    for ep in OVERPASS_ENDPOINTS:  # public mirror as fallback when the main instance is busy
-        try:
-            j = _get(ep, method="POST", data={"data": q}, retries=1)
-            break
-        except Exception as e:  # noqa: BLE001
-            err = e
-    if j is None:
-        raise err
+    j = _overpass_fetch(q)
     found: dict[str, list] = {c: [] for c in cats}
     for e in j.get("elements", []):
         t = e.get("tags", {})
@@ -362,7 +446,24 @@ def _osm(lat: float, lon: float) -> dict:
             radius.update({c: d / 1000 for c, (_, d) in widen.items()})
         f["_radius_km"] = radius
         return _env("ok", f, "OpenStreetMap (Overpass API)", "https://www.openstreetmap.org/copyright")
-    return _cached("osm_v2", f"{lat:.4f},{lon:.4f}", run)  # v2: drive-distance radii + extra tags
+    key = f"{lat:.4f},{lon:.4f}"
+
+    def guarded():
+        # Errands and Noise & environment share this one query. If it just failed, don't send it again for the
+        # second section (or for a quick re-open of the same report): fail fast with the same message.
+        now = time.monotonic()
+        for k in [k for k, (t, _) in _osm_failed.items() if now - t > OVERPASS_FAILURE_MEMORY_S]:
+            del _osm_failed[k]
+        recent = _osm_failed.get(key)
+        if recent:
+            raise SourceBusy(recent[1].user_message, str(recent[1]))
+        try:
+            return run()
+        except SourceBusy as e:
+            _osm_failed[key] = (time.monotonic(), e)
+            raise
+
+    return _cached("osm_v2", key, guarded)  # v2: drive-distance radii + extra tags
 
 
 def amenities(lat: float, lon: float) -> dict:

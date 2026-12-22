@@ -59,7 +59,7 @@ export function Shell() {
       </header>
       <Outlet />
       <footer className="no-print mx-auto max-w-6xl px-6 pb-10 text-center text-xs text-ink-3">
-        Proof of concept · condo sector uses fictional buildings and synthetic training data · AI runs on local models, condo documents never leave the network ·
+        Proof of concept · condo sector uses fictional buildings and synthetic training data · {!status.data ? "AI features use a language model" : !status.data.ollama ? "AI is offline, so cached demo results are shown" : status.data.backend === "gemini" ? "AI is provided by Google Gemini, so document text, photos and PDFs you analyze are sent to Google" : "AI runs on local models, condo documents never leave the network"} ·
         property research queries public government and OpenStreetMap data for the searched address only
       </footer>
       <LoginDialog open={loginOpen} onDone={() => { setLoginOpen(false); qc.invalidateQueries(); }} />

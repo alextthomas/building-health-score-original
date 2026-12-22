@@ -7,7 +7,7 @@
  "state": "IL",
  "tract": "17031081402",
  "county": "Cook County",
- "analyzed_at": "2026-12-02T13:04:40",
+ "analyzed_at": "2026-12-22T09:48:33",
  "sources": {
   "geocode": {
    "status": "ok",
@@ -1340,20 +1340,926 @@
    "note": "Nearest public schools by distance; attendance zones and quality ratings are not included (production: licensed school-ratings data). Level inferred from school name."
   },
   "amenities": {
-   "status": "unavailable",
-   "data": null,
-   "source": "osm_v2",
-   "url": "",
-   "retrieved_at": "2026-12-02T13:02:11",
-   "note": "RemoteProtocolError: Server disconnected without sending a response."
+   "status": "ok",
+   "data": {
+    "grocery": {
+     "count": 10,
+     "nearest_km": 0.44,
+     "nearest": "Bockwinkel's",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "Bockwinkel's",
+       "km": 0.44,
+       "lat": 41.8927815,
+       "lon": -87.6189694
+      },
+      {
+       "name": "Whole Foods Market",
+       "km": 0.52,
+       "lat": 41.8916289,
+       "lon": -87.6205013
+      },
+      {
+       "name": "Mariano's Fresh Market",
+       "km": 0.73,
+       "lat": 41.8854048,
+       "lon": -87.6189659
+      },
+      {
+       "name": "Bockwinkel's",
+       "km": 0.8,
+       "lat": 41.8866379,
+       "lon": -87.6221064
+      },
+      {
+       "name": "Eataly",
+       "km": 1.01,
+       "lat": 41.892164,
+       "lon": -87.6263766
+      },
+      {
+       "name": "Trader Joe's",
+       "km": 1.02,
+       "lat": 41.8934351,
+       "lon": -87.6262129
+      },
+      {
+       "name": "Jewel-Osco",
+       "km": 1.19,
+       "lat": 41.8921706,
+       "lon": -87.6285729
+      },
+      {
+       "name": "Aldi",
+       "km": 1.29,
+       "lat": 41.8950133,
+       "lon": -87.6289389
+      },
+      {
+       "name": "Whole Foods Market",
+       "km": 1.33,
+       "lat": 41.8964677,
+       "lon": -87.6285605
+      },
+      {
+       "name": "Potash Markets - State Street",
+       "km": 1.43,
+       "lat": 41.8987068,
+       "lon": -87.6280658
+      }
+     ]
+    },
+    "pharmacy": {
+     "count": 13,
+     "nearest_km": 0.35,
+     "nearest": "Walgreens",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "Walgreens",
+       "km": 0.35,
+       "lat": 41.8912174,
+       "lon": -87.6184879
+      },
+      {
+       "name": "Walgreens",
+       "km": 0.46,
+       "lat": 41.8946988,
+       "lon": -87.6165566
+      },
+      {
+       "name": "Walgreens",
+       "km": 0.74,
+       "lat": 41.8943318,
+       "lon": -87.6220162
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.75,
+       "lat": 41.885957,
+       "lon": -87.6203315
+      },
+      {
+       "name": "Walgreens",
+       "km": 0.87,
+       "lat": 41.8898126,
+       "lon": -87.6247078
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 0.96,
+       "lat": 41.8859661,
+       "lon": -87.6238488
+      },
+      {
+       "name": "Walgreens",
+       "km": 1.01,
+       "lat": 41.8964947,
+       "lon": -87.6239568
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 1.07,
+       "lat": 41.8923502,
+       "lon": -87.6270495
+      },
+      {
+       "name": "Walgreens",
+       "km": 1.23,
+       "lat": 41.8830959,
+       "lon": -87.6247316
+      },
+      {
+       "name": "Walgreens",
+       "km": 1.29,
+       "lat": 41.8848484,
+       "lon": -87.6276109
+      },
+      {
+       "name": "Walgreens",
+       "km": 1.41,
+       "lat": 41.8937948,
+       "lon": -87.6308516
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 1.47,
+       "lat": 41.8890447,
+       "lon": -87.6318785
+      },
+      {
+       "name": "CVS Pharmacy",
+       "km": 1.5,
+       "lat": 41.8817505,
+       "lon": -87.6275016
+      }
+     ]
+    },
+    "healthcare": {
+     "count": 14,
+     "nearest_km": 0.57,
+     "nearest": "Northwestern Medicine Imediate Care",
+     "radius_km": 2.0,
+     "points": [
+      {
+       "name": "Northwestern Medicine Imediate Care",
+       "km": 0.57,
+       "lat": 41.8937558,
+       "lon": -87.6201039
+      },
+      {
+       "name": "Chicago Lakeside VA Clinic",
+       "km": 0.69,
+       "lat": 41.8931536,
+       "lon": -87.6221021
+      },
+      {
+       "name": "Medrina",
+       "km": 0.73,
+       "lat": 41.8896279,
+       "lon": -87.6229919
+      },
+      {
+       "name": "Northwestern Memorial Hospital",
+       "km": 0.78,
+       "lat": 41.8950816,
+       "lon": -87.6219152
+      },
+      {
+       "name": "Ann & Robert H. Lurie Children's Hospital",
+       "km": 0.87,
+       "lat": 41.8962599,
+       "lon": -87.622027
+      },
+      {
+       "name": "Michigan Avenue Immediate/Primary Care (MAICOH)",
+       "km": 1.06,
+       "lat": 41.8855573,
+       "lon": -87.624911
+      },
+      {
+       "name": "Concord Medical Center",
+       "km": 1.25,
+       "lat": 41.891417,
+       "lon": -87.6293632
+      },
+      {
+       "name": "Kraff Eye Institute",
+       "km": 1.37,
+       "lat": 41.8829316,
+       "lon": -87.626816
+      },
+      {
+       "name": "Passport Health Chicago Magnificent Mile Travel Vaccine Clinic",
+       "km": 1.37,
+       "lat": 41.9004892,
+       "lon": -87.6247041
+      },
+      {
+       "name": "Planned Parenthood - Loop Health Center",
+       "km": 1.38,
+       "lat": 41.8826356,
+       "lon": -87.6266338
+      },
+      {
+       "name": "Chicago IV Solutions",
+       "km": 1.38,
+       "lat": 41.8953268,
+       "lon": -87.6299482
+      },
+      {
+       "name": "Linda Marino PhD",
+       "km": 1.5,
+       "lat": 41.8800931,
+       "lon": -87.6250768
+      },
+      {
+       "name": "Passport Health Downtown Chicago Travel Clinic",
+       "km": 1.67,
+       "lat": 41.88289,
+       "lon": -87.6313583
+      },
+      {
+       "name": "Midwest Express Clinic",
+       "km": 1.82,
+       "lat": 41.8964204,
+       "lon": -87.6350706
+      }
+     ]
+    },
+    "park": {
+     "count": 48,
+     "nearest_km": 0.14,
+     "nearest": "park",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "park",
+       "km": 0.14,
+       "lat": 41.8913704,
+       "lon": -87.6159303
+      },
+      {
+       "name": "Bennett Park",
+       "km": 0.18,
+       "lat": 41.8914637,
+       "lon": -87.6163325
+      },
+      {
+       "name": "Polk Bros Park",
+       "km": 0.22,
+       "lat": 41.8913122,
+       "lon": -87.6116581
+      },
+      {
+       "name": "park",
+       "km": 0.22,
+       "lat": 41.8917142,
+       "lon": -87.611912
+      },
+      {
+       "name": "Jane Addams Memorial Park",
+       "km": 0.23,
+       "lat": 41.8925581,
+       "lon": -87.6126302
+      },
+      {
+       "name": "Jane Addams Memorial Natural Area",
+       "km": 0.25,
+       "lat": 41.8929584,
+       "lon": -87.6128903
+      },
+      {
+       "name": "Riverwalk East",
+       "km": 0.41,
+       "lat": 41.8880259,
+       "lon": -87.6173665
+      },
+      {
+       "name": "River Esplanade",
+       "km": 0.41,
+       "lat": 41.8890719,
+       "lon": -87.6185269
+      },
+      {
+       "name": "park",
+       "km": 0.43,
+       "lat": 41.8879238,
+       "lon": -87.6174856
+      },
+      {
+       "name": "park",
+       "km": 0.45,
+       "lat": 41.887917,
+       "lon": -87.6178735
+      },
+      {
+       "name": "Ogden Plaza",
+       "km": 0.47,
+       "lat": 41.890282,
+       "lon": -87.6199496
+      },
+      {
+       "name": "Milton Lee Olive Park",
+       "km": 0.49,
+       "lat": 41.8944583,
+       "lon": -87.6106976
+      },
+      {
+       "name": "park",
+       "km": 0.5,
+       "lat": 41.8866488,
+       "lon": -87.616176
+      },
+      {
+       "name": "Cascade Park",
+       "km": 0.54,
+       "lat": 41.8860889,
+       "lon": -87.6150265
+      },
+      {
+       "name": "park",
+       "km": 0.58,
+       "lat": 41.8859138,
+       "lon": -87.6160168
+      },
+      {
+       "name": "park",
+       "km": 0.6,
+       "lat": 41.8859647,
+       "lon": -87.6171048
+      },
+      {
+       "name": "Lakeshore East Park",
+       "km": 0.61,
+       "lat": 41.8860271,
+       "lon": -87.6177034
+      },
+      {
+       "name": "Aqua Lifestyle Garden",
+       "km": 0.69,
+       "lat": 41.8863251,
+       "lon": -87.6199027
+      },
+      {
+       "name": "park",
+       "km": 0.79,
+       "lat": 41.8974831,
+       "lon": -87.6179012
+      },
+      {
+       "name": "park",
+       "km": 0.8,
+       "lat": 41.8850537,
+       "lon": -87.6198567
+      },
+      {
+       "name": "Lake Shore Park",
+       "km": 0.82,
+       "lat": 41.8972399,
+       "lon": -87.6195125
+      },
+      {
+       "name": "Peanut Park",
+       "km": 0.85,
+       "lat": 41.8834342,
+       "lon": -87.6158979
+      },
+      {
+       "name": "Maggie Daley Park",
+       "km": 0.95,
+       "lat": 41.8827196,
+       "lon": -87.6176085
+      },
+      {
+       "name": "Seneca Park",
+       "km": 0.96,
+       "lat": 41.8972013,
+       "lon": -87.6223428
+      },
+      {
+       "name": "Eli M. Schulman Playground",
+       "km": 0.97,
+       "lat": 41.8971987,
+       "lon": -87.6225495
+      }
+     ]
+    },
+    "transit": {
+     "count": 78,
+     "nearest_km": 0.09,
+     "nearest": "Illinois & Peshtigo",
+     "radius_km": 1.0,
+     "points": [
+      {
+       "name": "Illinois & Peshtigo",
+       "km": 0.09,
+       "lat": 41.8910278,
+       "lon": -87.6153855
+      },
+      {
+       "name": "Illinois & Lake Shore Drive",
+       "km": 0.11,
+       "lat": 41.8910562,
+       "lon": -87.6130042
+      },
+      {
+       "name": "Grand & Peshtigo",
+       "km": 0.15,
+       "lat": 41.8919731,
+       "lon": -87.6155418
+      },
+      {
+       "name": "Grand & Streeter",
+       "km": 0.22,
+       "lat": 41.8920631,
+       "lon": -87.6121554
+      },
+      {
+       "name": "McClurg & Grand",
+       "km": 0.28,
+       "lat": 41.8916638,
+       "lon": -87.6175853
+      },
+      {
+       "name": "Illinois & McClurg",
+       "km": 0.3,
+       "lat": 41.8909764,
+       "lon": -87.6179088
+      },
+      {
+       "name": "Grand & McClurg",
+       "km": 0.33,
+       "lat": 41.8919168,
+       "lon": -87.6181172
+      },
+      {
+       "name": "Navy Pier Terminal",
+       "km": 0.37,
+       "lat": 41.8923413,
+       "lon": -87.6101955
+      },
+      {
+       "name": "Paratransit",
+       "km": 0.37,
+       "lat": 41.8918062,
+       "lon": -87.6099388
+      },
+      {
+       "name": "Navy Pier Terminal",
+       "km": 0.37,
+       "lat": 41.8928418,
+       "lon": -87.6106736
+      },
+      {
+       "name": "McClurg & Ontario",
+       "km": 0.38,
+       "lat": 41.8933008,
+       "lon": -87.6176673
+      },
+      {
+       "name": "Navy Pier Terminal",
+       "km": 0.39,
+       "lat": 41.892344,
+       "lon": -87.6100531
+      },
+      {
+       "name": "Navy Pier Terminal",
+       "km": 0.39,
+       "lat": 41.8925921,
+       "lon": -87.610207
+      },
+      {
+       "name": "Navy Pier Terminal",
+       "km": 0.4,
+       "lat": 41.8925955,
+       "lon": -87.6100608
+      },
+      {
+       "name": "Illinois & Columbus",
+       "km": 0.41,
+       "lat": 41.8909459,
+       "lon": -87.6193023
+      },
+      {
+       "name": "McClurg & Ontario",
+       "km": 0.41,
+       "lat": 41.893562,
+       "lon": -87.617833
+      },
+      {
+       "name": "Columbus & Illinois",
+       "km": 0.48,
+       "lat": 41.8908363,
+       "lon": -87.6200598
+      },
+      {
+       "name": "Grand & Fairbanks/Columbus",
+       "km": 0.48,
+       "lat": 41.8918993,
+       "lon": -87.6199367
+      },
+      {
+       "name": "Columbus & Illinois",
+       "km": 0.5,
+       "lat": 41.8911262,
+       "lon": -87.6203875
+      },
+      {
+       "name": "McClurg & Huron",
+       "km": 0.52,
+       "lat": 41.8948975,
+       "lon": -87.6177195
+      },
+      {
+       "name": "McClurg & Huron",
+       "km": 0.52,
+       "lat": 41.8947487,
+       "lon": -87.6178622
+      },
+      {
+       "name": "Columbus & North Water",
+       "km": 0.52,
+       "lat": 41.8894161,
+       "lon": -87.6202554
+      },
+      {
+       "name": "Fairbanks & Ohio",
+       "km": 0.53,
+       "lat": 41.8922457,
+       "lon": -87.6204084
+      },
+      {
+       "name": "Fairbanks & Ohio",
+       "km": 0.53,
+       "lat": 41.8928319,
+       "lon": -87.6201437
+      },
+      {
+       "name": "Columbus & North Water",
+       "km": 0.54,
+       "lat": 41.8897101,
+       "lon": -87.6205793
+      }
+     ]
+    },
+    "dining": {
+     "count": 432,
+     "nearest_km": 0.06,
+     "nearest": "Kanela Breakfast Club",
+     "radius_km": 1.5,
+     "points": [
+      {
+       "name": "Kanela Breakfast Club",
+       "km": 0.06,
+       "lat": 41.8912617,
+       "lon": -87.6149427
+      },
+      {
+       "name": "Carson's Ribs",
+       "km": 0.09,
+       "lat": 41.8909219,
+       "lon": -87.6153399
+      },
+      {
+       "name": "Cupitol Coffee & Eatery",
+       "km": 0.1,
+       "lat": 41.8909189,
+       "lon": -87.6155741
+      },
+      {
+       "name": "Pinched",
+       "km": 0.13,
+       "lat": 41.8906575,
+       "lon": -87.6158586
+      },
+      {
+       "name": "Pinstripes",
+       "km": 0.16,
+       "lat": 41.8909495,
+       "lon": -87.6162491
+      },
+      {
+       "name": "Casa Margarita",
+       "km": 0.2,
+       "lat": 41.8913101,
+       "lon": -87.6120001
+      },
+      {
+       "name": "Robert's Pizza Company",
+       "km": 0.23,
+       "lat": 41.8906336,
+       "lon": -87.617051
+      },
+      {
+       "name": "Starbucks",
+       "km": 0.25,
+       "lat": 41.8906383,
+       "lon": -87.6173152
+      },
+      {
+       "name": "Caff\u00e8 Oliva",
+       "km": 0.27,
+       "lat": 41.893123,
+       "lon": -87.6128059
+      },
+      {
+       "name": "Subway",
+       "km": 0.27,
+       "lat": 41.891458,
+       "lon": -87.6174393
+      },
+      {
+       "name": "Joe & The Juice",
+       "km": 0.29,
+       "lat": 41.8920171,
+       "lon": -87.6174715
+      },
+      {
+       "name": "Yolk",
+       "km": 0.34,
+       "lat": 41.8921642,
+       "lon": -87.6180984
+      },
+      {
+       "name": "Buona",
+       "km": 0.35,
+       "lat": 41.8929717,
+       "lon": -87.6175483
+      },
+      {
+       "name": "Taco Rio",
+       "km": 0.36,
+       "lat": 41.8878148,
+       "lon": -87.6156494
+      },
+      {
+       "name": "Niu Japanese Fusion",
+       "km": 0.37,
+       "lat": 41.8912044,
+       "lon": -87.6187447
+      },
+      {
+       "name": "Starbucks",
+       "km": 0.38,
+       "lat": 41.8933007,
+       "lon": -87.6175766
+      },
+      {
+       "name": "Poke Pok\u00e9",
+       "km": 0.39,
+       "lat": 41.8925119,
+       "lon": -87.6184597
+      },
+      {
+       "name": "Reunion by Chef Art Smith",
+       "km": 0.39,
+       "lat": 41.8914286,
+       "lon": -87.6096534
+      },
+      {
+       "name": "Giordano's Pizzeria",
+       "km": 0.4,
+       "lat": 41.8919214,
+       "lon": -87.6096658
+      },
+      {
+       "name": "Dollop Coffee",
+       "km": 0.41,
+       "lat": 41.8924751,
+       "lon": -87.6187471
+      },
+      {
+       "name": "Bombay Wraps",
+       "km": 0.41,
+       "lat": 41.8927994,
+       "lon": -87.6186395
+      },
+      {
+       "name": "ETA Restaurant + Bar",
+       "km": 0.43,
+       "lat": 41.8898716,
+       "lon": -87.6193007
+      },
+      {
+       "name": "McDonald's",
+       "km": 0.44,
+       "lat": 41.8940272,
+       "lon": -87.6176392
+      },
+      {
+       "name": "McDonald's",
+       "km": 0.46,
+       "lat": 41.8915774,
+       "lon": -87.6087562
+      },
+      {
+       "name": "Monarch&Lion",
+       "km": 0.47,
+       "lat": 41.8911811,
+       "lon": -87.6199775
+      }
+     ]
+    },
+    "fitness": {
+     "count": 17,
+     "nearest_km": 0.4,
+     "nearest": "Solidcore",
+     "radius_km": 2.0,
+     "points": [
+      {
+       "name": "Solidcore",
+       "km": 0.4,
+       "lat": 41.8908791,
+       "lon": -87.6191083
+      },
+      {
+       "name": "Pure Barre",
+       "km": 0.49,
+       "lat": 41.8932599,
+       "lon": -87.6193374
+      },
+      {
+       "name": "Planet Fitness",
+       "km": 0.51,
+       "lat": 41.8911742,
+       "lon": -87.6205169
+      },
+      {
+       "name": "CorePower Yoga",
+       "km": 0.65,
+       "lat": 41.8932409,
+       "lon": -87.6215611
+      },
+      {
+       "name": "Orangetheory Fitness",
+       "km": 0.66,
+       "lat": 41.891634,
+       "lon": -87.6221875
+      },
+      {
+       "name": "Lake Shore Park Fieldhouse",
+       "km": 0.76,
+       "lat": 41.8972048,
+       "lon": -87.6178758
+      },
+      {
+       "name": "Lakeshore Athletic Club",
+       "km": 0.83,
+       "lat": 41.886149,
+       "lon": -87.6219436
+      },
+      {
+       "name": "LA Fitness",
+       "km": 1.21,
+       "lat": 41.88436,
+       "lon": -87.6258983
+      },
+      {
+       "name": "Topgolf",
+       "km": 1.3,
+       "lat": 41.8998016,
+       "lon": -87.6245843
+      },
+      {
+       "name": "Life Time",
+       "km": 1.36,
+       "lat": 41.8964686,
+       "lon": -87.6289085
+      },
+      {
+       "name": "First Ascent Block 37",
+       "km": 1.42,
+       "lat": 41.8840436,
+       "lon": -87.6287724
+      },
+      {
+       "name": "Studio Three River North",
+       "km": 1.45,
+       "lat": 41.8938734,
+       "lon": -87.6313637
+      },
+      {
+       "name": "BodyRok",
+       "km": 1.5,
+       "lat": 41.8954617,
+       "lon": -87.6314429
+      },
+      {
+       "name": "ONYX",
+       "km": 1.56,
+       "lat": 41.8967883,
+       "lon": -87.631465
+      },
+      {
+       "name": "Vibez",
+       "km": 1.7,
+       "lat": 41.8942702,
+       "lon": -87.6343537
+      },
+      {
+       "name": "CorePower Yoga",
+       "km": 1.75,
+       "lat": 41.8833609,
+       "lon": -87.6328574
+      },
+      {
+       "name": "East Bank Club",
+       "km": 2.07,
+       "lat": 41.8901108,
+       "lon": -87.6393048
+      }
+     ]
+    },
+    "library": {
+     "count": 6,
+     "nearest_km": 0.67,
+     "nearest": "Northwestern University Law Library",
+     "radius_km": 2.0,
+     "points": [
+      {
+       "name": "Northwestern University Law Library",
+       "km": 0.67,
+       "lat": 41.8965181,
+       "lon": -87.6173152
+      },
+      {
+       "name": "Water Works, Chicago Public Library",
+       "km": 1.04,
+       "lat": 41.8973866,
+       "lon": -87.6234683
+      },
+      {
+       "name": "John M. Flaxman Library",
+       "km": 1.45,
+       "lat": 41.8810135,
+       "lon": -87.6256932
+      },
+      {
+       "name": "Ryerson & Burnham Libraries",
+       "km": 1.5,
+       "lat": 41.8793892,
+       "lon": -87.6236689
+      },
+      {
+       "name": "The Newberry Library",
+       "km": 1.69,
+       "lat": 41.9001627,
+       "lon": -87.6305886
+      },
+      {
+       "name": "Harold Washington Library Center",
+       "km": 1.99,
+       "lat": 41.8763211,
+       "lon": -87.6282154
+      }
+     ]
+    }
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-12-22T09:48:33",
+   "note": "Straight-line distances. Community-mapped; coverage varies by area. \u00a9 OpenStreetMap contributors (ODbL)."
   },
   "environment": {
-   "status": "unavailable",
-   "data": null,
-   "source": "osm_v2",
-   "url": "",
-   "retrieved_at": "2026-12-02T13:04:39",
-   "note": "ReadTimeout: The read operation timed out"
+   "status": "ok",
+   "data": {
+    "major road": {
+     "nearest_km": 0.01,
+     "nearest": "Lower Jean Baptiste Point DuSable Lake Shore Drive",
+     "radius_km": 0.6
+    },
+    "railway": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 0.6
+    },
+    "airport": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 6.0
+    },
+    "industrial area": {
+     "nearest_km": 0.36,
+     "nearest": "industrial area",
+     "radius_km": 0.5
+    },
+    "landfill": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 2.0
+    },
+    "power plant": {
+     "nearest_km": null,
+     "nearest": null,
+     "radius_km": 2.0
+    }
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-12-22T09:48:33",
+   "note": "Proximity to noise/environmental sources. \u00a9 OpenStreetMap contributors (ODbL)."
   },
   "housing": {
    "status": "ok",
@@ -1394,36 +2300,37 @@
   "schools": {
    "score": 84,
    "reasons": [
-    "Nearest elementary: Ogden Elem School (1.6 km)",
-    "Nearest middle: Madero Middle School (9.3 km)",
-    "Nearest high: Intrinsic 2 Charter High School (1.8 km)",
+    "Nearest elementary: Ogden Elem School (1.0 mi)",
+    "Nearest middle: Madero Middle School (5.8 mi)",
+    "Nearest high: Intrinsic 2 Charter High School (1.1 mi)",
     "Distance only - assigned schools and bus service depend on district attendance zones"
    ],
    "label": "School access"
   },
   "convenience": {
-   "score": null,
+   "score": 100,
    "reasons": [
-    "Amenity data unavailable"
+    "Grocery: 0.3 mi, walkable (10 within 0.9 mi)",
+    "Healthcare: 0.4 mi, walkable (14 within 1.2 mi)",
+    "Pharmacy: 0.2 mi, walkable (13 within 0.9 mi)",
+    "Park/playground: 450 ft, walkable (48 within 0.9 mi)",
+    "Restaurants/caf\u00e9s: 200 ft, walkable (432 within 0.9 mi)",
+    "Library: 0.4 mi, walkable (6 within 1.2 mi)",
+    "Gym/sports: 0.2 mi, walkable (17 within 1.2 mi)",
+    "Transit stop: 300 ft"
    ],
    "label": "Everyday convenience"
   },
   "quiet": {
-   "score": null,
+   "score": 50,
    "reasons": [
-    "Environment data unavailable"
+    "Highway/major road within 500 ft (noise, air quality) (50 ft)",
+    "Industrial land use within 0.3 mi (0.2 mi)"
    ],
    "label": "Noise & environment"
   }
  },
- "default_weights": {
-  "hazards": 3,
-  "safety": 3,
-  "schools": 2,
-  "convenience": 2,
-  "quiet": 2
- },
- "fit": 55,
+ "fit": 62,
  "implications": [
   {
    "severity": "medium",
@@ -1448,24 +2355,38 @@
    "title": "Higher reported crime than state average",
    "detail": "Reported rates are city/county-wide. Review local police incident maps for the specific blocks and ask about building security.",
    "source": "FBI CDE"
+  },
+  {
+   "severity": "low",
+   "title": "Next to a major road",
+   "detail": "Visit at rush hour to judge noise; consider air filtration.",
+   "source": "OpenStreetMap"
   }
  ],
+ "default_weights": {
+  "hazards": 3,
+  "safety": 3,
+  "schools": 2,
+  "convenience": 2,
+  "quiet": 2
+ },
  "model": "gemini-flash-lite-latest",
  "brief": {
   "what_to_know": [
-   "The property is located in FEMA flood zone X, designated as an area of minimal flood hazard with no Special Flood Hazard Area (SFHA) present [FEMA flood map].",
-   "The FEMA Risk Index rates the overall natural hazard risk as relatively low, with relatively high ratings for tornado, heat wave, and cold wave hazards, and a relatively moderate rating for winter weather [FEMA Risk Index].",
-   "Reported crime figures from the Chicago Police Department show city-wide rates of 539.8 for violent crime and 3489.9 for property crime per 100,000 residents [FBI crime data].",
-   "Nearby educational facilities include Ogden Elem School at 1.6 km and Intrinsic 2 Charter High School at 1.77 km [NCES schools].",
-   "Housing context data for the census tract reports a median home value of $636,300, a median gross rent of $2,966, an owner-occupied percentage of 30.3%, and a median year built of 2002 [Census ACS]."
+   "The property is located in FEMA Flood Zone X, designated as an area of minimal flood hazard with no Special Flood Hazard Area [FEMA flood map].",
+   "The FEMA Risk Index rates overall natural hazard risk as relatively low, though tornado, heat wave, and cold wave are rated relatively high, and winter weather is rated relatively moderate [FEMA Risk Index].",
+   "Reported crime rates for the Chicago Police Department city-wide are 539.8 for violent crime and 3489.9 for property crime per 100,000 residents [FBI crime data].",
+   "Nearby amenities include dining at 200 ft, transit at 300 ft, a park at 450 ft, a pharmacy and fitness center at 0.2 mi, grocery at 0.3 mi, and healthcare and a library at 0.4 mi [OpenStreetMap].",
+   "The property is located 50 ft from a major road and 0.2 mi from an industrial area [OpenStreetMap].",
+   "Housing context for the census tract indicates a median home value of $636,300, a median gross rent of $2,966, an owner-occupied percentage of 30.3%, and a median year built of 2002 [Census ACS]."
   ],
   "questions": [
-   "What specific building materials and window specifications are used to withstand severe wind and tornado events?",
-   "How does the building's heating and cooling system perform during extreme cold waves and heat waves?",
-   "What are the historical winter weather maintenance and snow removal procedures for the property and surrounding access points?",
-   "What specific insurance endorsements or coverage adjustments are recommended for properties in this specific census tract and hazard profile?",
-   "Are there any special assessments or association rules regarding building envelope resilience against severe weather?"
+   "What specific insurance coverage is recommended given the relatively high ratings for tornadoes, heat waves, and cold waves?",
+   "Are there any special assessments or building policies regarding severe wind or winter weather preparedness?",
+   "What specific mitigation measures are in place for the property being located 50 ft from a major road?",
+   "How do building management or local homeowner associations handle extreme heat and cold wave emergencies?",
+   "What are the specific parking and transit access details given the transit location at 300 ft?"
   ]
  },
- "elapsed_s": 892.5
+ "elapsed_s": 38.9
 }

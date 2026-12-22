@@ -132,3 +132,140 @@ def test_fbi_falls_back_when_rate_limited(monkeypatch):
     monkeypatch.setattr(sources, "FBI_KEY", "real-key")
     assert sources._fbi_get("/agency/byStateAbbr/RI") == {"ok": True}
     assert calls[0].startswith(sources.FBI) and calls[1].startswith(sources.CDE)
+
+# ---------- OpenStreetMap (Overpass) reliability ----------
+# Real failures seen in production: the main server answers "502 at capacity" or queues for ~50 s, and one mirror
+# answered HTTP 200 with an HTML error page (which broke JSON parsing and defeated the fallback).
+GROCERY = {"type": "node", "lat": 40.001, "lon": -105.0, "tags": {"shop": "supermarket", "name": "Test Market"}}
+MAIN, FR, RU = "overpass-api.de", "overpass.openstreetmap.fr", "maps.mail.ru"
+
+
+def _json(elements=(), **extra):
+    return httpx.Response(200, json={"elements": list(elements), **extra})
+
+
+BUSY = lambda code=502: httpx.Response(code, text="# 502 Gateway Timeout. This Overpass API server is currently at capacity.")  # noqa: E731
+HTML_ERROR = lambda: httpx.Response(200, text='<?xml version="1.0"?><html><body>Error : runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base</body></html>')  # noqa: E731
+
+
+@pytest.fixture
+def overpass(tmp_path, monkeypatch):
+    """Fake the public Overpass servers. `world.replies[host]` is a Response, an exception, or a list used in order."""
+    monkeypatch.setattr(cache, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(sources, "_osm_failed", {})
+    monkeypatch.setattr(sources.time, "sleep", lambda s: None)
+
+    class World:
+        replies: dict = {}
+        calls: list = []
+
+    w = World()
+    w.calls = []
+
+    def fake_post(url, data=None, headers=None, timeout=None, follow_redirects=None):
+        host = url.split("/")[2]
+        w.calls.append((host, timeout))
+        r = w.replies[host]
+        if isinstance(r, list):
+            r = r.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+    monkeypatch.setattr(sources.httpx, "post", fake_post)
+    return w
+
+
+def test_overpass_main_server_gets_the_longest_wait_and_a_busy_main_falls_back(overpass):
+    overpass.replies = {MAIN: BUSY(), FR: _json([GROCERY]), RU: _json()}
+    j = sources._overpass_fetch("q")
+    assert j["elements"] == [GROCERY]
+    assert overpass.calls == [(MAIN, 90), (FR, 45)]
+
+
+def test_overpass_skips_servers_that_send_web_pages_or_runtime_errors(overpass):
+    overpass.replies = {
+        MAIN: _json(remark='runtime error: Query timed out in "query" at line 1 after 90 seconds.'),  # partial results: don't trust
+        FR: HTML_ERROR(),   # HTTP 200 but not data
+        RU: _json([GROCERY]),
+    }
+    assert sources._overpass_fetch("q")["elements"] == [GROCERY]
+    assert [h for h, _ in overpass.calls] == [MAIN, FR, RU]
+
+
+def test_overpass_second_round_retries_busy_servers_but_not_broken_ones(overpass):
+    overpass.replies = {MAIN: [BUSY(), _json([GROCERY])], FR: [HTML_ERROR()], RU: [BUSY(503)]}
+    assert sources._overpass_fetch("q")["elements"] == [GROCERY]
+    assert [h for h, _ in overpass.calls] == [MAIN, FR, RU, MAIN]   # FR is not asked again
+
+
+def test_overpass_timeouts_and_connection_errors_count_as_busy(overpass):
+    overpass.replies = {MAIN: [httpx.ReadTimeout("slow"), httpx.ConnectError("down")], FR: [httpx.ConnectTimeout("x"), _json([GROCERY])], RU: [BUSY(429)]}
+    assert sources._overpass_fetch("q")["elements"] == [GROCERY]
+
+
+def test_overpass_gives_a_plain_message_and_logs_the_detail_when_every_server_fails(overpass, caplog):
+    overpass.replies = {MAIN: BUSY(), FR: HTML_ERROR(), RU: [httpx.ReadTimeout("slow"), httpx.ReadTimeout("slow")]}
+    with caplog.at_level("WARNING", logger="bhs.sources"):
+        with pytest.raises(sources.SourceBusy) as e:
+            sources._overpass_fetch("q")
+    assert "busy or down" in e.value.user_message and "Try again in a few minutes" in e.value.user_message
+    assert "JSON" not in e.value.user_message and "Error" not in e.value.user_message
+    detail = str(e.value)
+    assert f"{MAIN}: HTTP 502" in detail and f"{FR}: sent a web page" in detail and f"{RU}: no answer in 45s" in detail
+    assert any("Overpass lookup failed" in r.message and MAIN in r.message for r in caplog.records)
+
+
+def test_overpass_stops_starting_attempts_after_the_deadline(overpass, monkeypatch):
+    monkeypatch.setattr(sources, "OVERPASS_DEADLINE_S", 0)
+    overpass.replies = {}
+    with pytest.raises(sources.SourceBusy) as e:
+        sources._overpass_fetch("q")
+    assert overpass.calls == [] and "in time" in str(e.value)
+
+
+def test_unavailable_osm_data_carries_a_readable_note_for_both_sections(overpass):
+    overpass.replies = {MAIN: BUSY(), FR: HTML_ERROR(), RU: BUSY()}
+    for fn in (sources.amenities, sources.environment):
+        r = fn(40.0, -105.0)
+        assert r["status"] == "unavailable" and r["data"] is None
+        assert r["note"].startswith("OpenStreetMap's free servers are busy or down right now")
+        assert "JSONDecodeError" not in r["note"]
+
+
+def test_a_failed_osm_lookup_is_not_repeated_for_the_second_section(overpass):
+    overpass.replies = {MAIN: [BUSY()] * 20, FR: [HTML_ERROR()] * 20, RU: [BUSY()] * 20}
+    sources.amenities(40.0, -105.0)
+    first = len(overpass.calls)
+    assert first > 0
+    sources.environment(40.0, -105.0)                      # the same query: must fail fast without new requests
+    sources.amenities(40.0, -105.0)
+    assert len(overpass.calls) == first
+    sources.environment(41.0, -106.0)                      # a different place is not blocked
+    assert len(overpass.calls) > first
+    # after the memory window the same place is tried again
+    n = len(overpass.calls)
+    key = "40.0000,-105.0000"
+    t, err = sources._osm_failed[key]
+    sources._osm_failed[key] = (t - sources.OVERPASS_FAILURE_MEMORY_S - 1, err)
+    sources.amenities(40.0, -105.0)
+    assert len(overpass.calls) > n
+
+
+def test_osm_success_is_parsed_and_cached(overpass):
+    overpass.replies = {MAIN: _json([GROCERY])}
+    am = sources.amenities(40.0, -105.0)
+    assert am["status"] == "ok" and am["data"]["grocery"]["nearest"] == "Test Market" and 0.1 < am["data"]["grocery"]["nearest_km"] < 0.12
+    env = sources.environment(40.0, -105.0)
+    assert env["status"] == "ok" and env["data"]["major road"]["nearest_km"] is None
+    n = len(overpass.calls)
+    sources.amenities(40.0, -105.0)
+    assert len(overpass.calls) == n                         # served from the 30-day cache
+    assert sources._osm_failed == {}
+
+
+def test_a_later_success_is_not_blocked_by_an_earlier_failure_of_another_place(overpass):
+    overpass.replies = {MAIN: [BUSY(), BUSY()], FR: [HTML_ERROR()], RU: [BUSY(), BUSY()]}   # down on both passes
+    assert sources.amenities(40.0, -105.0)["status"] == "unavailable"
+    overpass.replies[MAIN] = _json([GROCERY])
+    assert sources.amenities(41.0, -106.0)["status"] == "ok"
