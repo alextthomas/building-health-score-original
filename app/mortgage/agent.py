@@ -193,6 +193,8 @@ def run_tool(name: str, args: dict, saved_offers: list[dict] | None = None, hori
 def chat(history: list[dict], calculator_inputs: dict | None = None, offers: list[dict] | None = None,
          horizon_years: float | None = None) -> dict:
     """history: [{"role": "user"|"assistant", "text"}] ending with the user's message."""
+    # lender contact details stay in the browser; they are not needed to compare offers
+    offers = [{k: v for k, v in o.items() if k not in ("contact_email", "loan_officer")} for o in offers] if offers else offers
     system = SYSTEM
     if calculator_inputs:
         system += ("\n\nThe user's calculator on this page currently has these inputs (same fields as "

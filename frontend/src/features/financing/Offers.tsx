@@ -5,43 +5,16 @@ import { api, postJSON } from "@/lib/api";
 import { Badge, Button, Card, CardHeader } from "@/components/ui";
 import { cn, money } from "@/lib/utils";
 import { PROGRAMS } from "./model";
+import { Followup } from "./Followup";
+import { blank, toApiOffer, type NumField, type OfferForm } from "./offerModel";
+
+export { toApiOffer };
+export type { OfferForm };
 
 /* Compare Loan Estimates side by side. Offers stay in this browser (localStorage); the math runs in
    app/mortgage/offers.py so the assistant and this table always agree. */
 
 const STORE = "bh-offers-v1";
-const NUM_FIELDS = ["loan_amount", "rate", "apr", "term_years", "monthly_pi", "monthly_mi", "origination_charges", "points",
-  "lender_credits", "services_cost", "cash_to_close"] as const;
-type NumField = (typeof NUM_FIELDS)[number];
-export type OfferForm = { id: string; name: string; nmls_id: string; program: string; rate_lock_expires: string; estimate_date: string }
-  & Record<NumField, string> & { unverified?: string[] };
-
-const blank = (): OfferForm => ({
-  id: Math.random().toString(36).slice(2), name: "", nmls_id: "", program: "", rate_lock_expires: "", estimate_date: "",
-  loan_amount: "", rate: "", apr: "", term_years: "30", monthly_pi: "", monthly_mi: "", origination_charges: "", points: "",
-  lender_credits: "", services_cost: "", cash_to_close: "",
-});
-
-/** Form -> API offer, or null if the required fields (lender, loan amount, rate) aren't filled in yet. */
-export function toApiOffer(o: OfferForm) {
-  const num = (v: string) => (v.trim() === "" || !Number.isFinite(Number(v)) ? undefined : Number(v));
-  const loan = num(o.loan_amount), rate = num(o.rate);
-  if (!o.name.trim() || !loan || loan <= 0 || !rate || rate <= 0 || rate > 25) return null;
-  const out: Record<string, unknown> = { name: o.name.trim().slice(0, 120) };
-  for (const k of NUM_FIELDS) {
-    const v = num(o[k]);
-    if (v == null) continue;
-    if (k === "term_years") out[k] = Math.min(40, Math.max(5, Math.round(v)));
-    else if (k === "cash_to_close") out[k] = v;
-    else if (v >= 0) out[k] = v;
-  }
-  const id = o.nmls_id.replace(/\D/g, "").slice(0, 20);
-  if (id) out.nmls_id = id;
-  if (PROGRAMS.some((p) => p.key === o.program)) out.program = o.program;
-  for (const k of ["rate_lock_expires", "estimate_date"] as const) if (/^\d{4}-\d{2}-\d{2}$/.test(o[k])) out[k] = o[k];
-  return out;
-}
-
 export function useOffers() {
   const [horizon, setHorizon] = useState(() => localStorage.getItem(STORE + "-years") || "7");
   useEffect(() => { localStorage.setItem(STORE + "-years", horizon); }, [horizon]);
@@ -82,7 +55,7 @@ export function Offers({ offers, setOffers, horizon, setHorizon, defaultLoan, ge
         subtitle="Type in the numbers from each lender's Loan Estimate, or upload the PDF. Saved in this browser only." />
       <div className="grid gap-4 px-6 md:grid-cols-2 xl:grid-cols-3">
         {offers.map((o, i) => (
-          <OfferCard key={o.id} o={o} index={i} defaultLoan={defaultLoan} gemini={gemini} onChange={(p) => update(o.id, p)}
+          <OfferCard key={o.id} o={o} index={i} others={offers.filter((x) => x.id !== o.id)} defaultLoan={defaultLoan} gemini={gemini} onChange={(p) => update(o.id, p)}
             onRemove={offers.length > 1 ? () => setOffers((os) => os.filter((x) => x.id !== o.id)) : undefined} />
         ))}
         {offers.length < 8 && (
@@ -109,8 +82,8 @@ export function Offers({ offers, setOffers, horizon, setHorizon, defaultLoan, ge
 
 /* ---------------------------------------------------------------- one offer */
 
-function OfferCard({ o, index, onChange, onRemove, defaultLoan, gemini }:
-  { o: OfferForm; index: number; onChange: (p: Partial<OfferForm>) => void; onRemove?: () => void; defaultLoan?: number; gemini: boolean }) {
+function OfferCard({ o, index, others, onChange, onRemove, defaultLoan, gemini }:
+  { o: OfferForm; index: number; others: OfferForm[]; onChange: (p: Partial<OfferForm>) => void; onRemove?: () => void; defaultLoan?: number; gemini: boolean }) {
   const file = useRef<HTMLInputElement>(null);
   const [reading, setReading] = useState(false);
   const [msg, setMsg] = useState<{ text: string; bad?: boolean } | null>(null);
@@ -196,6 +169,7 @@ function OfferCard({ o, index, onChange, onRemove, defaultLoan, gemini }:
         </label>
       </div>
       <LicenseCheck nmls={o.nmls_id} onChange={(v) => onChange({ nmls_id: v })} name={o.name} />
+      <div className="mt-3"><Followup o={o} others={others} onChange={onChange} gemini={gemini} /></div>
     </div>
   );
 }

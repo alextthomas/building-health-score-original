@@ -14,6 +14,8 @@ from app import llm
 FIELDS = {
     "name": "lender name (the company, top of page 1)",
     "nmls_id": "the loan officer's NMLS ID number, or the lender's if only that is shown (page 3)",
+    "loan_officer": "the loan officer's name (page 3, Contact Information)",
+    "contact_email": "the loan officer's email address (page 3, Contact Information), or the lender's if only that is shown",
     "program": "loan type: conventional, fha, va or usda (page 1, 'Loan Type')",
     "loan_amount": "loan amount in dollars (page 1)",
     "rate": "interest rate in percent, e.g. 6.875 (page 1)",
@@ -101,6 +103,18 @@ def extract(pdf: bytes) -> dict:
             p = str(v).strip().lower()
             if p in ("conventional", "fha", "va", "usda"):
                 out[k] = p
+        elif k == "contact_email":
+            e = str(v).strip().lower()
+            if re.fullmatch(r"[^@\s<>,;\"'()\\]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,}", e) and e in text.lower():
+                out[k] = e
+            else:
+                dropped.append(k)
+        elif k == "loan_officer":
+            nm = re.sub(r"\s+", " ", str(v)).strip()[:120]
+            if nm and nm.lower() in re.sub(r"\s+", " ", text).lower():
+                out[k] = nm
+            else:
+                dropped.append(k)
         elif k == "nmls_id":
             d = re.sub(r"\D", "", str(v))
             if d and d in re.sub(r"\D", " ", text).split():

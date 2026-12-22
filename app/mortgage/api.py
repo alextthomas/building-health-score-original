@@ -4,12 +4,12 @@ from __future__ import annotations
 from typing import Literal
 
 import httpx
-from fastapi import APIRouter, File, HTTPException, Query, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app import llm
-from app.mortgage import agent, finite, lenders, loan_estimate
+from app.mortgage import agent, finite, followup, lenders, loan_estimate
 from app.mortgage import offers as offers_mod
 from app.mortgage.underwriting import compute, implied_dti
 
@@ -76,6 +76,9 @@ class Offer(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str = Field(min_length=1, max_length=120)
     nmls_id: str | None = Field(None, max_length=20, pattern=r"^\d*$")
+    loan_officer: str | None = Field(None, max_length=120, pattern=r"^[^\r\n<>]*$")
+    # goes into a mail link, so no whitespace, quotes, commas or semicolons (which could add recipients)
+    contact_email: str | None = Field(None, max_length=254, pattern=r"^[^@\s<>,;\"'()\\]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,}$")
     program: Program | None = None
     loan_amount: float = Field(gt=0, le=_MONEY)
     rate: float = Field(gt=0, le=25)
@@ -176,6 +179,60 @@ async def extract_offer(file: UploadFile = File(...)):
         raise HTTPException(503, "The AI model is offline, so PDFs can't be read right now. Enter the numbers by hand.")
     try:
         return await run_in_threadpool(loan_estimate.extract, data)
+    except loan_estimate.NotALoanEstimate as e:
+        raise HTTPException(422, str(e))
+    except llm.LLMUnavailable as e:
+        raise HTTPException(503, str(e))
+
+
+class DraftIn(BaseModel):
+    offer: Offer
+    goal: Literal["ask_rate", "lower_rate", "match_offer", "lock", "fees", "reply"]
+    note: str | None = Field(None, max_length=600)
+    buyer_name: str | None = Field(None, max_length=60, pattern=r"^[^\r\n<>\[\]]*$")
+    competing: list[Offer] | None = Field(None, max_length=3)
+    name_competitor: bool = False
+    lender_message: str | None = Field(None, max_length=6000)
+
+
+class AnalyzeIn(BaseModel):
+    offer: Offer
+    reply_text: str = Field(min_length=20, max_length=15000)
+
+
+@router.post("/followup/draft")
+def followup_draft(body: DraftIn):
+    """Draft an email to a lender. Never sends anything: the buyer sends it from their own mail account."""
+    if body.goal == "reply" and not body.lender_message:
+        raise HTTPException(422, "Paste the lender's message you are replying to.")
+    return followup.draft(body.offer.model_dump(exclude_none=True), body.goal, body.note, body.buyer_name or None,
+                          [c.model_dump(exclude_none=True) for c in body.competing or []], body.name_competitor,
+                          body.lender_message)
+
+
+@router.post("/followup/analyze")
+def followup_analyze(body: AnalyzeIn):
+    """Read a lender's reply (pasted text) and propose changes to the offer. Nothing is applied here."""
+    try:
+        return followup.analyze_reply(body.offer.model_dump(exclude_none=True), body.reply_text)
+    except llm.LLMUnavailable as e:
+        raise HTTPException(503, str(e))
+
+
+@router.post("/followup/analyze-pdf")
+async def followup_analyze_pdf(file: UploadFile = File(...), offer: str = Form(..., max_length=4000)):
+    """A revised Loan Estimate PDF from the lender: read it and diff it against the saved offer."""
+    try:
+        current = Offer.model_validate_json(offer).model_dump(exclude_none=True)
+    except ValueError:
+        raise HTTPException(422, "The saved offer is incomplete: add the lender, loan amount and rate first.")
+    data = await file.read(MAX_LE_BYTES + 1)
+    if len(data) > MAX_LE_BYTES or not data.startswith(b"%PDF"):
+        raise HTTPException(400, "Upload a Loan Estimate PDF under 10 MB.")
+    if not llm.available()["ok"]:
+        raise HTTPException(503, "The AI model is offline, so PDFs can't be read right now. Enter the new numbers by hand.")
+    try:
+        return await run_in_threadpool(followup.analyze_pdf, current, data)
     except loan_estimate.NotALoanEstimate as e:
         raise HTTPException(422, str(e))
     except llm.LLMUnavailable as e:
