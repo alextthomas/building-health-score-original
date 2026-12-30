@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HashRouter, Route, Routes } from "react-router-dom";
+import { EmbedBridge } from "@/lib/embed";
 import "./index.css";
 import { Shell } from "@/components/Shell";
 import { TooltipProvider } from "@/components/ui";
@@ -24,6 +25,7 @@ createRoot(document.getElementById("root")!).render(
     <QueryClientProvider client={qc}>
       <TooltipProvider>
         <HashRouter>
+          <EmbedBridge />
           <Routes>
             <Route element={<Shell />}>
               <Route index element={<Home />} />
