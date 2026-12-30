@@ -39,6 +39,16 @@ PORT = int(os.getenv("BHS_PORT", "8000"))
 # Shared passphrase for the LAN demo. Empty string disables the gate.
 APP_PASSPHRASE = os.getenv("BHS_PASSPHRASE", "compass")
 
+# Outgoing email for the lender-email assistant. Only "demo" exists: nothing is delivered to anyone; a simulated mail
+# service records the email and a simulated lender replies. Real sending needs user accounts, a verified sending
+# domain and a recipient allow-list first (see ARCHITECTURE.md), so any other value is refused at startup instead
+# of quietly running with the demo's allow-all recipient policy.
+MAIL_MODE = os.getenv("BHS_MAIL_MODE", "demo").strip().lower()
+if MAIL_MODE != "demo":
+    raise RuntimeError(f"BHS_MAIL_MODE must be 'demo' (real sending is not built yet), got {MAIL_MODE!r}")
+MAIL_HOLD_S = min(300.0, max(0.0, float(os.getenv("BHS_MAIL_HOLD_S", "10"))))              # undo window after Send
+MAIL_DEMO_REPLY_S = min(600.0, max(0.0, float(os.getenv("BHS_MAIL_DEMO_REPLY_S", "8"))))   # simulated lender's delay
+
 # Business rules
 FANNIE_15PCT_EFFECTIVE = "2027-01-04"
 SA_THRESHOLD_PER_UNIT = 5_000  # "special assessment > $5k/unit within 3 years"

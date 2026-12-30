@@ -19,8 +19,8 @@ const GOALS: { key: Goal; label: string }[] = [
   { key: "reply", label: "Reply to their last message" },
 ];
 
-type Change = { field: string; label: string; old: unknown; new: unknown; old_display: string; new_display: string };
-type Analysis = {
+export type Change = { field: string; label: string; old: unknown; new: unknown; old_display: string; new_display: string };
+export type Analysis = {
   ai: boolean; summary: string | null; quote_type: string; changes: Change[]; not_verified: string[]; questions: string[];
   documents_requested: string[]; deadline: string | null; next_step: string | null; flags: string[]; note?: string;
   source: string; // "text" or the PDF's file name
@@ -320,8 +320,9 @@ const QUOTE_NOTE: Record<string, string> = {
   loan_estimate: "This is a Loan Estimate. After you apply it, compare it with your other offers above.",
 };
 
-function AnalysisView({ a, checked, setChecked, finish }:
-  { a: Analysis; checked: Record<string, boolean>; setChecked: (v: Record<string, boolean>) => void; finish: (apply: boolean) => void }) {
+export function AnalysisView({ a, checked, setChecked, finish, heading, applyText, skipText }:
+  { a: Analysis; checked: Record<string, boolean>; setChecked: (v: Record<string, boolean>) => void; finish: (apply: boolean) => void;
+    heading?: string; applyText?: (n: number) => string; skipText?: string | null }) {
   const picked = a.changes.filter((c) => checked[c.field]).length;
   return (
     <div className="mt-4 space-y-3 rounded-xl bg-sand-50 p-4" aria-live="polite">
@@ -338,7 +339,7 @@ function AnalysisView({ a, checked, setChecked, finish }:
 
       {a.changes.length > 0 ? (
         <div>
-          <p className="text-sm font-semibold text-ink-2">Changes to this offer. Untick any that look wrong.</p>
+          <p className="text-sm font-semibold text-ink-2">{heading ?? "Changes to this offer. Untick any that look wrong."}</p>
           <ul className="mt-1 divide-y divide-sand-100">
             {a.changes.map((c) => (
               <li key={c.field}>
@@ -366,8 +367,8 @@ function AnalysisView({ a, checked, setChecked, finish }:
       )}
 
       <div className="flex flex-wrap gap-2 pt-1">
-        {a.changes.length > 0 && <Button size="sm" disabled={picked === 0} onClick={() => finish(true)}><Check className="size-4" />Apply {picked} change{picked === 1 ? "" : "s"}</Button>}
-        <Button size="sm" variant="secondary" onClick={() => finish(false)}>{a.changes.length ? "Save the reply without applying" : "Save the reply"}</Button>
+        {a.changes.length > 0 && <Button size="sm" disabled={picked === 0} onClick={() => finish(true)}><Check className="size-4" />{applyText ? applyText(picked) : `Apply ${picked} change${picked === 1 ? "" : "s"}`}</Button>}
+        {skipText !== null && <Button size="sm" variant="secondary" onClick={() => finish(false)}>{skipText ?? (a.changes.length ? "Save the reply without applying" : "Save the reply")}</Button>}
       </div>
     </div>
   );

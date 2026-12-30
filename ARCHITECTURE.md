@@ -172,6 +172,16 @@ flowchart LR
 2. Lender search calls the HMDA data browser API per county and caches the results.
 3. Offer comparison and the follow-up email drafts use the engine plus the AI. The buyer sends mail from their own account; replies are pasted back and applied only after confirmation.
 
+**Lender email assistant (demo, built on the `email-send-demo` branch)**
+
+The assistant can draft an email to a lender (`propose_email`), but it cannot send one. The flow is: the user chats and gets an estimate, the assistant creates a draft in the outbox, the user reads and edits it, presses Send, waits out a short undo hold, and the server sends it in the background. A simulated lender then replies, and the app reads the reply and offers its terms to the user.
+
+- **Nothing is delivered.** The only transport is `DemoTransport`, which records the email. `BHS_MAIL_MODE` accepts only `demo`; `config.py` refuses to start with anything else, and `policy_for()` / `transport_for()` raise for real modes.
+- **Allow-all recipients is demo only.** Any single well-formed address is accepted because nothing leaves the machine. Real sending needs user accounts, a verified sending domain (Amazon SES) and a recipient allow-list first (ADR-8, Section 11).
+- **Safeguards that stay on in the demo:** the confirmation is bound to a hash of the exact recipient, subject and body (any edit means confirming again); drafts with `[placeholders]` can't be confirmed; confirming twice never sends twice; a 10-second undo hold; 10 sends per hour per conversation; an audit trail per email; every figure in a draft must come from the buyer's own scenario or note; reply numbers must appear in the reply text; scam patterns are flagged.
+- **Storage:** one JSON file per browser conversation under `data/mailbox/` (gitignored), keyed by a random id in `localStorage`. This is not an account. Anyone with the shared passphrase and the id can read that outbox, so real use needs sign-in first (Section 7.2).
+- **Not built yet:** real delivery, receiving real replies (SES inbound), per-user accounts, retention jobs. The AI backend note in Section 8.1 applies: drafts and replies are sent to the AI provider.
+
 ### 3.4 External dependency register
 
 | Dependency | Used for | Auth | Main risk | Mitigation today |

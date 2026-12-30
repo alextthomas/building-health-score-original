@@ -12,6 +12,7 @@ pastes the reply (or a revised Loan Estimate PDF) back here. Two safeguards run 
 from __future__ import annotations
 
 import re
+from datetime import date
 
 from app import llm
 from app.mortgage import loan_estimate as le
@@ -180,6 +181,28 @@ def _clean(text: str) -> str:
     return text.replace("\r", "").strip()
 
 
+def _ai_draft(system: str, prompt: str, allowed: set[float], what: str) -> tuple[dict | None, str | None]:
+    """Ask the model for {subject, body} and accept it only if every $ and % figure comes from `allowed`.
+    Returns (draft, None), or (None, reason) when the AI is off or unreachable (reason None) or kept inventing figures."""
+    try:
+        if not llm.available()["ok"]:
+            return None, None
+        retry = ""
+        for _ in range(2):
+            out = llm.chat_json(system, prompt + retry)
+            subject = re.sub(r"\s+", " ", _clean(str(out.get("subject", ""))))[:150]
+            body = _clean(str(out.get("body", "")))[:4000]
+            bad = unknown_figures(subject + "\n" + body, allowed)
+            if _SSN.search(body):
+                bad.append("a Social Security number")
+            if subject and len(body) > 40 and not bad:
+                return {"subject": subject, "body": body}, None
+            retry = f"\n\nYour last draft was rejected because it contained {bad or 'too little text'}. Use only the facts above."
+        return None, f"The AI draft used figures that aren't {what}, so a standard template is shown instead."
+    except llm.LLMUnavailable:
+        return None, None
+
+
 def draft(offer: dict, goal: str, note: str | None = None, buyer_name: str | None = None,
           competing: list[dict] | None = None, name_competitor: bool = False, lender_message: str | None = None) -> dict:
     if goal not in GOALS:
@@ -196,25 +219,66 @@ def draft(offer: dict, goal: str, note: str | None = None, buyer_name: str | Non
                  if lender_message else "")
               + f"\nBuyer's name: {buyer_name or '(not given)'}\nLoan officer's name: {offer.get('loan_officer') or '(not given)'}")
 
-    result, source, note_out = tmpl, "template", None
-    try:
-        if llm.available()["ok"]:
-            retry = ""
-            for _ in range(2):
-                out = llm.chat_json(DRAFT_SYSTEM, prompt + retry)
-                subject = re.sub(r"\s+", " ", _clean(str(out.get("subject", ""))))[:150]
-                body = _clean(str(out.get("body", "")))[:4000]
-                bad = unknown_figures(subject + "\n" + body, allowed)
-                if _SSN.search(body):
-                    bad.append("a Social Security number")
-                if subject and len(body) > 40 and not bad:
-                    result, source = {"subject": subject, "body": body}, "ai"
-                    break
-                retry = f"\n\nYour last draft was rejected because it contained {bad or 'too little text'}. Use only the facts above."
-            else:
-                note_out = "The AI draft used figures that aren't on your Loan Estimate, so a standard template is shown instead."
-    except llm.LLMUnavailable:
-        pass
+    ai, note_out = _ai_draft(DRAFT_SYSTEM, prompt, allowed, "on your Loan Estimate")
+    result, source = (ai, "ai") if ai else (tmpl, "template")
+    return {**result, "source": source, "note": note_out,
+            "placeholders": sorted(set(re.findall(r"\[[^\]\n]{1,40}\]", result["body"] + result["subject"])))}
+
+
+# ---------------------------------------------------------------- asking a new lender for a quote
+
+QUOTE_SYSTEM = """You write short, polite emails from a home buyer to a mortgage lender asking for a rate quote.
+Rules:
+1. Use only the facts you are given. Copy every dollar amount and percentage exactly as written. Never invent, round,
+   convert or calculate a figure.
+2. Do not include the buyer's address, phone number, Social Security number, bank details, income or employer. The only
+   financial details to share are the ones in the facts.
+3. Sign with the buyer's name if given; otherwise sign [Your name]. Use [bracketed placeholders] for anything unknown.
+4. Ask for the current rate, the APR and estimated closing costs for this scenario, or a Loan Estimate. Do not promise
+   to choose the lender, make threats, or pressure. Never mention a person's race, religion, sex, family status,
+   disability, national origin or neighborhood.
+5. Plain text only: no markdown, no asterisks. Short paragraphs.
+6. 70 to 150 words.
+Return JSON: {"subject": "...", "body": "..."}"""
+
+
+def _scenario_facts(s: dict) -> dict:
+    prog = s.get("program") or "conventional"
+    f = {
+        "home_price": _money(s["price"]), "down_payment": _money(s["down_payment"]),
+        "down_payment_percent": _pct(s["down_pct"]), "loan_amount": _money(s["loan_amount"]),
+        "loan_type": f"{int(s.get('term_years') or 30)}-year {prog.upper() if prog in ('fha', 'va', 'usda') else prog}",
+        "credit_score": f"around {int(s['credit_score'])}" if s.get("credit_score") else None,
+    }
+    return {k: v for k, v in f.items() if v}
+
+
+def _quote_template(s: dict, buyer: str | None, note: str | None) -> dict:
+    f = _scenario_facts(s)
+    body = (f"Hello,\n\nI'm planning to buy a home for about {f['home_price']} with {f['down_payment']} down "
+            f"({f['down_payment_percent']}), which would be a {f['loan_type']} loan of {f['loan_amount']}.")
+    if f.get("credit_score"):
+        body += f" My credit score is {f['credit_score']}."
+    body += ("\n\nCould you send me your current rate, APR and estimated closing costs for this scenario, "
+             "or a Loan Estimate if you can prepare one?")
+    if note:
+        body += f"\n\n{note.strip()}"
+    body += f"\n\nThank you for your time.\n\n{buyer or '[Your name]'}"
+    return {"subject": f"Rate quote request: {f['loan_amount']} {f['loan_type']} loan", "body": body}
+
+
+def draft_quote_request(scenario: dict, lender: str, note: str | None = None, buyer_name: str | None = None) -> dict:
+    """Ask a lender for a quote on the buyer's scenario (no Loan Estimate from that lender yet).
+    scenario: {price, down_payment, down_pct, loan_amount, program, term_years, credit_score?}. Only these
+    figures, plus anything in the buyer's own note, may appear in the email."""
+    facts = _scenario_facts(scenario)
+    buyer = (buyer_name or "").strip() or None
+    tmpl = _quote_template(scenario, buyer, note)
+    prompt = (f"Lender: {lender}\n\nThe buyer's scenario (facts):\n{facts}\n"
+              + (f"\nBuyer's note (use it for the content):\n{note}\n" if note else "")
+              + f"\nBuyer's name: {buyer or '(not given)'}")
+    ai, note_out = _ai_draft(QUOTE_SYSTEM, prompt, _numbers(*facts.values(), note or ""), "in your scenario")
+    result, source = (ai, "ai") if ai else (tmpl, "template")
     return {**result, "source": source, "note": note_out,
             "placeholders": sorted(set(re.findall(r"\[[^\]\n]{1,40}\]", result["body"] + result["subject"])))}
 
@@ -268,6 +332,37 @@ def _date_in_text(iso: str, text: str) -> bool:
     return month_ok and re.search(rf"\b0?{int(d)}\b", low) is not None
 
 
+def _resolve_date(field: str, iso: str, text: str, today: date | None = None) -> str | None:
+    """A date the email really contains, with a year we can trust, or None (the buyer then enters it by hand).
+
+    Lenders write "lock by January 12" with no year, and the model fills one in (it chose 2024 in a live run, which
+    would have shown as an expired rate lock). So:
+    - if the email prints the model's year, keep the date;
+    - if the email prints no year at all, take the year from today's date: a rate lock is the next occurrence of that
+      month and day, an issue date is the most recent one;
+    - if the email prints other years but not the model's, don't guess."""
+    if not _date_in_text(iso, text):
+        return None
+    y, m, d = (int(x) for x in iso.split("-"))
+    years = {int(x) for x in re.findall(r"\b(20\d{2})\b", text)}
+    if y not in years:
+        if years:
+            return None
+        today = today or date.today()
+        try:
+            this_year = date(today.year, m, d)
+        except ValueError:                     # February 29 in a non-leap year
+            return None
+        if field == "estimate_date":
+            y = today.year if this_year <= today else today.year - 1
+        else:
+            y = today.year if this_year >= today else today.year + 1
+    try:
+        return date(y, m, d).isoformat()
+    except ValueError:
+        return None
+
+
 def _same(a, b) -> bool:
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
         return abs(float(a) - float(b)) < 1e-6
@@ -290,7 +385,7 @@ def _short(items, n=5, width=200) -> list[str]:
     return [re.sub(r"\s+", " ", str(x)).strip()[:width] for x in (items or []) if str(x).strip()][:n]
 
 
-def analyze_reply(offer: dict, text: str) -> dict:
+def analyze_reply(offer: dict, text: str, today: date | None = None) -> dict:
     text = (text or "").replace("\r", "").strip()[:15000]
     flags = scam_flags(text)
     base = {"flags": flags, "not_verified": [], "changes": [], "questions": [], "documents_requested": [],
@@ -314,8 +409,9 @@ def analyze_reply(offer: dict, text: str) -> dict:
             else:
                 dropped.append(k)  # the model produced a number the email doesn't contain
         elif re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v)):
-            if _date_in_text(str(v), text):
-                terms[k] = str(v)
+            fixed = _resolve_date(k, str(v), text, today)
+            if fixed:
+                terms[k] = fixed
             else:
                 dropped.append(k)
     qt = raw.get("quote_type")

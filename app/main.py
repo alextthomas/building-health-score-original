@@ -19,6 +19,7 @@ from pydantic import BaseModel
 
 from app import llm, pipeline, report, risk_model, score
 from app.mortgage.api import router as mortgage_router
+from app.mortgage.mail_api import router as mail_router
 from app.property import pipeline as prop
 from app.vision import IMG_EXT
 from config import APP_PASSPHRASE, HOST, MODEL_DIR, PACKAGES_DIR, PORT, WEB_DIR
@@ -349,6 +350,7 @@ async def property_analyze(pid: str, replay: bool = False):
 
 # ---------------- Home financing (pre-approval calculator, lenders, assistant) ----------------
 app.include_router(mortgage_router)
+app.include_router(mail_router)
 
 
 @app.get("/api/model-card")

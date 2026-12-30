@@ -11,7 +11,7 @@ import math
 import re
 
 from app import llm
-from app.mortgage import finite, lenders
+from app.mortgage import finite, followup, lenders, mailbox
 from app.mortgage import offers as offers_mod
 from app.mortgage.underwriting import compute, implied_dti, load_rules
 
@@ -122,6 +122,129 @@ TOOLS = [
 ]
 
 
+FOLLOW_GOALS = ("ask_rate", "lower_rate", "match_offer", "lock", "fees")
+
+PROPOSE_TOOL = {
+    "name": "propose_email",
+    "description": "Write a DRAFT email to a lender for the user to review. It does NOT send anything: the user must "
+                   "read the draft and press Send themselves. Use kind=quote_request to ask a lender for a rate quote or "
+                   "Loan Estimate for the user's scenario, and kind=follow_up to write about a Loan Estimate the user "
+                   "saved on the page.",
+    "parameters": {"type": "object", "required": ["kind", "lender_name", "to_email"], "properties": {
+        "kind": {"type": "string", "enum": ["quote_request", "follow_up"]},
+        "lender_name": {"type": "string"},
+        "to_email": {"type": "string", "description": "The lender's email address, exactly as the user gave it"},
+        "goal": {"type": "string", "enum": list(FOLLOW_GOALS), "description": "follow_up only (default ask_rate)"},
+        "target_price": {"type": "number", "description": "quote_request: the home price to ask about"},
+        "down_payment": {"type": "number", "description": "quote_request: dollars (defaults to the calculator's)"},
+        "program": {"type": "string", "enum": _PROGRAMS}, "term_years": {"type": "integer", "description": "15 or 30"},
+        "credit_score": {"type": "number"},
+        "note": {"type": "string", "description": "Something the user wants said, in their words"},
+    }},
+}
+
+EMAIL_RULES = """
+
+Emailing a lender:
+- You can draft an email with propose_email, but you can NEVER send one. A draft goes out only when the user presses
+  Send on the draft card, after reading it.
+- Use kind=quote_request to ask a lender for a rate quote or Loan Estimate for the user's scenario, and kind=follow_up
+  for a lender whose Loan Estimate the user saved on the page. Before a quote request, give the estimate
+  (estimate_preapproval) and agree the home price (the typical approval is a good default) and the down payment.
+- You need the lender's name and the email address the user gives you. NEVER guess, invent or look up an email
+  address; if you don't have one, ask.
+- After propose_email succeeds, say the draft is ready below for review and that it is NOT sent yet. Never say or
+  imply an email was sent. Don't repeat the whole email; say in a sentence what it asks for.
+- An email may share only the scenario figures (price, down payment, loan amount, loan type, credit score range).
+  Never put income, debts, Social Security numbers, bank details or the user's address in an email."""
+
+
+def _num(v):
+    try:
+        n = float(v)
+    except (TypeError, ValueError):
+        return None
+    return n if math.isfinite(n) else None
+
+
+def _find_offer(offers: list[dict], name: str) -> dict | None:
+    want = str(name or "").strip().lower()
+    if not want:
+        return None
+    exact = [o for o in offers if str(o.get("name", "")).strip().lower() == want]
+    if exact:
+        return exact[0]
+    part = [o for o in offers if want in str(o.get("name", "")).lower() or str(o.get("name", "")).lower() in want]
+    return part[0] if len(part) == 1 else None
+
+
+def _propose_email(args: dict, ctx: dict) -> dict:
+    """Create a draft in the outbox. Nothing is sent: only the user's Send button (a separate API call) can do that."""
+    to = str(args.get("to_email") or "").strip()
+    lender = re.sub(r"\s+", " ", str(args.get("lender_name") or "")).strip()[:120]
+    if not lender:
+        return {"error": "Ask the user which lender the email is for."}
+    try:
+        mailbox.POLICY.check(to)
+    except mailbox.MailError:
+        return {"error": "That isn't a valid email address. Ask the user for the lender's email address; never guess one."}
+    kind = args.get("kind")
+    note = str(args.get("note") or "").strip()[:600] or None
+    buyer = ctx.get("buyer_name")
+
+    if kind == "follow_up":
+        offers = ctx.get("offers") or []
+        offer = _find_offer(offers, lender)
+        if not offer:
+            return {"error": f"There is no saved Loan Estimate for {lender}. Ask the user to add it to the comparison, "
+                             "or use kind=quote_request."}
+        goal = args.get("goal") or "ask_rate"
+        if goal not in FOLLOW_GOALS:
+            return {"error": f"goal must be one of {', '.join(FOLLOW_GOALS)}."}
+        competing = None
+        if goal == "match_offer":
+            competing = [o for o in offers if o is not offer][:1]
+            if not competing:
+                return {"error": "Matching another offer needs a second saved Loan Estimate."}
+        d = followup.draft(offer, goal, note, buyer, competing, False)
+        context = {"kind": "follow_up", "offer": offer, "goal": goal}
+    elif kind == "quote_request":
+        calc = ctx.get("calculator_inputs") or {}
+        price = _num(args.get("target_price"))
+        if not price or not 0 < price <= 20_000_000:
+            return {"error": "Ask the user which home price the quote should be for (the typical approval is a good default)."}
+        down = _num(args.get("down_payment"))
+        if down is None:
+            down = _num(calc.get("down_payment"))
+        if down is None or not 0 <= down < price:
+            return {"error": "Ask the user how much they plan to put down (it must be less than the price)."}
+        program = args.get("program") or calc.get("program") or "conventional"
+        program = program if program in _PROGRAMS else "conventional"
+        term = int(_num(args.get("term_years") or calc.get("term_years")) or 30)
+        term = term if term in (15, 30) else 30
+        credit = _num(args.get("credit_score")) or _num(calc.get("credit_score"))
+        credit = int(credit) if credit and 300 <= credit <= 850 else None
+        loan = price - down
+        scenario = {"price": price, "down_payment": down, "down_pct": round(down / price * 100, 1), "loan_amount": loan,
+                    "program": program, "term_years": term, "credit_score": credit}
+        d = followup.draft_quote_request(scenario, lender, note, buyer)
+        context = {"kind": "quote_request", "scenario": scenario,
+                   "offer": {"name": lender, "loan_amount": loan, "term_years": term, "program": program}}
+    else:
+        return {"error": "kind must be quote_request or follow_up."}
+
+    try:
+        p = mailbox.create_proposal(ctx["thread"], kind=kind, to=to, lender=lender, subject=d["subject"], body=d["body"],
+                                    source=d["source"], note=d["note"], context=context)
+    except mailbox.MailError as e:
+        return {"error": e.message}
+    ctx["proposals"].append(p["id"])
+    return {"proposal_id": p["id"], "status": "draft_ready_awaiting_user_confirmation", "sent": False, "to": to,
+            "subject": p["subject"], "body": p["body"], "placeholders": p["placeholders"],
+            "next": "The email has NOT been sent and you cannot send it. Tell the user the draft is ready below, that they "
+                    "should read it, and that it goes out only when they press Send."}
+
+
 def _slim(result: dict) -> dict:
     """Keep the tool result small so the model doesn't lose the thread."""
     keep = ("max_price", "total_loan", "down_payment", "ltv", "upfront_fee", "mi_rate", "payment",
@@ -169,7 +292,8 @@ def _merge_offers(saved: list[dict], given: list[dict]) -> list[dict]:
     return out
 
 
-def run_tool(name: str, args: dict, saved_offers: list[dict] | None = None, horizon_years: float | None = None) -> dict:
+def run_tool(name: str, args: dict, saved_offers: list[dict] | None = None, horizon_years: float | None = None,
+             ctx: dict | None = None) -> dict:
     try:
         if name == "estimate_preapproval":
             return finite(_slim(compute(args, RULES)))
@@ -182,6 +306,10 @@ def run_tool(name: str, args: dict, saved_offers: list[dict] | None = None, hori
                 return {"error": "No offers to compare. Ask the user for each lender's loan amount, rate, APR and fees."}
             years = float(args.get("horizon_years") or horizon_years or 7)
             return finite(_slim_offers(offers_mod.compare(chosen, years)))
+        if name == "propose_email":
+            if not ctx:
+                return {"error": "Email drafting isn't available in this chat."}
+            return _propose_email(args, ctx)
         if name == "check_lender_letter":
             r = implied_dti(args["borrower"], float(args["approved_price"]), RULES)
             return finite({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
@@ -191,7 +319,7 @@ def run_tool(name: str, args: dict, saved_offers: list[dict] | None = None, hori
 
 
 def chat(history: list[dict], calculator_inputs: dict | None = None, offers: list[dict] | None = None,
-         horizon_years: float | None = None) -> dict:
+         horizon_years: float | None = None, thread_id: str | None = None, buyer_name: str | None = None) -> dict:
     """history: [{"role": "user"|"assistant", "text"}] ending with the user's message."""
     # lender contact details stay in the browser; they are not needed to compare offers
     offers = [{k: v for k, v in o.items() if k not in ("contact_email", "loan_officer")} for o in offers] if offers else offers
@@ -206,9 +334,14 @@ def chat(history: list[dict], calculator_inputs: dict | None = None, offers: lis
                    + ". For questions about their offers, call compare_offers WITHOUT the offers argument; the saved "
                    "offers are used automatically. Only pass offers for a what-if (name plus the changed fields). "
                    "Use the tool's numbers, including mortgage insurance in the monthly payment:\n" + json.dumps(offers))
-    reply, used = llm.tool_chat(system, history, TOOLS,
-                                lambda n, a: run_tool(n, a, offers, horizon_years))
-    return {"reply": tidy(reply), "tools_used": [u["name"] for u in used]}
+    tools, ctx = TOOLS, None
+    if thread_id:   # the drafting tool exists only when the browser has an outbox to put drafts in
+        ctx = {"thread": thread_id, "calculator_inputs": calculator_inputs, "offers": offers or [],
+               "buyer_name": (buyer_name or "").strip() or None, "proposals": []}
+        tools = TOOLS + [PROPOSE_TOOL]
+        system += EMAIL_RULES
+    reply, used = llm.tool_chat(system, history, tools, lambda n, a: run_tool(n, a, offers, horizon_years, ctx))
+    return {"reply": tidy(reply), "tools_used": [u["name"] for u in used], "proposals": ctx["proposals"] if ctx else []}
 
 
 _CENTS = re.compile(r"\$(\d{1,3}(?:,\d{3})*|\d+)\.(\d{2})\b")

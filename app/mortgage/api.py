@@ -110,6 +110,8 @@ class ChatIn(BaseModel):
     calculator_inputs: Borrower | None = None
     offers: list[Offer] | None = Field(None, max_length=8)
     offers_horizon_years: float | None = Field(None, ge=1, le=30)
+    thread_id: str | None = Field(None, pattern=r"^[a-z0-9]{8,40}$")    # the browser's outbox; enables email drafting
+    buyer_name: str | None = Field(None, max_length=60, pattern=r"^[^\r\n<>\[\]]*$")
 
     @model_validator(mode="after")
     def _ends_with_user(self):
@@ -244,6 +246,7 @@ def chat(body: ChatIn):
     inputs = body.calculator_inputs.engine_input() if body.calculator_inputs else None
     offers = [o.model_dump(exclude_none=True) for o in body.offers] if body.offers else None
     try:
-        return agent.chat([m.model_dump() for m in body.messages], inputs, offers, body.offers_horizon_years)
+        return agent.chat([m.model_dump() for m in body.messages], inputs, offers, body.offers_horizon_years,
+                          body.thread_id, body.buyer_name or None)
     except llm.LLMUnavailable as e:
         raise HTTPException(503, str(e))

@@ -160,3 +160,6 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Demo outbox: drafts and simulated replies (can contain a buyer's scenario and lender emails)
+data/mailbox/

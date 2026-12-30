@@ -8,6 +8,10 @@ import { Page } from "@/components/common";
 import { Button, Card, CardHeader, ToggleGroup, ToggleItem } from "@/components/ui";
 import { cn, money, splitAddress } from "@/lib/utils";
 import { Assistant } from "./Assistant";
+import type { Change } from "./Followup";
+import { mailThreadId } from "./mailThread";
+import { blank, type OfferForm } from "./offerModel";
+import { Outbox, type Proposal } from "./Outbox";
 import { Lenders } from "./Lenders";
 import { Offers, horizonYears, toApiOffer, useOffers } from "./Offers";
 import { LenderTips } from "./Tips";
@@ -46,6 +50,27 @@ function Calculator_({ rules, params }: { rules: any; params: URLSearchParams })
   const input = useMemo(() => engineInput(form), [form]);
   const { offers, setOffers, horizon, setHorizon } = useOffers();
   const apiOffers = useMemo(() => offers.map(toApiOffer).filter((o): o is Record<string, unknown> => !!o), [offers]);
+  const thread = useMemo(mailThreadId, []);
+  /** Put the terms from a lender's emailed reply into the comparison: update that lender's offer, or add one. */
+  const applyEmailTerms = (p: Proposal, changes: Change[]) => {
+    const patch: Partial<OfferForm> = {};
+    for (const c of changes) (patch as Record<string, unknown>)[c.field] = String(c.new);
+    const snap = p.context?.offer || {};
+    const start: Partial<OfferForm> = {
+      name: p.lender, contact_email: p.to,
+      ...(snap.loan_amount ? { loan_amount: String(Math.round(snap.loan_amount)) } : {}),
+      ...(snap.term_years ? { term_years: String(snap.term_years) } : {}),
+      ...(snap.program ? { program: String(snap.program) } : {}),
+    };
+    setOffers((os) => {
+      const i = os.findIndex((o) => o.name.trim().toLowerCase() === p.lender.trim().toLowerCase());
+      if (i >= 0) return os.map((o, j) => (j === i ? { ...o, ...patch } : o));
+      const fresh: OfferForm = { ...blank(), ...start, ...patch };
+      const empty = os.findIndex((o) => !o.name.trim() && !o.loan_amount.trim() && !o.rate.trim());
+      if (empty >= 0) return os.map((o, j) => (j === empty ? { ...fresh, id: o.id } : o));
+      return os.length < 8 ? [...os, fresh] : os;
+    });
+  };
   const debounced = useDebounced(input, 200);
   const q = useQuery({
     queryKey: ["preapproval", debounced], queryFn: () => postJSON("/api/mortgage/preapproval", debounced),
@@ -121,7 +146,8 @@ function Calculator_({ rules, params }: { rules: any; params: URLSearchParams })
         <LenderTips />
         <Lenders program={form.program} initialState={params.get("state") || undefined} initialCounty={params.get("county") || undefined} />
         <Offers offers={offers} setOffers={setOffers} horizon={horizon} setHorizon={setHorizon} gemini={!!rules.assistant} defaultLoan={r?.scenarios?.typical?.total_loan || undefined} />
-        <Assistant inputs={input} offers={apiOffers} horizonYears={horizonYears(horizon)} available={!!rules.assistant} />
+        <Assistant inputs={input} offers={apiOffers} horizonYears={horizonYears(horizon)} available={!!rules.assistant} thread={thread} />
+        <Outbox thread={thread} onApply={applyEmailTerms} />
         <HowItWorks rules={rules} />
       </div>
     </Page>
