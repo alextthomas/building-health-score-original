@@ -9,15 +9,16 @@ import re
 import secrets
 import threading
 import time
+from urllib.parse import urlencode
 from pathlib import Path
 
 import pymupdf
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from app import llm, pipeline, report, risk_model, score
+from app import embed, llm, pipeline, report, risk_model, score
 from app.mortgage.api import router as mortgage_router
 from app.property import pipeline as prop
 from app.vision import IMG_EXT
@@ -42,10 +43,17 @@ async def gate(request: Request, call_next):
     p = request.url.path
     if APP_PASSPHRASE and p.startswith("/api/") and not p.startswith(OPEN_PATHS):
         if not hmac.compare_digest(request.cookies.get("bhs", ""), _TOKEN):
-            return JSONResponse({"detail": "unauthorized"}, status_code=401)
+            # An embed session (signed partner link) may use the API, but not upload documents.
+            embedded = embed.check_session(request.cookies.get(embed.COOKIE, "")) and not (p == "/api/buildings" and request.method != "GET")
+            if not embedded:
+                return JSONResponse({"detail": "unauthorized"}, status_code=401)
     resp = await call_next(request)
     resp.headers["X-Content-Type-Options"] = "nosniff"
-    resp.headers["X-Frame-Options"] = "DENY"
+    if p == "/embed" and embed.enabled():
+        resp.headers["Content-Security-Policy"] = embed.frame_ancestors()   # only the listed host sites may frame this page
+    else:
+        resp.headers["X-Frame-Options"] = "DENY"
+        resp.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
     resp.headers["Referrer-Policy"] = "no-referrer"
     if not p.startswith("/api/"):
         resp.headers["Cache-Control"] = "no-cache"  # always revalidate UI files (avoids stale JS after updates)
@@ -360,6 +368,23 @@ def model_card():
 
 
 _DIST = WEB_DIR.parent / "web_dist"  # React build (frontend/); falls back to the legacy vanilla UI
+@app.get("/embed")
+def embed_page(request: Request, token: str = ""):
+    """The embeddable app. A valid signed link sets an embed session cookie, then redirects to a clean URL."""
+    index = _DIST / "index.html"
+    if not embed.enabled() or not index.exists():
+        raise HTTPException(404)
+    if token:
+        partner = embed.check_token(token)
+        if not partner:
+            return PlainTextResponse("This embed link is invalid or has expired.", status_code=403)
+        rest = "&".join(f"{k}={v}" for k, v in request.query_params.items() if k != "token")
+        r = RedirectResponse("/embed" + (f"?{rest}" if rest else ""), status_code=303)
+        r.set_cookie(embed.COOKIE, embed.session_value(partner), httponly=True, secure=True, samesite="none", max_age=embed.SESSION_S)
+        return r
+    if not embed.check_session(request.cookies.get(embed.COOKIE, "")):
+        return PlainTextResponse("This page needs a signed embed link.", status_code=403)
+    return FileResponse(index, media_type="text/html")
 app.mount("/", StaticFiles(directory=_DIST if (_DIST / "index.html").exists() else WEB_DIR, html=True), name="web")
 
 

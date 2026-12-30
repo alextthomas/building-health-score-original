@@ -39,6 +39,16 @@ PORT = int(os.getenv("BHS_PORT", "8000"))
 # Shared passphrase for the LAN demo. Empty string disables the gate.
 APP_PASSPHRASE = os.getenv("BHS_PASSPHRASE", "compass")
 
+# Iframe embedding (off unless both are set). Origins are the host sites allowed to frame /embed, comma-separated.
+EMBED_SECRET = os.getenv("BHS_EMBED_SECRET", "")
+EMBED_ORIGINS = [o.strip().rstrip("/") for o in os.getenv("BHS_EMBED_ORIGINS", "").split(",") if o.strip()]
+import re as _re
+for _o in EMBED_ORIGINS:
+    if not _re.match(r"^https?://[A-Za-z0-9.-]+(:\d{1,5})?$", _o):
+        raise RuntimeError(f"BHS_EMBED_ORIGINS entry {_o!r} must look like https://host[:port] (no wildcards or paths)")
+if EMBED_SECRET and len(EMBED_SECRET) < 24:
+    raise RuntimeError("BHS_EMBED_SECRET must be at least 24 characters")
+
 # Business rules
 FANNIE_15PCT_EFFECTIVE = "2027-01-04"
 SA_THRESHOLD_PER_UNIT = 5_000  # "special assessment > $5k/unit within 3 years"

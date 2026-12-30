@@ -117,3 +117,25 @@ If Ollama is stopped or unreachable, the app switches to **demo mode** and repla
 - `web/`: the dashboard (vanilla JS, hand-built SVG charts, no CDN).
 - `tests/`: pytest suite.
 - `scripts/seed_from_specs.py`: **dev only**. Builds results without an LLM for UI testing. Real runs overwrite them.
+
+## Embedding in another site (iframe)
+
+Embedding is off until you set two environment variables on the server:
+
+| Variable | Meaning |
+|---|---|
+| `BHS_EMBED_SECRET` | Signing key, at least 24 characters. Keep it secret. |
+| `BHS_EMBED_ORIGINS` | Host sites allowed to frame the app, comma-separated, e.g. `https://partner.example.com`. No wildcards or paths. |
+
+1. Create a signed link for the partner:
+   `python scripts/embed_link.py acme-realty --base https://your-app.example.com --days 30 --view property`
+2. The partner puts it in an iframe: `<iframe src="THE_LINK" title="Building Health"></iframe>`. See `examples/embed-host.html`.
+
+What the link does:
+- `/embed` hides the app's header and footer. `view` can be `home`, `property`, `condo` or `financing`. For `property`, `&address=...` starts the research directly.
+- The token is checked, an 8 hour embed session cookie is set, and the browser is redirected to a URL without the token.
+- Only the origins in `BHS_EMBED_ORIGINS` can frame `/embed` (`Content-Security-Policy: frame-ancestors`). Every other page stays `DENY`.
+- An embed session can use the API but cannot upload documents.
+- The app posts `ready`, `navigate` and `height` messages to the host page (sent only to the referrer's origin). The host must check `event.origin`.
+
+Limits: the embed session uses a third-party cookie, which Safari and some privacy settings block, so the embed may show "session expired" there. Revoking one partner before its link expires means changing `BHS_EMBED_SECRET`, which revokes all of them.

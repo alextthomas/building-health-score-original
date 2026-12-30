@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { ArrowRight, Loader2, MapPin, Search as SearchIcon, ShieldCheck, Sparkles } from "lucide-react";
@@ -18,7 +18,8 @@ const DEMOS = [
 
 export function PropertySearch() {
   const nav = useNavigate();
-  const [address, setAddress] = useState("");
+  const [params] = useSearchParams();
+  const [address, setAddress] = useState(params.get("address")?.slice(0, 200) ?? "");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const recent = useQuery({ queryKey: ["property-recent"], queryFn: () => api<any[]>("/api/property") });
@@ -31,6 +32,11 @@ export function PropertySearch() {
     } catch (e: any) { setErr(e.message); setBusy(false); }
   };
 
+  const auto = useRef(false);
+  useEffect(() => {   // host page passed ?address=...: start the research right away (once)
+    const a = params.get("address")?.trim();
+    if (a && !auto.current) { auto.current = true; go(a.slice(0, 200)); }
+  }, []);  // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <Page>
       <motion.section variants={stagger} initial="hidden" animate="show"
